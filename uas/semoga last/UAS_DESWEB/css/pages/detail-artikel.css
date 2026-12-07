@@ -1,2 +1,0 @@
-/* Responsive khusus halaman detail-artikel.html */
-@media(max-width:820px){ .detail-art-layout{ grid-template-columns:1fr!important; }.detail-art-layout aside{ position:static!important; } }

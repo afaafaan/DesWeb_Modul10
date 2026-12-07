@@ -1,2 +1,0 @@
-/* Responsive khusus halaman med-ask.html */
-@media(max-width:850px){ .medask-layout{ grid-template-columns:1fr!important; } }
