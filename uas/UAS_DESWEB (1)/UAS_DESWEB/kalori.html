@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Kebutuhan Kalori — Med-all</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link" aria-label="Med-all Beranda">
+        <img src="logo-medall.png" alt="Logo Med-all" class="brand-logo-img" />
+      </a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="artikel.html">Artikel</a>
+        <a href="alat-kesehatan.html" class="active">Alat Kesehatan</a>
+        <a href="konsultasi.html">Konsultasi</a>
+        <a href="faskes.html">Faskes</a>
+        <a href="komunitas.html">Komunitas</a>
+      </nav>
+      <div class="header-actions">
+        <div class="a11y-controls" aria-label="Pengaturan tampilan">
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('sm')" title="Perkecil huruf">A-</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('normal')" title="Huruf normal">A</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('lg')" title="Perbesar huruf">A+</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.toggleDarkMode()" title="Ubah mode gelap/terang">Tema</button>
+        </div>
+        <a href="masuk.html" class="btn-account-header" data-header-account>Masuk</a>
+      </div>
+    </div>
+  </header>
+  <main class="page-main">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Beranda</a> / <a href="alat-kesehatan.html">Alat kesehatan</a> / <span>Kebutuhan kalori</span></div>
+      <span class="eyebrow">ALAT KESEHATAN / KEBUTUHAN KALORI</span>
+      <h1 class="serif-title page-title">Kenali kebutuhan energi harianmu.</h1>
+      <p class="page-lead">Estimasi sederhana untuk dewasa sehat. Tubuh dan kebutuhanmu lebih kompleks daripada sebuah angka.</p>
+
+      <div class="layout-2col-equal" style="margin-bottom:1.5rem;">
+        <div class="card">
+          <h2 class="card-title-serif" style="font-size:1.5rem;margin-bottom:1.1rem;">Lengkapi data tubuh</h2>
+          <div class="form-grid-2">
+            <div class="field-box">
+              <label for="kalUsia">Usia (tahun)</label>
+              <input type="number" id="kalUsia" value="28" />
+            </div>
+            <div class="field-box">
+              <label for="kalGender">Jenis kelamin untuk rumus</label>
+              <select id="kalGender">
+                <option value="P">Perempuan</option>
+                <option value="L">Laki-laki</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="field-box">
+              <label for="kalTinggi">Tinggi badan (cm)</label>
+              <input type="number" id="kalTinggi" value="165" />
+            </div>
+            <div class="field-box">
+              <label for="kalBerat">Berat badan (kg)</label>
+              <input type="number" step="0.1" id="kalBerat" value="62.0" />
+            </div>
+          </div>
+          <div class="field-box" style="margin-bottom:1rem;">
+            <label for="kalAktivitas">Aktivitas harian</label>
+            <select id="kalAktivitas">
+              <option value="1.2">Jarang olahraga · Aktivitas ringan</option>
+              <option value="1.375" selected>Ringan · Olahraga 1–3 kali/minggu (Faktor 1,375)</option>
+              <option value="1.55">Sedang · Olahraga 3–5 kali/minggu (Faktor 1,55)</option>
+              <option value="1.725">Aktif · Olahraga 6–7 kali/minggu (Faktor 1,725)</option>
+            </select>
+          </div>
+          <strong style="font-size:0.84rem;display:block;margin-bottom:0.45rem;">Tujuan</strong>
+          <div class="pill-group" id="kalGoalPills" style="margin-bottom:1.15rem;">
+            <button type="button" class="pill active" data-adj="0">Pertahankan berat</button>
+            <button type="button" class="pill" data-adj="-350">Turunkan berat</button>
+            <button type="button" class="pill" data-adj="350">Naikkan berat</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-block" id="btnHitungKal">Lihat estimasi kalori</button>
+        </div>
+
+        <div class="card-sand">
+          <span class="eyebrow">KEBUTUHAN HARIAN · CONTOH</span>
+          <div class="serif-title" id="kalTotal" style="font-size:3.4rem;line-height:1;margin-bottom:0.25rem;">1.860</div>
+          <strong style="font-size:1.1rem;font-family:var(--font-serif);display:block;margin-bottom:0.65rem;">kkal per hari</strong>
+          <p id="kalKet" style="font-size:0.9rem;color:var(--text-secondary);padding-bottom:1.1rem;border-bottom:1px solid var(--border-sand);margin-bottom:1rem;">Perkiraan untuk mempertahankan berat badan dengan aktivitas ringan.</p>
+          <div style="display:flex;justify-content:space-between;font-size:0.88rem;margin-bottom:0.45rem;">
+            <span style="color:var(--text-secondary);">Energi dasar (BMR)</span>
+            <strong id="kalBmr">1.350 kkal</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.88rem;margin-bottom:0.45rem;">
+            <span style="color:var(--text-secondary);">Faktor aktivitas</span>
+            <strong id="kalFaktor">× 1,375</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.88rem;margin-bottom:1rem;">
+            <span style="color:var(--text-secondary);">Energi total (TDEE)</span>
+            <strong id="kalTdee">1.856 ≈ 1.860 kkal</strong>
+          </div>
+          <p class="article-meta" id="kalRumus">Rumus Mifflin–St Jeor (perempuan): 10 × 62 + 6,25 × 165 − 5 × 28 − 161 = 1.350,25 kkal. Hasil total dibulatkan ke 10 kkal terdekat.</p>
+        </div>
+      </div>
+
+      <div class="info-banner">
+        <span>ⓘ</span>
+        <div>
+          <strong style="display:block;color:var(--text-primary);">Estimasi, bukan target makan yang wajib diikuti</strong>
+          Kalkulator ini tidak ditujukan untuk anak, kehamilan, menyusui, atau kondisi medis tertentu. Kebutuhan nyata dipengaruhi kesehatan, aktivitas, dan respons tubuh.
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title-serif" style="margin-bottom:0.4rem;">Utamakan kualitas dan kecukupan.</h3>
+          <p style="font-size:0.9rem;color:var(--text-secondary);">Padukan makanan pokok, protein, sayur, buah, dan lemak sehat. Sinyal lapar dan kenyang tetap penting; tidak perlu menghitung setiap suapan.</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title-serif" style="margin-bottom:0.4rem;">Buat rencana yang realistis.</h3>
+          <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:1.1rem;">Untuk tujuan berat badan atau kebutuhan gizi khusus, dokter dan ahli gizi dapat membantu menyusun pendekatan yang aman.</p>
+          <a href="konsultasi.html" class="btn btn-outline btn-sm">Diskusikan dengan ahli</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-compact">
+        <strong style="font-family:var(--font-serif);font-size:1.1rem;font-weight:500;">Med-all · Sehat, bersama.</strong>
+        <div class="footer-links-inline">
+          <a href="index.html#aman">Tentang kami</a>
+          <a href="komunitas.html">Bantuan</a>
+          <a href="profil.html">Privasi</a>
+          <a href="profil.html">Syarat penggunaan</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Med-all · Informasi edukasi, bukan pengganti diagnosis. Darurat: 119 / IGD. Profil, fasilitas, jadwal, dan transaksi adalah contoh demonstrasi.
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+  <script>
+    let goalAdj = 0;
+    document.querySelectorAll('#kalGoalPills .pill').forEach(p => {
+      p.addEventListener('click', () => {
+        document.querySelectorAll('#kalGoalPills .pill').forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+        goalAdj = parseInt(p.dataset.adj, 10) || 0;
+      });
+    });
+
+    document.getElementById('btnHitungKal').addEventListener('click', () => {
+      const age = parseFloat(document.getElementById('kalUsia').value) || 28;
+      const gender = document.getElementById('kalGender').value;
+      const h = parseFloat(document.getElementById('kalTinggi').value) || 165;
+      const w = parseFloat(document.getElementById('kalBerat').value) || 62;
+      const factor = parseFloat(document.getElementById('kalAktivitas').value) || 1.375;
+
+      const bmr = gender === 'P' ? (10 * w + 6.25 * h - 5 * age - 161) : (10 * w + 6.25 * h - 5 * age + 5);
+      const rawTotal = bmr * factor + goalAdj;
+      const rounded = Math.round(rawTotal / 10) * 10;
+
+      document.getElementById('kalTotal').textContent = rounded.toLocaleString('id-ID');
+      document.getElementById('kalBmr').textContent = `${Math.round(bmr).toLocaleString('id-ID')} kkal`;
+      document.getElementById('kalFaktor').textContent = `× ${String(factor).replace('.', ',')}`;
+      document.getElementById('kalTdee').textContent = `${Math.round(rawTotal).toLocaleString('id-ID')} ≈ ${rounded.toLocaleString('id-ID')} kkal`;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,414 @@
+/* =========================================================
+   MED-ALL — GLOBAL DESIGN SYSTEM (RESPONSIVE: MOBILE, TABLET, DESKTOP)
+   ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Palet Warna Utama Med-all */
+  --bg-page: #F9F7F2;
+  --bg-card: #FFFFFF;
+  --bg-muted: #EFEFE7;
+  --bg-sand: #F2EEE4;
+  --bg-sand-soft: #F5F2EA;
+  --bg-hero: #E9E3BF;      /* kuning pasir di hero & band CTA mockup */
+  --bg-sage-soft: #EFF0E8; /* abu hijau lembut untuk section selang-seling */
+  --accent-lime: #D5D96B;  /* tombol kuning-hijau pada kartu Med-ask */
+
+  /* Warna Hijau Sage & Forest */
+  --green-dark: #25432B;
+  --green-dark-hover: #1B3320;
+  --green-olive: #56734B;
+  --green-sage: #7E9A74;
+
+  /* Warna Teks & Garis */
+  --text-main: #1E2820;
+  --text-secondary: #525E53;
+  --text-muted: #788479;
+  --border-light: #E4E1D8;
+  --border-card: #DFDCD2;
+
+  /* Tipografi */
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Radius & Bayangan */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 4px 20px rgba(37, 67, 43, 0.04);
+}
+
+/* Reset Dasar */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Container Responsif */
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding-left: clamp(16px, 4vw, 32px);
+  padding-right: clamp(16px, 4vw, 32px);
+}
+
+/* Tipografi Editorial */
+h1, h2, h3, .serif {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--green-dark);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+}
+
+.eyebrow {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green-olive);
+  margin-bottom: 10px;
+}
+
+/* =========================================================
+   NAVBAR & MENU RESPONSIF
+   ========================================================= */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(249, 247, 242, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--green-dark);
+}
+
+/* Logo Gambar Med-all (PNG Transparan) */
+.brand-logo-img {
+  height: 38px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-links a {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--green-dark);
+  font-weight: 600;
+  border-bottom-color: var(--green-dark);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mobile-menu-btn {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-sm);
+  padding: 7px 11px;
+  font-size: 1.1rem;
+  color: var(--green-dark);
+  cursor: pointer;
+}
+
+/* Drawer Navigasi Mobile */
+.mobile-drawer {
+  display: none;
+  background-color: var(--bg-page);
+  border-bottom: 1px solid var(--border-light);
+  padding: 16px clamp(16px, 4vw, 32px) 22px;
+}
+
+.mobile-drawer.open {
+  display: block;
+}
+
+.mobile-drawer a {
+  display: block;
+  padding: 11px 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-main);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.mobile-drawer a:last-child {
+  border-bottom: none;
+}
+
+/* =========================================================
+   TOMBOL (BUTTONS)
+   ========================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.btn-primary {
+  background-color: var(--green-dark);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background-color: var(--green-dark-hover);
+}
+
+.btn-outline {
+  background-color: var(--bg-card);
+  color: var(--green-dark);
+  border-color: var(--border-card);
+}
+
+.btn-outline:hover {
+  border-color: var(--green-dark);
+  background-color: var(--bg-sand-soft);
+}
+
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 0.8125rem;
+}
+
+/* =========================================================
+   KARTU & GRID RESPONSIF
+   ========================================================= */
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 3vw, 28px);
+  box-shadow: var(--shadow-soft);
+}
+
+.card-muted {
+  background-color: var(--bg-muted);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.card h3 {
+  font-size: 1.35rem;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--green-dark);
+}
+
+.card-link:hover {
+  text-decoration: underline;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+/* =========================================================
+   FOOTER GELAP MED-ALL (4 KOLOM, SESUAI MOCKUP)
+   ========================================================= */
+.footer {
+  background-color: var(--green-dark);
+  color: rgba(255, 255, 255, 0.82);
+  padding: 52px 0 32px;
+  margin-top: 0;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: clamp(24px, 4vw, 48px);
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.footer-brand h3 {
+  font-size: 1.7rem;
+  color: #FFFFFF;
+  margin-bottom: 10px;
+}
+
+.footer-brand p {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 260px;
+}
+
+.footer-col h4 {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--bg-hero);
+  margin-bottom: 14px;
+}
+
+.footer-col a {
+  display: block;
+  font-size: 0.85rem;
+  padding: 5px 0;
+}
+
+.footer-col a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  padding-top: 20px;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Tombol teks (tanpa border) dan varian lime, dipakai di beranda */
+.btn-text {
+  background: transparent;
+  color: var(--green-dark);
+  padding-left: 8px;
+  padding-right: 8px;
+}
+.btn-text:hover { text-decoration: underline; }
+
+.btn-lime {
+  background-color: var(--accent-lime);
+  color: var(--green-dark);
+}
+.btn-lime:hover { filter: brightness(0.95); }
+
+/* =========================================================
+   BREAKPOINT RESPONSIF (TABLET & MOBILE)
+   ========================================================= */
+@media (max-width: 960px) {
+  .nav-links {
+    display: none;
+  }
+  .mobile-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .brand-logo-img {
+    height: 30px;
+  }
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .navbar-inner {
+    height: 62px;
+  }
+}

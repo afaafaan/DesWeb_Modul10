@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Dokter — Med-all</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link" aria-label="Med-all Beranda">
+        <img src="logo-medall.png" alt="Logo Med-all" class="brand-logo-img" />
+      </a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="artikel.html">Artikel</a>
+        <a href="alat-kesehatan.html">Alat Kesehatan</a>
+        <a href="konsultasi.html" class="active">Konsultasi</a>
+        <a href="faskes.html">Faskes</a>
+        <a href="komunitas.html">Komunitas</a>
+      </nav>
+      <div class="header-actions">
+        <div class="a11y-controls" aria-label="Pengaturan tampilan">
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('sm')" title="Perkecil huruf">A-</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('normal')" title="Huruf normal">A</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('lg')" title="Perbesar huruf">A+</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.toggleDarkMode()" title="Ubah mode gelap/terang">Tema</button>
+        </div>
+        <a href="masuk.html" class="btn-account-header" data-header-account>Masuk</a>
+      </div>
+    </div>
+  </header>
+  <main class="page-main">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Beranda</a> / <a href="konsultasi.html">Konsultasi</a> / <span id="bcSpec">Dokter umum</span> / <span id="bcName">dr. Maya Putri</span></div>
+      <span class="eyebrow" id="docEyebrow">KONSULTASI / DOKTER UMUM / DR. MAYA PUTRI</span>
+      <h1 class="serif-title page-title">Kenali dokter pilihanmu.</h1>
+      <p class="page-lead">Pendekatan yang hangat, penjelasan yang jelas, dan ruang untuk pertanyaanmu.</p>
+
+      <div class="layout-2col">
+        <div>
+          <div class="doctor-profile-hero">
+            <img id="docAvatar" class="doctor-arch-avatar" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80" alt="dr. Maya Putri" />
+            <div>
+              <span class="eyebrow" id="docRoleBadge">DOKTER UMUM · PROFIL DEMO</span>
+              <h2 class="serif-title" id="docFullName" style="font-size:2.1rem;margin-bottom:0.35rem;">dr. Maya Putri</h2>
+              <p id="docExp" style="font-size:0.94rem;color:var(--text-secondary);margin-bottom:0.25rem;">8 tahun pengalaman · Bahasa Indonesia</p>
+              <p id="docClinic" style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0.95rem;">Klinik Tunas Sehat, Bandung</p>
+              <div class="pill-group" id="docTags" style="margin-bottom:0;">
+                <span class="pill">Dewasa</span>
+                <span class="pill">Kesehatan umum</span>
+                <span class="pill">Pencegahan</span>
+              </div>
+            </div>
+          </div>
+
+          <section style="margin-bottom:1.65rem;">
+            <h3 class="card-title-serif" style="font-size:1.45rem;margin-bottom:0.5rem;">Tentang dokter</h3>
+            <p id="docAbout" style="color:var(--text-secondary);line-height:1.7;">dr. Maya membantu pasien memahami keluhan sehari-hari dan membangun kebiasaan pencegahan yang realistis. Setiap konsultasi dimulai dengan mendengarkan cerita pasien dan menjelaskan pilihan langkah berikutnya dengan bahasa yang mudah dipahami.</p>
+          </section>
+
+          <section style="margin-bottom:1.65rem;">
+            <h3 class="card-title-serif" style="font-size:1.45rem;margin-bottom:0.5rem;">Pendidikan &amp; pengalaman</h3>
+            <p id="docEdu" style="color:var(--text-secondary);line-height:1.7;">• Pendidikan profesi dokter, Universitas Nusantara — 2018 • Dokter umum, Klinik Tunas Sehat — 2020–sekarang • Minat layanan: keluhan umum, edukasi hidup sehat, dan pemantauan kondisi dewasa.</p>
+          </section>
+
+          <div class="info-banner" style="margin-bottom:1.65rem;">
+            <span>ⓘ</span>
+            <div>
+              <strong style="display:block;color:var(--text-primary);">Batas konsultasi online</strong>
+              Pemeriksaan fisik atau tes penunjang mungkin diperlukan. Dokter dapat menyarankan kunjungan langsung. Nomor izin praktik harus diperiksa pada layanan nyata; profil ini fiktif.
+            </div>
+          </div>
+
+          <section>
+            <h3 class="card-title-serif" style="font-size:1.45rem;margin-bottom:0.45rem;">Lokasi praktik</h3>
+            <p id="docLocation" style="color:var(--text-secondary);">Klinik Tunas Sehat · Jl. Tunas No. 12, Bandung Senin–Sabtu, 08.00–20.00 WIB · Alamat demonstrasi</p>
+          </section>
+        </div>
+
+        <aside class="card">
+          <span class="eyebrow">PILIH JADWAL KONSULTASI</span>
+          <h3 class="serif-title" style="font-size:1.65rem;margin-bottom:0.25rem;">Ada waktu untukmu.</h3>
+          <p class="article-meta" style="margin-bottom:1rem;">Chat online · 30 menit · WIB</p>
+
+          <div class="pill-group" id="datePills" style="margin-bottom:1rem;">
+            <button type="button" class="pill active" data-date="Kamis, 29 Oktober 2026">Kam, 29 Okt</button>
+            <button type="button" class="pill" data-date="Jumat, 30 Oktober 2026">Jum, 30 Okt</button>
+            <button type="button" class="pill" data-date="Sabtu, 31 Oktober 2026">Sab, 31 Okt</button>
+          </div>
+
+          <strong id="selectedDateLabel" style="font-size:0.92rem;display:block;margin-bottom:0.65rem;">Kamis, 29 Oktober 2026</strong>
+          <div class="pill-group" id="timePills" style="padding-bottom:1.1rem;border-bottom:1px solid var(--border-light);margin-bottom:1rem;">
+            <button type="button" class="pill" data-time="09.00–09.30">09.00</button>
+            <button type="button" class="pill active" data-time="10.00–10.30">10.00</button>
+            <button type="button" class="pill" data-time="11.00–11.30">11.00</button>
+            <button type="button" class="pill" data-time="14.00–14.30">14.00</button>
+            <button type="button" class="pill" data-time="15.00–15.30">15.00</button>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;font-size:0.9rem;margin-bottom:0.45rem;">
+            <span style="color:var(--text-secondary);">Biaya konsultasi</span>
+            <strong id="docPrice">Rp75.000</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.9rem;margin-bottom:1.25rem;">
+            <span style="color:var(--text-secondary);">Biaya layanan</span>
+            <strong>Rp0</strong>
+          </div>
+
+          <a href="booking-konsultasi.html" id="btnLanjutBooking" class="btn btn-primary btn-block" style="margin-bottom:0.85rem;">Pilih jadwal &amp; lanjutkan →</a>
+          <p class="article-meta">Jadwal dan tarif merupakan contoh. Konfirmasi akhir tersedia pada halaman booking.</p>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-compact">
+        <strong style="font-family:var(--font-serif);font-size:1.1rem;font-weight:500;">Med-all · Sehat, bersama.</strong>
+        <div class="footer-links-inline">
+          <a href="index.html#aman">Tentang kami</a>
+          <a href="komunitas.html">Bantuan</a>
+          <a href="profil.html">Privasi</a>
+          <a href="profil.html">Syarat penggunaan</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Med-all · Informasi edukasi, bukan pengganti diagnosis. Darurat: 119 / IGD. Profil, fasilitas, jadwal, dan transaksi adalah contoh demonstrasi.
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+  <script>
+    const doctorsDB = {
+      maya: {
+        name: 'dr. Maya Putri', spec: 'Dokter umum', exp: '8 tahun pengalaman · Bahasa Indonesia',
+        clinic: 'Klinik Tunas Sehat, Bandung', price: 'Rp75.000',
+        img: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80',
+        tags: ['Dewasa', 'Kesehatan umum', 'Pencegahan'],
+        about: 'dr. Maya membantu pasien memahami keluhan sehari-hari dan membangun kebiasaan pencegahan yang realistis. Setiap konsultasi dimulai dengan mendengarkan cerita pasien dan menjelaskan pilihan langkah berikutnya dengan bahasa yang mudah dipahami.',
+        edu: '• Pendidikan profesi dokter, Universitas Nusantara — 2018 • Dokter umum, Klinik Tunas Sehat — 2020–sekarang • Minat layanan: keluhan umum, edukasi hidup sehat, dan pemantauan kondisi dewasa.',
+        loc: 'Klinik Tunas Sehat · Jl. Tunas No. 12, Bandung Senin–Sabtu, 08.00–20.00 WIB · Alamat demonstrasi'
+      },
+      bima: {
+        name: 'dr. Bima Saputra', spec: 'Dokter umum', exp: '10 tahun pengalaman · Bahasa Indonesia',
+        clinic: 'RS Rimbun Medika, Bandung', price: 'Rp85.000',
+        img: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=600&q=80',
+        tags: ['Keluhan akut', 'Kebugaran', 'Pemeriksaan awal'],
+        about: 'dr. Bima berfokus pada penanganan keluhan umum dewasa, kelelahan akibat pola kerja, serta pemulihan kebugaran dengan pendekatan komunikatif dan berbasis bukti.',
+        edu: '• Pendidikan profesi dokter, Universitas Padjadjaran — 2016 • Dokter umum, RS Rimbun Medika — 2018–sekarang • Minat layanan: kesehatan kerja, infeksi ringan, dan evaluasi gejala awal.',
+        loc: 'RS Rimbun Medika · Jl. Rimbun No. 8, Bandung Senin–Sabtu, 08.00–16.00 WIB · Alamat demonstrasi'
+      },
+      nisa: {
+        name: 'Nisa Aulia, S.Gz.', spec: 'Ahli gizi', exp: '6 tahun pengalaman · Bahasa Indonesia',
+        clinic: 'Klinik Tunas Sehat, Bandung', price: 'Rp100.000',
+        img: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=600&q=80',
+        tags: ['Gizi seimbang', 'Pengelolaan berat', 'Menu harian'],
+        about: 'Nisa mendampingi pasien menyusun pola makan realistis tanpa diet ekstrem, menyesuaikan kebutuhan nutrisi dengan rutinitas harian dan preferensi makanan lokal.',
+        edu: '• Sarjana Ilmu Gizi, Institut Pertanian Bogor — 2020 • Ahli Gizi Klinis, Klinik Tunas Sehat — 2021–sekarang • Minat layanan: gizi seimbang keluarga, edukasi porsi, dan pemantauan metabolik.',
+        loc: 'Klinik Tunas Sehat · Jl. Tunas No. 12, Bandung Senin–Jumat, 09.00–17.00 WIB · Alamat demonstrasi'
+      },
+      ratih: {
+        name: 'Ratih Sari, M.Psi.', spec: 'Psikolog klinis', exp: '7 tahun pengalaman · Bahasa Indonesia',
+        clinic: 'Ruang Pulih Bandung', price: 'Rp180.000',
+        img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80',
+        tags: ['Manajemen stres', 'Kualitas tidur', 'Keseimbangan hidup'],
+        about: 'Ratih menyediakan ruang aman tanpa penghakiman untuk membantu klien mengelola stres kerja, kecemasan ringan, dan membangun kebiasaan istirahat mental yang sehat.',
+        edu: '• Magister Profesi Psikologi Klinis, Universitas Indonesia — 2019 • Psikolog Klinis Praktik Mandiri — 2020–sekarang • Minat layanan: stres harian, regulasi emosi, dan kesehatan mental dewasa.',
+        loc: 'Klinik Tunas Sehat · Jl. Tunas No. 12, Bandung Selasa–Sabtu, 09.00–18.00 WIB · Alamat demonstrasi'
+      },
+      aditya: {
+        name: 'dr. Aditya, Sp.A', spec: 'Dokter anak', exp: '12 tahun pengalaman · Bahasa Indonesia',
+        clinic: 'RS Rimbun Medika, Bandung', price: 'Rp150.000',
+        img: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80',
+        tags: ['Tumbuh kembang', 'Imunisasi', 'Nutrisi anak'],
+        about: 'dr. Aditya mendampingi orang tua memantau tumbuh kembang anak, jadwal imunisasi, serta keluhan ringan pada bayi dan anak dengan penjelasan yang menenangkan.',
+        edu: '• Spesialis Ilmu Kesehatan Anak, Universitas Gadjah Mada — 2014 • Dokter Spesialis Anak, RS Rimbun Medika — 2016–sekarang • Minat layanan: nutrisi anak, pemantauan tumbuh kembang, dan edukasi orang tua.',
+        loc: 'RS Rimbun Medika · Jl. Rimbun No. 8, Bandung Senin–Sabtu, 08.00–15.00 WIB · Alamat demonstrasi'
+      },
+      sinta: {
+        name: 'dr. Sinta Dewi', spec: 'Dokter umum', exp: '5 tahun pengalaman · Bahasa Indonesia',
+        clinic: 'Klinik Tunas Sehat, Bandung', price: 'Rp75.000',
+        img: 'https://images.unsplash.com/photo-1651008376811-b90baee60c1f?auto=format&fit=crop&w=600&q=80',
+        tags: ['Kesehatan keluarga', 'Gaya hidup sehat', 'Konsultasi awal'],
+        about: 'dr. Sinta membantu pasien mengurai keluhan awal dengan bahasa sederhana dan menyusun langkah perawatan mandiri yang aman sebelum pemeriksaan lanjutan.',
+        edu: '• Pendidikan profesi dokter, Universitas Airlangga — 2021 • Dokter umum, Klinik Tunas Sehat — 2022–sekarang • Minat layanan: edukasi pencegahan dan kesehatan primer keluarga.',
+        loc: 'Klinik Tunas Sehat · Jl. Tunas No. 12, Bandung Senin–Sabtu, 10.00–20.00 WIB · Alamat demonstrasi'
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const docKey = params.get('doc') || 'maya';
+    const doc = doctorsDB[docKey] || doctorsDB.maya;
+
+    document.getElementById('bcSpec').textContent = doc.spec;
+    document.getElementById('bcName').textContent = doc.name;
+    document.getElementById('docEyebrow').textContent = `KONSULTASI / ${doc.spec.toUpperCase()} / ${doc.name.toUpperCase()}`;
+    document.getElementById('docRoleBadge').textContent = `${doc.spec.toUpperCase()} · PROFIL DEMO`;
+    document.getElementById('docFullName').textContent = doc.name;
+    document.getElementById('docExp').textContent = doc.exp;
+    document.getElementById('docClinic').textContent = doc.clinic;
+    document.getElementById('docAvatar').src = doc.img;
+    document.getElementById('docAbout').textContent = doc.about;
+    document.getElementById('docEdu').textContent = doc.edu;
+    document.getElementById('docLocation').textContent = doc.loc;
+    document.getElementById('docPrice').textContent = doc.price;
+    document.getElementById('docTags').innerHTML = doc.tags.map(t => `<span class="pill">${t}</span>`).join('');
+
+    let chosenDate = 'Kamis, 29 Oktober 2026';
+    let chosenTime = '10.00–10.30';
+
+    document.querySelectorAll('#datePills .pill').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#datePills .pill').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      chosenDate = b.dataset.date;
+      document.getElementById('selectedDateLabel').textContent = chosenDate;
+    }));
+
+    document.querySelectorAll('#timePills .pill').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#timePills .pill').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      chosenTime = b.dataset.time;
+    }));
+
+    document.getElementById('btnLanjutBooking').addEventListener('click', () => {
+      localStorage.setItem('medall_booking', JSON.stringify({
+        docName: doc.name, docSpec: doc.spec, docExp: doc.exp.split('·')[0].trim(),
+        docClinic: doc.clinic.split(',')[0], docPrice: doc.price, docImg: doc.img,
+        date: chosenDate, time: chosenTime
+      }));
+    });
+  </script>
+</body>
+</html>

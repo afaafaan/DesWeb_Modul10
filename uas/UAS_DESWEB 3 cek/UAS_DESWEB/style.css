@@ -1,0 +1,1278 @@
+/* =========================================================
+   MED-ALL — DESIGN SYSTEM & RESPONSIVE STYLESHEET
+   Palet: #324D34 (Forest), #729979 (Sage), #719442 (Olive),
+          #EBE4C2 (Sand Header), #F9F7F2 (Warm Cream Bg)
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-page: #F9F7F2;
+  --bg-header: #EBE4C2;
+  --bg-sand-card: #EAE4C4;
+  --bg-soft-olive: #EEF1E6;
+  --bg-surface: #FFFFFF;
+  --bg-sidebar: #F2F0E6;
+  --bg-alert: #F6E6E1;
+  --text-alert: #8A3B2B;
+
+  --forest: #324D34;
+  --forest-hover: #253B27;
+  --sage: #729979;
+  --olive: #719442;
+  --olive-accent: #D3D464;
+  --border-sand: #CECDA9;
+  --border-light: #DFDEC8;
+
+  --text-primary: #2B3A2C;
+  --text-secondary: #5A665B;
+  --text-muted: #788278;
+
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+}
+
+/* Mode Gelap (Dark Mode) sesuai Laporan Tabel 3.1 */
+body.dark-mode {
+  --bg-page: #0E1813;
+  --bg-header: #15241D;
+  --bg-sand-card: #1B2E25;
+  --bg-soft-olive: #182921;
+  --bg-surface: #13211A;
+  --bg-sidebar: #111E17;
+  --bg-alert: #331D1A;
+  --text-alert: #F2A699;
+
+  --forest: #6FCB9F;
+  --forest-hover: #8ADBB4;
+  --sage: #589E7C;
+  --olive: #87C99E;
+  --border-sand: #2A4236;
+  --border-light: #24382E;
+
+  --text-primary: #E7F1EB;
+  --text-secondary: #B4C7BC;
+  --text-muted: #889E92;
+}
+
+body.dark-mode .btn-primary,
+body.dark-mode .pill.active,
+body.dark-mode .sidebar-link.active,
+body.dark-mode .day-pill.active,
+body.dark-mode .slot-pill.active {
+  color: #0E1813 !important;
+}
+
+body.dark-mode .site-footer {
+  background-color: #09100C;
+  border-top: 1px solid #24382E;
+}
+
+/* Pengaturan Ukuran Huruf */
+html.font-lg { font-size: 18px; }
+html.font-sm { font-size: 14.5px; }
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* =========================================================
+   HEADER & NAVIGASI (Kontras Krem #EBE4C2 terpisah dari isi)
+   ========================================================= */
+.site-header {
+  background-color: var(--bg-header);
+  border-bottom: 1px solid var(--border-sand);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.brand-logo-img {
+  height: 38px;
+  width: auto;
+  object-fit: contain;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.main-nav a {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  padding: 0.35rem 0.2rem;
+  transition: color 0.2s, opacity 0.2s;
+  white-space: nowrap;
+}
+
+.main-nav a:hover {
+  color: var(--forest);
+}
+
+.main-nav a.active {
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.a11y-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.btn-a11y {
+  background: transparent;
+  border: 1px solid var(--border-sand);
+  border-radius: var(--radius-pill);
+  padding: 0.32rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: background 0.2s;
+}
+
+.btn-a11y:hover {
+  background: rgba(50, 77, 52, 0.08);
+}
+
+.btn-account-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--border-sand);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.25);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.btn-account-header:hover {
+  background: var(--forest);
+  color: #FFFFFF;
+  border-color: var(--forest);
+}
+
+/* =========================================================
+   TIPOGRAFI & CONTAINER UMUM
+   ========================================================= */
+.container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  width: 100%;
+}
+
+.page-main {
+  flex: 1;
+  padding: 2rem 0 4rem;
+}
+
+.breadcrumb {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+  color: var(--forest);
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--olive);
+  margin-bottom: 0.55rem;
+  display: block;
+}
+
+.serif-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: var(--forest);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+
+.page-title {
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  margin-bottom: 0.65rem;
+}
+
+.section-title {
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  margin-bottom: 0.65rem;
+}
+
+.card-title-serif {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 1.32rem;
+  color: var(--forest);
+  line-height: 1.3;
+}
+
+.page-lead {
+  font-size: 1.02rem;
+  color: var(--text-secondary);
+  max-width: 680px;
+  margin-bottom: 1.75rem;
+}
+
+/* =========================================================
+   TOMBOL & PIL
+   ========================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.45rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.btn-primary {
+  background-color: var(--forest);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background-color: var(--forest-hover);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border-color: var(--border-sand);
+  color: var(--forest);
+}
+
+.btn-outline:hover {
+  background-color: var(--bg-soft-olive);
+  border-color: var(--forest);
+}
+
+.btn-accent {
+  background-color: var(--olive-accent);
+  color: #1F3321;
+}
+
+.btn-accent:hover {
+  filter: brightness(0.95);
+}
+
+.btn-sm {
+  padding: 0.48rem 1.05rem;
+  font-size: 0.85rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.75rem;
+}
+
+.pill {
+  padding: 0.48rem 1.1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-sand);
+  background-color: var(--bg-soft-olive);
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pill:hover {
+  border-color: var(--forest);
+}
+
+.pill.active {
+  background-color: var(--forest);
+  color: #FFFFFF;
+  border-color: var(--forest);
+}
+
+/* =========================================================
+   KARTU & FORM INPUT
+   ========================================================= */
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 1.65rem;
+}
+
+.card-sand {
+  background-color: var(--bg-sand-card);
+  border: 1px solid var(--border-sand);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+}
+
+.card-soft {
+  background-color: var(--bg-soft-olive);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.4rem;
+}
+
+.alert-banner {
+  background-color: var(--bg-alert);
+  color: var(--text-alert);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.35rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.info-banner {
+  background-color: var(--bg-soft-olive);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.35rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.field-box {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-sand);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.field-box label {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.field-box input,
+.field-box select,
+.field-box textarea {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  width: 100%;
+}
+
+.field-box textarea {
+  resize: vertical;
+  min-height: 95px;
+  line-height: 1.55;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem;
+  margin-bottom: 0.9rem;
+}
+
+.form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9rem;
+  margin-bottom: 0.9rem;
+}
+
+/* =========================================================
+   BERANDA (INDEX.HTML) — PERSIS MOCKUP DESKTOP & MOBILE
+   ========================================================= */
+.hero-section {
+  background-color: var(--bg-header);
+  padding: 3.2rem 0 2.4rem;
+  border-bottom: 1px solid var(--border-sand);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 4.8vw, 3.65rem);
+  font-weight: 400;
+  color: var(--forest);
+  line-height: 1.12;
+  margin-bottom: 1.1rem;
+}
+
+.hero-desc {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  max-width: 500px;
+  margin-bottom: 1.75rem;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.hero-trust-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.hero-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.arch-photo {
+  width: 100%;
+  max-width: 410px;
+  aspect-ratio: 4 / 4.2;
+  object-fit: cover;
+  border-radius: 210px 210px 22px 22px;
+  box-shadow: 0 12px 30px rgba(35, 53, 37, 0.08);
+}
+
+.hero-habit-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-sand);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1.25rem;
+  width: 100%;
+  max-width: 410px;
+  margin-top: -1.4rem;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  box-shadow: 0 6px 20px rgba(35, 53, 37, 0.06);
+}
+
+.hero-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(50, 77, 52, 0.12);
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.hero-pillars div {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.home-section {
+  padding: 4.2rem 0;
+}
+
+.home-section-sand {
+  background-color: var(--bg-header);
+  padding: 4.2rem 0;
+}
+
+.home-section-olive {
+  background-color: var(--bg-soft-olive);
+  padding: 4.2rem 0;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.tool-card-home {
+  background: var(--bg-soft-olive);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.tool-card-home:hover {
+  transform: translateY(-3px);
+  border-color: var(--forest);
+}
+
+.article-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.article-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  margin-bottom: 0.25rem;
+}
+
+.article-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--forest);
+  line-height: 1.3;
+}
+
+.article-meta {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.support-card-dark {
+  background-color: #324D34;
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 2.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.4rem;
+}
+
+.support-card-dark .eyebrow {
+  color: #C7D8B6;
+}
+
+.support-card-dark h3 {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 400;
+  line-height: 1.22;
+}
+
+.support-sample-box {
+  background: #F9F7F2;
+  color: #2B3A2C;
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.25rem;
+  font-size: 0.9rem;
+}
+
+/* =========================================================
+   KARTU DOKTER BESAR (KONSULTASI.HTML & PROFIL-DOKTER.HTML)
+   ========================================================= */
+.doctor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.doctor-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.doctor-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(35, 53, 37, 0.06);
+}
+
+.doctor-card-photo {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: var(--radius-md);
+}
+
+.doctor-card-name {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--forest);
+}
+
+.doctor-card-info {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.doctor-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-light);
+  margin-top: 0.25rem;
+}
+
+.doctor-price {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--forest);
+}
+
+.doctor-profile-hero {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border-sand);
+  margin-bottom: 1.75rem;
+}
+
+.doctor-arch-avatar {
+  width: 195px;
+  height: 225px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 105px 105px 20px 20px;
+  flex-shrink: 0;
+  border: 1px solid var(--border-sand);
+}
+
+/* =========================================================
+   LAYOUT 2 KOLOM & SIDEBAR DASHBOARD
+   ========================================================= */
+.layout-2col {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.layout-2col-equal {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.dashboard-shell {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: calc(100vh - 140px);
+}
+
+.dashboard-sidebar {
+  background-color: var(--bg-sidebar);
+  border-right: 1px solid var(--border-light);
+  padding: 2rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 1.25rem;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  padding: 0.72rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: all 0.2s;
+}
+
+.sidebar-link:hover {
+  background-color: rgba(50, 77, 52, 0.08);
+}
+
+.sidebar-link.active {
+  background-color: var(--forest);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.dashboard-content {
+  padding: 2.2rem 2.5rem 4rem;
+  max-width: 980px;
+  width: 100%;
+}
+
+/* =========================================================
+   PETA ILUSTRASI FASKES
+   ========================================================= */
+.map-illustration {
+  position: relative;
+  width: 100%;
+  height: 410px;
+  background-color: #E3E7D8;
+  border: 1px solid var(--border-sand);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.map-road-h {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.map-road-v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.map-park {
+  position: absolute;
+  background: #CCD6BE;
+  border-radius: 24px;
+}
+
+.map-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.map-pin-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.map-pin-label {
+  background: #FFFFFF;
+  color: #2B3A2C;
+  padding: 0.25rem 0.65rem;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  white-space: nowrap;
+}
+
+/* =========================================================
+   TOGGLE SWITCH (PROFIL & PRIVASI)
+   ========================================================= */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: #C5C7B2;
+  transition: .25s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .25s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: var(--forest);
+}
+
+input:checked + .slider:before {
+  transform: translateX(20px);
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.site-footer {
+  background-color: #324D34;
+  color: #E5ECE5;
+  padding: 3rem 0 2rem;
+  margin-top: auto;
+}
+
+.footer-grid-4 {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.footer-compact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.footer-links-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  font-size: 0.85rem;
+  color: #C7D6C8;
+}
+
+.footer-col h4 {
+  color: #D3D464;
+  font-size: 0.85rem;
+  margin-bottom: 0.85rem;
+}
+
+.footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.88rem;
+  color: #D3DFD4;
+}
+
+.footer-bottom {
+  padding-top: 1.25rem;
+  font-size: 0.78rem;
+  color: #B4C5B6;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   MODAL DIALOG (RUANG SEHAT MILIKMU)
+   ========================================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 32, 22, 0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  z-index: 999;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-box {
+  background: var(--bg-page);
+  border: 1px solid var(--border-sand);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  max-width: 440px;
+  width: 100%;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================================================
+   RESPONSIVE: TABLET (<= 992px) & HP / MOBILE (<= 680px)
+   ========================================================= */
+@media (max-width: 992px) {
+  .hero-grid,
+  .layout-2col,
+  .layout-2col-equal {
+    grid-template-columns: 1fr;
+  }
+
+  .doctor-grid,
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dashboard-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--border-light);
+    padding: 1.25rem 1.5rem;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 0.35rem;
+  }
+
+  .sidebar-link {
+    white-space: nowrap;
+  }
+
+  .dashboard-content {
+    padding: 1.75rem 1.5rem 3rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .header-inner {
+    flex-wrap: wrap;
+    padding: 0.75rem 1rem;
+  }
+
+  .brand-logo-img {
+    height: 31px;
+  }
+
+  /* Navigasi bawah header model pil horizontal persis mockup HP */
+  .main-nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    gap: 0.45rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid rgba(50, 77, 52, 0.12);
+    justify-content: space-between;
+  }
+
+  .main-nav a {
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.84rem;
+  }
+
+  .main-nav a.active {
+    background-color: var(--forest);
+    color: #FFFFFF;
+  }
+
+  .doctor-grid,
+  .grid-3,
+  .grid-2,
+  .form-grid-2,
+  .form-grid-3,
+  .hero-pillars,
+  .footer-grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .doctor-profile-hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .doctor-arch-avatar {
+    width: 165px;
+    height: 190px;
+  }
+
+  .arch-photo {
+    max-width: 310px;
+  }
+
+  .a11y-controls {
+    display: none;
+  }
+}
+
+/* =========================================================
+   TAMBAHAN KOMPONEN SESUAI MOCKUP TERBARU
+   ========================================================= */
+.btn-account-header {
+  background-color: var(--forest);
+  color: #FFFFFF;
+  border-color: var(--forest);
+}
+
+.btn-ghost-link {
+  background: transparent;
+  border: none;
+  color: var(--forest);
+  font-weight: 700;
+}
+
+.hero-quick-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.quick-card-white {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.quick-card-white:hover {
+  transform: translateY(-2px);
+  border-color: var(--forest);
+}
+
+.quick-card-white strong {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  font-weight: 500;
+  color: var(--forest);
+}
+
+.quick-card-white span {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.form-group-stack {
+  margin-bottom: 1.15rem;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--forest);
+  margin-bottom: 0.45rem;
+}
+
+.input-pill-box {
+  width: 100%;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-sand);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.1rem;
+  font-size: 0.96rem;
+  color: var(--text-primary);
+  outline: none;
+}
+
+.input-pill-box:focus {
+  border-color: var(--forest);
+}
+
+.severity-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+}
+
+.week-tracker-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+}
+
+.day-pill {
+  background-color: var(--bg-page);
+  border-radius: var(--radius-pill);
+  padding: 0.7rem 0.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.day-pill.active {
+  background-color: var(--forest);
+  color: #FFFFFF;
+}
+
+.chat-bubble-user {
+  background-color: var(--forest);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 1.15rem 1.35rem;
+}
+
+.chat-input-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-sand);
+  border-radius: var(--radius-pill);
+  padding: 0.5rem 0.65rem 0.5rem 1.2rem;
+}
+
+.chat-input-pill input {
+  border: none;
+  background: transparent;
+  outline: none;
+  width: 100%;
+  font-size: 0.92rem;
+}
+
+.chat-input-pill button {
+  background: none;
+  border: none;
+  color: var(--forest);
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  padding: 0.45rem 0.75rem;
+}
+
+@media (max-width: 680px) {
+  .main-nav {
+    border-top: none;
+    padding-top: 0.35rem;
+  }
+}

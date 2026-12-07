@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detail Diskusi — Med-all</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link" aria-label="Med-all Beranda">
+        <img src="logo-medall.png" alt="Logo Med-all" class="brand-logo-img" />
+      </a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="artikel.html">Artikel</a>
+        <a href="alat-kesehatan.html">Alat Kesehatan</a>
+        <a href="konsultasi.html">Konsultasi</a>
+        <a href="faskes.html">Faskes</a>
+        <a href="komunitas.html" class="active">Komunitas</a>
+      </nav>
+      <div class="header-actions">
+        <div class="a11y-controls" aria-label="Pengaturan tampilan">
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('sm')" title="Perkecil huruf">A-</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('normal')" title="Huruf normal">A</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('lg')" title="Perbesar huruf">A+</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.toggleDarkMode()" title="Ubah mode gelap/terang">Tema</button>
+        </div>
+        <a href="masuk.html" class="btn-account-header" data-header-account>Masuk</a>
+      </div>
+    </div>
+  </header>
+  <main class="page-main">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Beranda</a> / <a href="komunitas.html">Komunitas</a> / <span>Kebiasaan sehat</span></div>
+      <span class="eyebrow">KOMUNITAS / KEBIASAAN SEHAT</span>
+      <h1 class="serif-title page-title">Mulai jalan pagi 15 menit, siapa mau ikut?</h1>
+      <p class="page-lead">Ruang berbagi pengalaman · Kebiasaan sehat · Bukan nasihat medis.</p>
+
+      <div class="layout-2col">
+        <div style="display:flex;flex-direction:column;gap:1.5rem;">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;">
+              <strong style="font-size:0.95rem;">Rani · Anggota komunitas</strong>
+              <span class="article-meta">28 Oktober 2026 · 07.30</span>
+            </div>
+            <p style="margin-bottom:0.85rem;">Aku sedang mencoba rutin jalan sebelum kerja. Targetku sederhana: keluar rumah dan jalan santai 15 menit, tiga kali seminggu. Selama ini yang paling susah justru mulai, apalagi saat pagi terasa sibuk.</p>
+            <p style="margin-bottom:1.25rem;">Hari ini berhasil jalan di sekitar rumah dan rasanya menyenangkan bisa melihat matahari pagi. Ada tips supaya lebih konsisten tanpa merasa harus selalu sempurna? Kalau ada yang baru mulai juga, yuk saling menyemangati.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+              <button type="button" class="btn btn-outline btn-sm" id="btnDukungThread">Dukung · <span id="dukungCount">24</span> ♡</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="this.textContent='Tersimpan ✓'">Simpan 🔖</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="alert('Laporan diterima oleh tim moderator.')">Laporkan ⚑</button>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h2 class="serif-title" style="font-size:1.55rem;" id="balasanHeading">12 balasan</h2>
+            <span class="article-meta">Paling awal ▾</span>
+          </div>
+
+          <div id="replyList" style="display:flex;flex-direction:column;gap:1rem;">
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;">
+                <strong>Dimas</strong><span class="article-meta">08.05 WIB</span>
+              </div>
+              <p style="font-size:0.92rem;color:var(--text-secondary);margin-bottom:0.75rem;">Aku menyiapkan sepatu dekat pintu malam sebelumnya. Biasanya mulai dari 5 menit dulu, jadi terasa lebih ringan. Semangat, Rani!</p>
+              <div class="card-soft" style="padding:0.75rem 1rem;font-size:0.85rem;">Rani membalas: Ide bagus, aku coba siapkan sepatunya malam ini. Terima kasih!</div>
+            </div>
+
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;">
+                <strong data-user-full>Nadia Rahma</strong><span class="article-meta">08.22 WIB</span>
+              </div>
+              <p style="font-size:0.92rem;color:var(--text-secondary);">Aku juga baru mulai. Kalau pagi terlewat, aku pilih jalan singkat setelah makan siang. Senang melihat ada teman seperjalanan.</p>
+            </div>
+
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;">
+                <strong>Tim Moderator</strong><span class="article-meta">08.40 WIB</span>
+              </div>
+              <p style="font-size:0.92rem;color:var(--text-secondary);">Terima kasih sudah berbagi dukungan. Pilih aktivitas sesuai kemampuan. Bila timbul nyeri dada, sesak yang tidak biasa, atau pusing, hentikan aktivitas dan cari bantuan kesehatan.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title-serif" style="font-size:1.45rem;margin-bottom:0.35rem;">Tambahkan dukunganmu</h3>
+            <p class="article-meta" style="margin-bottom:0.95rem;">Masuk sebagai <span data-user-full>Nadia Rahma</span> · Gunakan bahasa yang ramah.</p>
+            <div class="field-box" style="margin-bottom:1rem;">
+              <label for="replyText">Balasan</label>
+              <textarea id="replyText" placeholder="Bagikan pengalaman atau dukungan, tanpa memberikan diagnosis..."></textarea>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="btnKirimBalasan">Kirim balasan</button>
+          </div>
+        </div>
+
+        <aside style="display:flex;flex-direction:column;gap:1.25rem;">
+          <div class="card">
+            <span class="eyebrow">RUANG YANG SALING MENJAGA</span>
+            <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:1rem;">Jangan menyertakan identitas, kontak pribadi, atau anjuran obat. Pengalaman tiap orang tidak selalu cocok untuk orang lain.</p>
+            <a href="komunitas.html" class="btn btn-outline btn-block btn-sm">Baca pedoman</a>
+          </div>
+          <div class="card-soft">
+            <strong style="font-size:0.9rem;display:block;margin-bottom:0.3rem;">ⓘ Perlu bantuan medis?</strong>
+            <p style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:0.95rem;">Komunitas tidak dapat memberikan diagnosis. Pilih konsultasi dengan dokter untuk pertanyaan personal. Darurat: 119 / IGD.</p>
+            <a href="konsultasi.html" class="btn btn-outline btn-block btn-sm">Temukan dokter</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-compact">
+        <strong style="font-family:var(--font-serif);font-size:1.1rem;font-weight:500;">Med-all · Sehat, bersama.</strong>
+        <div class="footer-links-inline">
+          <a href="index.html#aman">Tentang kami</a>
+          <a href="komunitas.html">Bantuan</a>
+          <a href="profil.html">Privasi</a>
+          <a href="profil.html">Syarat penggunaan</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Med-all · Informasi edukasi, bukan pengganti diagnosis. Darurat: 119 / IGD. Profil, fasilitas, jadwal, dan transaksi adalah contoh demonstrasi.
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+  <script>
+    let likes = 24;
+    document.getElementById('btnDukungThread').addEventListener('click', () => {
+      likes++;
+      document.getElementById('dukungCount').textContent = likes;
+    });
+    document.getElementById('btnKirimBalasan').addEventListener('click', () => {
+      const txt = document.getElementById('replyText').value.trim();
+      if (!txt) return;
+      const div = document.createElement('div');
+      div.className = 'card';
+      div.innerHTML = `<div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;"><strong>${MedAllApp.getUser().fullName}</strong><span class="article-meta">Baru saja</span></div><p style="font-size:0.92rem;color:var(--text-secondary);">${txt}</p>`;
+      document.getElementById('replyList').appendChild(div);
+      document.getElementById('replyText').value = '';
+    });
+  </script>
+</body>
+</html>

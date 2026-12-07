@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Med-all — Langkah kecil, hidup lebih sehat</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .ico { width: 20px; height: 20px; flex: none; }
+    .section { padding: clamp(44px, 6vw, 72px) 0; }
+    .sec-sage { background-color: var(--bg-sage-soft); }
+    .sec-sand { background-color: var(--bg-hero); }
+    .section h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); font-weight: 500; margin-bottom: 26px; }
+    .lead { font-size: 0.95rem; color: var(--text-secondary); max-width: 470px; margin-bottom: 22px; }
+    .note { font-size: 0.78rem; color: var(--text-muted); margin-top: 14px; }
+
+    /* ---------- HERO ---------- */
+    .hero { background-color: var(--bg-hero); padding-top: clamp(40px, 6vw, 72px); }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+    .hero h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 500; margin-bottom: 18px; max-width: 520px; }
+    .hero .lead { font-size: 1rem; }
+    .hero-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .hero-note { display: flex; align-items: center; gap: 8px; margin-top: 22px; font-size: 0.78rem; color: var(--text-muted); }
+    .hero-note .ico { width: 15px; height: 15px; }
+    .hero-visual { max-width: 400px; margin-left: auto; width: 100%; }
+    .hero-arch { border-radius: 999px 999px var(--radius-md) var(--radius-md); overflow: hidden; background: var(--bg-sand); }
+    .hero-arch img { width: 100%; aspect-ratio: 4 / 4.5; object-fit: cover; }
+    .hero-tip { display: flex; gap: 12px; align-items: center; margin-top: 10px; background: var(--bg-page); border-radius: var(--radius-md); padding: 14px 16px; }
+    .hero-tip .ico { color: var(--green-olive); }
+    .hero-tip small { display: block; font-size: 0.66rem; letter-spacing: .08em; font-weight: 700; color: var(--text-muted); }
+    .hero-tip span { font-size: 0.85rem; font-weight: 600; color: var(--green-dark); }
+    .trust-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: clamp(32px, 5vw, 56px); padding: 20px 0 22px; border-top: 1px solid rgba(37, 67, 43, 0.12); font-size: 0.82rem; color: var(--text-secondary); }
+    .trust-strip div { display: flex; align-items: center; gap: 10px; }
+    .trust-strip div:nth-child(2) { justify-content: center; }
+    .trust-strip div:nth-child(3) { justify-content: flex-end; }
+    .trust-strip .ico { width: 16px; height: 16px; color: var(--green-olive); }
+
+    /* ---------- KARTU ALAT ---------- */
+    .tool-card { background: var(--bg-sage-soft); border-radius: var(--radius-md); padding: 26px 24px; display: flex; flex-direction: column; }
+    .tool-card .ico { width: 24px; height: 24px; color: var(--green-olive); margin-bottom: 18px; }
+    .tool-card h3 { font-size: 1.35rem; font-weight: 500; margin-bottom: 8px; }
+    .tool-card p { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 18px; flex: 1; }
+
+    /* ---------- ARTIKEL ---------- */
+    .art-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-md); margin-bottom: 14px; }
+    .tag { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green-olive); margin-bottom: 6px; }
+    .art-card h3 { font-size: 1.3rem; font-weight: 500; margin-bottom: 8px; }
+    .art-card h3 a:hover { text-decoration: underline; }
+    .meta { font-size: 0.75rem; color: var(--text-muted); }
+    .more-row { margin-top: 28px; }
+
+    /* ---------- DUKUNGAN ---------- */
+    .support-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
+    .ask-card { background: var(--green-dark); color: #fff; border-radius: var(--radius-lg); padding: clamp(24px, 3.5vw, 36px); display: flex; flex-direction: column; }
+    .ask-card .eyebrow { color: var(--bg-hero); }
+    .ask-card h3 { color: #fff; font-size: clamp(1.6rem, 2.6vw, 2rem); font-weight: 500; margin-bottom: 12px; }
+    .ask-card > p { font-size: 0.88rem; color: rgba(255,255,255,.8); margin-bottom: 20px; }
+    .ask-sample { background: var(--bg-page); color: var(--text-main); border-radius: var(--radius-md); padding: 16px 18px; margin-bottom: 22px; }
+    .ask-sample strong { display: block; font-size: 0.88rem; margin-bottom: 4px; }
+    .ask-sample span { font-size: 0.8rem; color: var(--text-secondary); }
+    .ask-card .btn { align-self: flex-start; margin-top: auto; }
+    .doc-card { background: var(--bg-card); border: 1px solid var(--border-card); border-radius: var(--radius-lg); padding: clamp(24px, 3.5vw, 36px); box-shadow: var(--shadow-soft); }
+    .doc-card h3 { font-size: clamp(1.6rem, 2.6vw, 2rem); font-weight: 500; margin-bottom: 12px; }
+    .doc-card > p { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 20px; }
+    .doc-row { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
+    .doc-row img { width: 64px; height: 64px; border-radius: var(--radius-sm); object-fit: cover; }
+    .doc-row strong { display: block; font-size: 0.95rem; }
+    .doc-row span { font-size: 0.8rem; color: var(--text-secondary); display: block; }
+    .doc-price { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-secondary); padding: 12px 0 18px; }
+    .doc-price strong { color: var(--text-main); }
+
+    /* ---------- FASKES ---------- */
+    .faskes-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(28px, 5vw, 56px); align-items: center; }
+    .faskes-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-md); }
+    .faskes-grid h2 { margin-bottom: 14px; }
+
+    /* ---------- KOMUNITAS ---------- */
+    .com-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+    .com-grid h2 { margin-bottom: 14px; }
+    .thread { display: block; padding: 16px 0; border-bottom: 1px solid var(--border-card); }
+    .thread:first-child { padding-top: 0; }
+    .thread h4 { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 500; color: var(--green-dark); margin: 4px 0; }
+    .thread:hover h4 { text-decoration: underline; }
+
+    /* ---------- DASHBOARD ---------- */
+    .dash-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+    .dash-grid h2 { margin-bottom: 14px; }
+    .dash-card { background: var(--bg-card); border-radius: var(--radius-lg); padding: clamp(22px, 3vw, 30px); box-shadow: var(--shadow-soft); }
+    .dash-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
+    .dash-head h3 { font-size: 1.4rem; font-weight: 500; }
+    .dash-head small { font-size: 0.78rem; color: var(--text-muted); }
+    .dash-head .ico { color: var(--green-sage); width: 22px; height: 22px; }
+    .stat-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid var(--border-light); }
+    .stat-row span { font-size: 0.85rem; font-weight: 600; }
+    .stat-row small { display: block; font-size: 0.72rem; font-weight: 400; color: var(--text-muted); }
+    .stat-row strong { font-size: 1rem; white-space: nowrap; }
+
+    /* ---------- KEAMANAN & FAQ ---------- */
+    .safe-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; padding-bottom: 32px; border-bottom: 1px solid var(--border-light); }
+    .safe-grid .ico { color: var(--green-olive); margin-bottom: 12px; }
+    .safe-grid h3 { font-size: 1.2rem; font-weight: 500; margin-bottom: 6px; }
+    .safe-grid p { font-size: 0.82rem; color: var(--text-secondary); }
+    .faq { padding: 28px 0; }
+    .faq h3 { font-size: 1.3rem; font-weight: 500; margin-bottom: 8px; }
+    .faq p { font-size: 0.85rem; color: var(--text-secondary); }
+    .cta-band { background: var(--bg-hero); border-radius: var(--radius-md); padding: 24px 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .cta-band h3 { font-size: 1.5rem; font-weight: 500; }
+    .cta-band p { font-size: 0.8rem; color: var(--text-secondary); }
+
+    @media (max-width: 860px) {
+      .hero-grid, .support-grid, .faskes-grid, .com-grid, .dash-grid, .safe-grid { grid-template-columns: 1fr; }
+      .hero-visual { margin: 0 auto; max-width: 340px; }
+      .trust-strip { grid-template-columns: 1fr; }
+      .trust-strip div:nth-child(2), .trust-strip div:nth-child(3) { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="logo-medall.png" alt="Logo Med-all" class="brand-logo-img" />
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="active">Beranda</a>
+        <a href="artikel.html">Artikel</a>
+        <a href="alat-kesehatan.html">Alat Kesehatan</a>
+        <a href="konsultasi.html">Konsultasi</a>
+        <a href="faskes.html">Faskes</a>
+        <a href="komunitas.html">Komunitas</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="masuk.html" class="btn btn-outline btn-sm" id="nav-auth-btn">Masuk</a>
+        <button class="mobile-menu-btn" aria-label="Buka menu" onclick="toggleMobileMenu()">&#9776;</button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="index.html">Beranda</a>
+      <a href="artikel.html">Artikel Kesehatan</a>
+      <a href="alat-kesehatan.html">Alat Kesehatan (BMI, Kalori, Cek Gejala)</a>
+      <a href="konsultasi.html">Konsultasi &amp; Med-ask AI</a>
+      <a href="faskes.html">Faskes Terdekat</a>
+      <a href="komunitas.html">Komunitas</a>
+    </div>
+  </header>
+
+  <!-- 1. HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">UNTUK KESEHATAN SEHARI-HARI</span>
+          <h1>Langkah kecil, hidup lebih sehat.</h1>
+          <p class="lead">Kenali tubuhmu, temukan informasi yang tepat, dan terhubung dengan bantuan yang sesuai. Bersama Med-all, sehat terasa lebih dekat.</p>
+          <div class="hero-actions">
+            <a href="med-ask.html" class="btn btn-primary">Mulai percakapan sehat &rarr;</a>
+            <a href="artikel.html" class="btn btn-text">Jelajahi artikel</a>
+          </div>
+          <div class="hero-note"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Informasi edukasi, bukan pengganti diagnosis dokter.</div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-arch">
+            <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=900&q=80" alt="Seorang perempuan berjalan santai di jalur taman yang rimbun" />
+          </div>
+          <div class="hero-tip">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 12c0-4 2.5-6 6-6 0 4-2.5 6-6 6zM12 14c0-3-2-5-5-5 0 3 2 5 5 5z"/></svg>
+            <div>
+              <small>TIPS HARI INI</small>
+              <span>Kebiasaan kecil, dampak yang terasa lama.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="trust-strip">
+        <div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg> Informasi yang dicek dengan teliti</div>
+        <div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg> Dukungan dokter dan ahli</div>
+        <div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg> Privasi tetap terjaga</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. MULAI DARI YANG KAMU BUTUHKAN -->
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">MULAI DARI SINI</span>
+      <h2>Mulai dari yang kamu butuhkan.</h2>
+      <div class="grid-3">
+        <div class="tool-card">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+          <h3>Cek gejala</h3>
+          <p>Pahami kemungkinan langkah awal dari keluhan ringan yang kamu rasakan.</p>
+          <a href="cek-gejala.html" class="card-link">Periksa gejala &#8599;</a>
+        </div>
+        <div class="tool-card">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9a4 4 0 0 1 8 0M12 9l2-2"/></svg>
+          <h3>Kalkulator BMI</h3>
+          <p>Lihat gambaran kategori berat badan dari tinggi dan berat tubuhmu.</p>
+          <a href="bmi.html" class="card-link">Hitung BMI &#8599;</a>
+        </div>
+        <div class="tool-card">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-2.5 5-2.5 8H17v10"/></svg>
+          <h3>Kebutuhan kalori</h3>
+          <p>Perkirakan kebutuhan energi harian sesuai usia dan tingkat aktivitasmu.</p>
+          <a href="kalori.html" class="card-link">Hitung kebutuhan &#8599;</a>
+        </div>
+      </div>
+      <p class="note">Hasil alat ini bersifat panduan awal dan bukan diagnosis medis.</p>
+    </div>
+  </section>
+
+  <!-- 3. BACAAN PILIHAN -->
+  <section class="section sec-sage">
+    <div class="container">
+      <span class="eyebrow">BACAAN PILIHAN</span>
+      <h2>Bekal sehat untuk keseharian.</h2>
+      <div class="grid-3">
+        <article class="art-card">
+          <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=700&q=80" alt="Piring makan seimbang dengan sayur dan lauk" />
+          <span class="tag">Nutrisi</span>
+          <h3><a href="detail-artikel.html">Isi piring seimbang, tanpa harus sempurna</a></h3>
+          <span class="meta">6 menit baca</span>
+        </article>
+        <article class="art-card">
+          <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=700&q=80" alt="Berjalan santai bersama di taman" />
+          <span class="tag">Aktivitas</span>
+          <h3><a href="detail-artikel.html">Jalan kaki 30 menit: mulai dari ritmemu</a></h3>
+          <span class="meta">5 menit baca</span>
+        </article>
+        <article class="art-card">
+          <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=700&q=80" alt="Seseorang duduk tenang dekat jendela" />
+          <span class="tag">Kesehatan mental</span>
+          <h3><a href="detail-artikel.html">Memberi jeda untuk pikiran yang penuh</a></h3>
+          <span class="meta">4 menit baca</span>
+        </article>
+      </div>
+      <div class="more-row"><a href="artikel.html" class="btn btn-outline btn-sm">Lihat semua artikel &rarr;</a></div>
+    </div>
+  </section>
+
+  <!-- 4. DUKUNGAN DI SETIAP LANGKAH -->
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">DUKUNGAN KESEHATAN</span>
+      <h2>Ada dukungan di setiap langkah.</h2>
+      <div class="support-grid">
+        <div class="ask-card">
+          <span class="eyebrow">MED-ASK &middot; ASISTEN AI</span>
+          <h3>Mulai dengan pertanyaan sederhana.</h3>
+          <p>Cari tahu informasi umum tentang kebiasaan sehat. Med-ask membantu kamu memahami, bukan mendiagnosis.</p>
+          <div class="ask-sample">
+            <strong>&ldquo;Bagaimana mulai rutin lebih aktif?&rdquo;</strong>
+            <span>Dapatkan langkah awal yang realistis, lalu lanjutkan sesuai kebutuhanmu.</span>
+          </div>
+          <a href="med-ask.html" class="btn btn-lime">Tanya Med-ask &#8599;</a>
+        </div>
+
+        <div class="doc-card">
+          <span class="eyebrow">KONSULTASI PROFESIONAL</span>
+          <h3>Ruang bicara dengan ahlinya.</h3>
+          <p>Pilih dokter atau ahli, atur jadwal konsultasi online, dan sampaikan keluhanmu dengan nyaman.</p>
+          <div class="doc-row">
+            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=200&q=80" alt="dr. Maya Putri" />
+            <div>
+              <strong>dr. Maya Putri</strong>
+              <span>Dokter umum</span>
+              <span>Klinik Tunas Sehat</span>
+            </div>
+          </div>
+          <div class="doc-price"><span>Jadwal terdekat tersedia hari ini</span><strong>Rp75.000</strong></div>
+          <a href="konsultasi.html" class="btn btn-outline btn-sm">Temukan dokter &amp; ahli &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FASKES -->
+  <section class="section sec-sand">
+    <div class="container faskes-grid">
+      <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=900&q=80" alt="Bangunan klinik bernuansa hangat di lingkungan yang asri" />
+      <div>
+        <span class="eyebrow">FASILITAS KESEHATAN</span>
+        <h2>Bantuan yang tepat, tak jauh dari rumah.</h2>
+        <p class="lead">Jelajahi klinik, rumah sakit, dan apotek di sekitarmu lengkap dengan jam layanan dan informasi kontak.</p>
+        <a href="faskes.html" class="btn btn-primary">Cari faskes terdekat <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg></a>
+        <p class="note">Data fasilitas pada situs ini adalah contoh demonstrasi.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. KOMUNITAS -->
+  <section class="section">
+    <div class="container com-grid">
+      <div>
+        <span class="eyebrow">KOMUNITAS</span>
+        <h2>Cerita kecil, dukungan yang berarti.</h2>
+        <p class="lead">Berbagi pengalaman tentang makan, bergerak, tidur, dan menjaga semangat bersama sesama anggota Med-all.</p>
+        <a href="komunitas.html" class="btn btn-outline btn-sm">Jelajahi komunitas &rarr;</a>
+        <p class="note">Diskusi komunitas bukan pengganti saran tenaga kesehatan profesional.</p>
+      </div>
+      <div>
+        <a href="detail-thread.html" class="thread">
+          <span class="tag">Kebiasaan aktif</span>
+          <h4>Mulai jalan pagi 15 menit, siapa mau ikut?</h4>
+          <span class="meta">Oleh Rani &middot; 12 balasan</span>
+        </a>
+        <a href="detail-thread.html" class="thread">
+          <span class="tag">Nutrisi</span>
+          <h4>Ide bekal sederhana untuk hari yang sibuk</h4>
+          <span class="meta">Oleh Nadia &middot; 15 balasan</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. DASHBOARD -->
+  <section class="section sec-sage">
+    <div class="container dash-grid">
+      <div>
+        <span class="eyebrow">DASHBOARD PRIBADI</span>
+        <h2>Lihat kemajuan, bukan kesempurnaan.</h2>
+        <p class="lead">Catat air minum, tidur, dan berat badan. Semua pengingat dan ringkasan harianmu ada dalam Dashboard Saya.</p>
+        <a href="dashboard.html" class="btn btn-primary" id="dash-cta">Masuk ke dashboard &rarr;</a>
+        <p class="note">Perlu akun demo untuk melihat dashboard.</p>
+      </div>
+      <div class="dash-card">
+        <div class="dash-head">
+          <div>
+            <h3>Hari yang baik, Nadia</h3>
+            <small>Ringkasan kesehatan hari ini</small>
+          </div>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 12c0-4 2.5-6 6-6 0 4-2.5 6-6 6zM12 14c0-3-2-5-5-5 0 3 2 5 5 5z"/></svg>
+        </div>
+        <div class="stat-row"><span>Air minum<small>Target harian</small></span><strong>1.500 / 2.000 ml</strong></div>
+        <div class="stat-row"><span>Tidur semalam<small>Rata-rata minggu ini</small></span><strong>7 jam 20 menit</strong></div>
+        <div class="stat-row"><span>Berat badan<small>Pencatatan terakhir</small></span><strong>62,8 kg</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. RUANG AMAN + FAQ + CTA -->
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">DIBANGUN DENGAN PERHATIAN</span>
+      <h2>Tenang, kamu berada di ruang yang aman.</h2>
+      <div class="safe-grid">
+        <div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"/><path d="M8 20a3 3 0 0 1-3-3"/></svg><h3>Ditulis dengan teliti</h3><p>Artikel dan alat kami disusun dari sumber yang dapat dipertanggungjawabkan.</p></div>
+        <div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><h3>Privasi jadi prioritas</h3><p>Data pribadimu dijaga dan hanya dipakai untuk kebutuhanmu.</p></div>
+        <div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><h3>Bantuan yang manusiawi</h3><p>Tersedia dukungan nyata dari dokter dan ahli ketika kamu membutuhkannya.</p></div>
+      </div>
+
+      <div class="faq">
+        <h3>Apakah Med-all menggantikan kunjungan ke dokter?</h3>
+        <p>Tidak. Artikel, alat, dan Med-ask memberikan informasi umum. Itu bukan diagnosis atau pengganti pemeriksaan langsung. Dalam keadaan darurat, hubungi 119 atau datang ke IGD terdekat.</p>
+      </div>
+
+      <div class="cta-band">
+        <div>
+          <h3>Satu langkah baik bisa dimulai hari ini.</h3>
+          <p>Mulai dari yang paling ringan, sesuai ritmemu.</p>
+        </div>
+        <a href="masuk.html" class="btn btn-primary" id="cta-band-btn">Mulai ke dashboard &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3 class="serif">Sehat, bersama.</h3>
+          <p>Ruang informasi, alat kesehatan, dan dukungan sehari-hari.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Jelajahi</h4>
+          <a href="artikel.html">Artikel kesehatan</a>
+          <a href="alat-kesehatan.html">Alat kesehatan</a>
+          <a href="konsultasi.html">Konsultasi</a>
+        </div>
+        <div class="footer-col">
+          <h4>Bersama Med-all</h4>
+          <a href="faskes.html">Faskes terdekat</a>
+          <a href="komunitas.html">Komunitas</a>
+          <a href="dashboard.html">Dashboard Saya</a>
+        </div>
+        <div class="footer-col">
+          <h4>Kebijakan</h4>
+          <a href="profil.html">Privasi</a>
+          <a href="profil.html">Syarat penggunaan</a>
+          <a href="artikel.html">Bantuan</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Med-all &middot; Informasi edukasi, bukan pengganti diagnosis. Darurat: 119 / IGD. Profil, fasilitas, jadwal, dan transaksi adalah contoh demonstrasi.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMobileMenu() {
+      document.getElementById('mobile-drawer').classList.toggle('open');
+    }
+    try {
+      if (localStorage.getItem('medall_user')) {
+        var btn = document.getElementById('nav-auth-btn');
+        btn.textContent = 'Nadia \u00b7 Akun';
+        btn.href = 'dashboard.html';
+        document.getElementById('cta-band-btn').href = 'dashboard.html';
+      } else {
+        document.getElementById('dash-cta').href = 'masuk.html';
+      }
+    } catch (e) {}
+  </script>
+</body>
+</html>

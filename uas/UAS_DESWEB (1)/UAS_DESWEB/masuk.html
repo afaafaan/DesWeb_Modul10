@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk Akun — Med-all</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link" aria-label="Med-all Beranda">
+        <img src="logo-medall.png" alt="Logo Med-all" class="brand-logo-img" />
+      </a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="artikel.html">Artikel</a>
+        <a href="alat-kesehatan.html">Alat Kesehatan</a>
+        <a href="konsultasi.html">Konsultasi</a>
+        <a href="faskes.html">Faskes</a>
+        <a href="komunitas.html">Komunitas</a>
+      </nav>
+      <div class="header-actions">
+        <div class="a11y-controls" aria-label="Pengaturan tampilan">
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('sm')" title="Perkecil huruf">A-</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('normal')" title="Huruf normal">A</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('lg')" title="Perbesar huruf">A+</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.toggleDarkMode()" title="Ubah mode gelap/terang">Tema</button>
+        </div>
+        <a href="masuk.html" class="btn-account-header" data-header-account>Masuk</a>
+      </div>
+    </div>
+  </header>
+  <main class="page-main">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Beranda</a> / <span>Masuk</span></div>
+
+      <div class="layout-2col-equal" style="gap:2.5rem;align-items:center;">
+        <div>
+          <span class="eyebrow">PERJALANAN SEHATMU</span>
+          <h1 class="serif-title page-title">Lanjutkan langkah baikmu.</h1>
+          <p class="page-lead">Masukkan namamu untuk masuk ke Ruang Sehat Pribadi. Nama sapaan di seluruh halaman akan menyesuaikan dengan nama yang kamu masukkan.</p>
+
+          <div class="card-soft" style="margin-bottom:1.1rem;">
+            <strong style="font-size:0.95rem;display:block;margin-bottom:0.25rem;">Ruang sehat yang lebih personal</strong>
+            <p style="font-size:0.86rem;color:var(--text-secondary);">Riwayat, pelacak harian, dan sapaan personal tersimpan di akunmu. Kamu dapat mengganti nama akun kapan saja.</p>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            <span class="article-meta" style="width:100%;margin-bottom:0.15rem;">Coba cepat dengan nama contoh:</span>
+            <button type="button" class="pill" onclick="quickLogin('Nadia Rahma')">Nadia Rahma</button>
+            <button type="button" class="pill" onclick="quickLogin('Budi Santoso')">Budi Santoso</button>
+            <button type="button" class="pill" onclick="quickLogin('Alya Putri')">Alya Putri</button>
+          </div>
+        </div>
+
+        <div class="card" style="padding:2rem;">
+          <div class="pill-group" style="margin-bottom:1.35rem;">
+            <button type="button" class="pill active" id="tabMasuk" onclick="switchAuthTab('masuk')">Masuk akun</button>
+            <button type="button" class="pill" id="tabDaftar" onclick="switchAuthTab('daftar')">Daftar baru</button>
+          </div>
+
+          <form id="authForm">
+            <div class="field-box" style="margin-bottom:0.95rem;">
+              <label for="loginNama">Nama tampilan / nama lengkap</label>
+              <input type="text" id="loginNama" placeholder="Contoh: Nadia, Budi, atau namamu..." required />
+            </div>
+
+            <div class="field-box" style="margin-bottom:0.95rem;">
+              <label for="loginEmail">Email</label>
+              <input type="email" id="loginEmail" placeholder="nama@email.com (opsional)" />
+            </div>
+
+            <div class="field-box" style="margin-bottom:0.85rem;">
+              <label for="loginPass">Kata sandi</label>
+              <input type="password" id="loginPass" placeholder="Masukkan kata sandi" value="medall2026" required />
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;font-size:0.84rem;">
+              <span style="color:var(--forest);font-weight:600;cursor:pointer;" onclick="alert('Gunakan nama apa saja di kolom Nama untuk mencoba fitur akun dinamis!')">Lupa kata sandi?</span>
+              <span class="article-meta">Sesi lokal aktif</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="btnSubmitAuth" style="margin-bottom:1rem;">Masuk ke dashboard →</button>
+          </form>
+
+          <p class="article-meta" style="text-align:center;">
+            <span id="authSwitchHint">Belum punya akun?</span>
+            <button type="button" style="background:none;border:none;color:var(--forest);font-weight:700;cursor:pointer;text-decoration:underline;" onclick="switchAuthTab('daftar')">Daftar sekarang</button>
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Ruang Sehat Milikmu (Persis Gambar Mockup) -->
+  <div class="modal-backdrop" id="welcomeModal">
+    <div class="modal-box">
+      <h2 class="serif-title" style="font-size:1.85rem;margin-bottom:0.4rem;">Ruang sehat milikmu.</h2>
+      <p style="font-weight:600;color:var(--forest);margin-bottom:0.85rem;">Akun contoh · <span id="modalUserName">Nadia</span></p>
+      <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:0.85rem;">Riwayat tersimpan selama sesi prototipe ini. Informasi kesehatanmu tidak dikirim ke layanan medis.</p>
+      <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:1.5rem;">Di aplikasi nyata, kamu dapat mengelola izin, mengunduh, dan menghapus data dari pengaturan akun.</p>
+      <a href="dashboard.html" class="btn btn-primary btn-block" style="margin-bottom:0.65rem;">Lanjut ke dashboard</a>
+      <button type="button" class="btn btn-outline btn-block" onclick="MedAllApp.logout()">Keluar dari akun</button>
+    </div>
+  </div>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-compact">
+        <strong style="font-family:var(--font-serif);font-size:1.1rem;font-weight:500;">Med-all · Sehat, bersama.</strong>
+        <div class="footer-links-inline">
+          <a href="index.html#aman">Tentang kami</a>
+          <a href="komunitas.html">Bantuan</a>
+          <a href="profil.html">Privasi</a>
+          <a href="profil.html">Syarat penggunaan</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Med-all · Informasi edukasi, bukan pengganti diagnosis. Darurat: 119 / IGD. Profil, fasilitas, jadwal, dan transaksi adalah contoh demonstrasi.
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+  <script>
+    function switchAuthTab(mode) {
+      const isDaftar = mode === 'daftar';
+      document.getElementById('tabMasuk').classList.toggle('active', !isDaftar);
+      document.getElementById('tabDaftar').classList.toggle('active', isDaftar);
+      document.getElementById('btnSubmitAuth').textContent = isDaftar ? 'Buat akun & masuk →' : 'Masuk ke dashboard →';
+      document.getElementById('authSwitchHint').textContent = isDaftar ? 'Sudah punya akun?' : 'Belum punya akun?';
+    }
+
+    function quickLogin(fullName) {
+      MedAllApp.login(fullName, '');
+      MedAllApp.applyUserToDOM();
+      document.getElementById('modalUserName').textContent = MedAllApp.getUser().firstName;
+      document.getElementById('welcomeModal').classList.add('open');
+    }
+
+    document.getElementById('authForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nama = document.getElementById('loginNama').value;
+      const email = document.getElementById('loginEmail').value;
+      MedAllApp.login(nama, email);
+      MedAllApp.applyUserToDOM();
+      document.getElementById('modalUserName').textContent = MedAllApp.getUser().firstName;
+      document.getElementById('welcomeModal').classList.add('open');
+    });
+  </script>
+</body>
+</html>

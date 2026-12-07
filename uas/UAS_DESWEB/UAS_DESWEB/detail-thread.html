@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mulai Jalan Pagi 15 Menit — Diskusi Komunitas — Med-all</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .thread-shell {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: clamp(32px, 4vw, 48px) 0 64px;
+    }
+    .breadcrumb {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .breadcrumb a:hover {
+      color: var(--green-dark);
+      text-decoration: underline;
+    }
+    .reply-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+    .reply-form {
+      background: var(--bg-sand-soft);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-top: 24px;
+    }
+    .reply-form textarea {
+      width: 100%;
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      padding: 12px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="logo-medall.png" alt="Logo Med-all" class="brand-logo-img" />
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="artikel.html">Artikel</a>
+        <a href="alat-kesehatan.html">Alat Kesehatan</a>
+        <a href="konsultasi.html">Konsultasi</a>
+        <a href="faskes.html">Faskes</a>
+        <a href="komunitas.html" class="active">Komunitas</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="masuk.html" class="btn btn-outline btn-sm" id="nav-auth-btn">Masuk</a>
+        <button class="mobile-menu-btn" aria-label="Buka menu" onclick="toggleMobileMenu()">&#9776;</button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="index.html">Beranda</a>
+      <a href="artikel.html">Artikel Kesehatan</a>
+      <a href="alat-kesehatan.html">Alat Kesehatan (BMI, Kalori, Cek Gejala)</a>
+      <a href="konsultasi.html">Konsultasi &amp; Med-ask AI</a>
+      <a href="faskes.html">Faskes Terdekat</a>
+      <a href="komunitas.html" class="active">Komunitas</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="thread-shell">
+      <div class="breadcrumb">
+        <a href="index.html">Beranda</a> &rsaquo; <a href="komunitas.html">Komunitas</a> &rsaquo; Diskusi
+      </div>
+
+      <!-- POST UTAMA -->
+      <div class="card" style="margin-bottom:24px;">
+        <span class="eyebrow">KEBIASAAN SEHAT</span>
+        <h1 style="font-size:clamp(1.75rem, 3.2vw, 2.3rem); margin-bottom:10px;">Mulai jalan pagi 15 menit, siapa mau ikut?</h1>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:16px;">Dimulai oleh <strong>Rani</strong> &middot; 2 jam lalu</p>
+        <p style="font-size:0.95rem; color:var(--text-secondary); line-height:1.75;">
+          Minggu ini aku mencoba jalan santai keliling kompleks 15 menit sebelum mulai kerja. Tidak pakai target kecepatan tertentu, yang penting keluar rumah kena udara pagi dan sinar matahari. Rasanya kepala jadi lebih ringan dan tidak gampang mengantuk saat siang.
+        </p>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+          <button type="button" class="btn btn-primary btn-sm" id="support-btn" onclick="addSupport()">Beri dukungan (<span id="support-count">24</span>)</button>
+          <button type="button" class="btn btn-outline btn-sm" id="save-thread-btn" onclick="saveThread()">Simpan diskusi</button>
+        </div>
+      </div>
+
+      <!-- BALASAN -->
+      <h2 style="font-size:1.35rem; margin-bottom:14px;">Balasan teman komunitas</h2>
+      <div id="replies-container">
+        <div class="reply-card">
+          <strong style="font-size:0.86rem; color:var(--green-dark);">Dimas &middot; <span style="font-weight:400; color:var(--text-muted);">1 jam lalu</span></strong>
+          <p style="font-size:0.88rem; color:var(--text-secondary); margin:6px 0 0;">Setuju banget! Aku juga baru mulai 10–15 menit setelah subuh, ternyata lebih konsisten dibanding langsung target lari jauh.</p>
+        </div>
+
+        <div class="reply-card">
+          <strong style="font-size:0.86rem; color:var(--green-dark);">Sari &middot; <span style="font-weight:400; color:var(--text-muted);">45 menit lalu</span></strong>
+          <p style="font-size:0.88rem; color:var(--text-secondary); margin:6px 0 0;">Ikutan mulai besok pagi! Semoga bisa rutin minimal 4 hari seminggu.</p>
+        </div>
+      </div>
+
+      <!-- FORM BALASAN -->
+      <form class="reply-form" onsubmit="addReply(event)">
+        <strong style="display:block; font-size:0.92rem; color:var(--green-dark); margin-bottom:8px;">Tulis balasan yang mendukung</strong>
+        <textarea id="reply-input" rows="3" placeholder="Bagikan pengalaman atau semangat untuk teman komunitas..." required></textarea>
+        <button type="submit" class="btn btn-primary btn-sm">Kirim balasan</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <strong style="font-size:1.1rem; color:#FFF; display:block; margin-bottom:6px;">Med-all &middot; Sehat, bersama.</strong>
+          <span style="font-size:0.8rem;">Ruang informasi, alat kesehatan, dan dukungan sehari-hari.</span>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Tentang kami</a>
+          <a href="artikel.html">Bantuan</a>
+          <a href="profil.html">Privasi</a>
+          <a href="profil.html">Syarat penggunaan</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Med-all &middot; Informasi edukasi, bukan pengganti diagnosis. Darurat: 119 / IGD. Profil, fasilitas, jadwal, dan transaksi adalah contoh demonstrasi.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMobileMenu() {
+      document.getElementById('mobile-drawer').classList.toggle('open');
+    }
+    if (localStorage.getItem('medall_user')) {
+      const btn = document.getElementById('nav-auth-btn');
+      btn.textContent = 'Nadia · Akun';
+      btn.href = 'dashboard.html';
+    }
+
+    let supported = false;
+    function addSupport() {
+      if (supported) return;
+      supported = true;
+      const countEl = document.getElementById('support-count');
+      countEl.textContent = parseInt(countEl.textContent, 10) + 1;
+      document.getElementById('support-btn').textContent = 'Didukung (' + countEl.textContent + ') ✓';
+    }
+
+    function saveThread() {
+      document.getElementById('save-thread-btn').textContent = 'Tersimpan ✓';
+    }
+
+    function addReply(e) {
+      e.preventDefault();
+      const input = document.getElementById('reply-input');
+      const text = input.value.trim();
+      if (!text) return;
+      const div = document.createElement('div');
+      div.className = 'reply-card';
+      div.innerHTML = `<strong style="font-size:0.86rem; color:var(--green-dark);">Nadia &middot; <span style="font-weight:400; color:var(--text-muted);">Baru saja</span></strong><p style="font-size:0.88rem; color:var(--text-secondary); margin:6px 0 0;">${text}</p>`;
+      document.getElementById('replies-container').appendChild(div);
+      input.value = '';
+    }
+  </script>
+</body>
+</html>

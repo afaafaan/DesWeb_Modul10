@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking Konsultasi — Med-all</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .breadcrumb {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .breadcrumb a:hover {
+      color: var(--green-dark);
+      text-decoration: underline;
+    }
+    .page-header {
+      padding: clamp(28px, 4vw, 44px) 0 22px;
+    }
+    .page-header h1 {
+      font-size: clamp(2.1rem, 4vw, 2.85rem);
+      margin-bottom: 8px;
+    }
+
+    /* Stepper */
+    .stepper {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .step-pill {
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-card);
+      background: var(--bg-card);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .step-pill.active {
+      background: var(--green-dark);
+      color: #FFFFFF;
+      border-color: var(--green-dark);
+    }
+
+    .booking-layout {
+      display: grid;
+      grid-template-columns: 1.45fr 0.75fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Info Dokter di Dalam Kartu Jadwal */
+    .doc-mini {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .doc-mini img {
+      width: 68px;
+      height: 76px;
+      border-radius: 14px;
+      object-fit: cover;
+      object-position: center 15%;
+    }
+
+    /* Grid Input & Field */
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .field-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 11px 15px;
+      margin-bottom: 14px;
+    }
+    .field-box label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .field-box input,
+    .field-box select,
+    .field-box textarea {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    /* Pill Metode Konsultasi */
+    .method-pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 4px 0 14px;
+    }
+    .method-btn {
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-card);
+      background: var(--bg-card);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .method-btn.active {
+      background: var(--green-dark);
+      color: #FFFFFF;
+      border-color: var(--green-dark);
+    }
+
+    /* Checkbox Persetujuan */
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      cursor: pointer;
+    }
+    .consent-row input {
+      accent-color: var(--green-dark);
+      margin-top: 3px;
+    }
+
+    /* Sidebar Kanan */
+    .summary-card {
+      background: var(--bg-sand-soft);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      font-size: 0.86rem;
+    }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 0 16px;
+      border-top: 1px solid var(--border-card);
+      font-size: 0.94rem;
+    }
+    .emergency-box {
+      background: var(--bg-muted);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      display: flex;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+    .emergency-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 860px) {
+      .booking-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 580px) {
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="logo-medall.png" alt="Logo Med-all" class="brand-logo-img" />
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="artikel.html">Artikel</a>
+        <a href="alat-kesehatan.html">Alat Kesehatan</a>
+        <a href="konsultasi.html" class="active">Konsultasi</a>
+        <a href="faskes.html">Faskes</a>
+        <a href="komunitas.html">Komunitas</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="masuk.html" class="btn btn-outline btn-sm" id="nav-auth-btn">Masuk</a>
+        <button class="mobile-menu-btn" aria-label="Buka menu" onclick="toggleMobileMenu()">&#9776;</button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="index.html">Beranda</a>
+      <a href="artikel.html">Artikel Kesehatan</a>
+      <a href="alat-kesehatan.html">Alat Kesehatan (BMI, Kalori, Cek Gejala)</a>
+      <a href="konsultasi.html" class="active">Konsultasi &amp; Med-ask AI</a>
+      <a href="faskes.html">Faskes Terdekat</a>
+      <a href="komunitas.html">Komunitas</a>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 48px;">
+    <div class="page-header">
+      <div class="breadcrumb">
+        <a href="index.html">Beranda</a> &nbsp;/&nbsp; <a href="konsultasi.html">Konsultasi</a> &nbsp;/&nbsp; Booking
+      </div>
+      <span class="eyebrow">KONSULTASI / BOOKING</span>
+      <h1>Siapkan waktu untuk kesehatanmu.</h1>
+      <p style="color:var(--text-secondary); font-size:0.95rem;">Periksa jadwal dan data pasien sebelum mengonfirmasi konsultasi. Semua isian di bawah adalah contoh.</p>
+    </div>
+
+    <!-- STEPPER -->
+    <div class="stepper">
+      <a href="konsultasi.html" class="step-pill">1 &middot; Pilih dokter</a>
+      <span class="step-pill active">2 &middot; Data &amp; konfirmasi</span>
+      <span class="step-pill">3 &middot; Janji tersimpan</span>
+    </div>
+
+    <form class="booking-layout" onsubmit="confirmBooking(event)">
+      <!-- KOLOM KIRI -->
+      <div>
+        <!-- KARTU 1: JADWAL & METODE -->
+        <div class="card" style="margin-bottom: 22px;">
+          <h2 style="font-size:1.45rem; margin-bottom:18px;">Jadwal &amp; metode</h2>
+
+          <div class="doc-mini">
+            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=300&q=80" alt="dr. Maya Putri" />
+            <div>
+              <strong style="font-size:1.05rem; display:block; color:var(--green-dark);">dr. Maya Putri</strong>
+              <span style="font-size:0.8rem; color:var(--text-secondary); display:block;">Dokter umum &middot; 8 tahun pengalaman</span>
+              <span style="font-size:0.78rem; color:var(--text-muted);">Klinik Tunas Sehat &middot; Profil demo</span>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-box">
+              <label for="book-date">Tanggal</label>
+              <select id="book-date">
+                <option value="Kamis, 29 Oktober 2026" selected>Kamis, 29 Oktober 2026</option>
+                <option value="Jumat, 30 Oktober 2026">Jumat, 30 Oktober 2026</option>
+                <option value="Sabtu, 31 Oktober 2026">Sabtu, 31 Oktober 2026</option>
+              </select>
+            </div>
+
+            <div class="field-box">
+              <label for="book-time">Waktu (WIB)</label>
+              <select id="book-time">
+                <option value="09.00">09.00–09.30</option>
+                <option value="10.00" selected>10.00–10.30</option>
+                <option value="11.00">11.00–11.30</option>
+                <option value="14.00">14.00–14.30</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="method-pills" id="method-pills">
+            <button type="button" class="method-btn active" onclick="selectMethod(this, 'Chat online · 30 menit')">Chat online &middot; 30 menit</button>
+            <button type="button" class="method-btn" onclick="selectMethod(this, 'Kunjungan klinik')">Kunjungan klinik</button>
+          </div>
+
+          <p style="font-size:0.78rem; color:var(--text-muted); margin:0;" id="method-desc">
+            Konsultasi dilakukan melalui ruang chat pribadi di Med-all.
+          </p>
+        </div>
+
+        <!-- KARTU 2: DATA PASIEN -->
+        <div class="card">
+          <h2 style="font-size:1.45rem; margin-bottom:18px;">Data pasien</h2>
+
+          <div class="field-box">
+            <label for="patient-for">Konsultasi untuk</label>
+            <select id="patient-for">
+              <option>Diri sendiri</option>
+              <option>Anggota keluarga</option>
+            </select>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-box">
+              <label for="patient-name">Nama lengkap</label>
+              <input type="text" id="patient-name" value="Nadia Rahma" required />
+            </div>
+            <div class="field-box">
+              <label for="patient-dob">Tanggal lahir</label>
+              <input type="text" id="patient-dob" value="14 Mei 1998" required />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-box">
+              <label for="patient-email">Email</label>
+              <input type="email" id="patient-email" value="nadia.rahma@example.com" required />
+            </div>
+            <div class="field-box">
+              <label for="patient-phone">Nomor ponsel</label>
+              <input type="text" id="patient-phone" value="0812 •••• 4567" required />
+            </div>
+          </div>
+
+          <div class="field-box">
+            <label for="book-note">Keluhan / tujuan konsultasi</label>
+            <textarea id="book-note" rows="3">Ingin membahas pola tidur yang tidak teratur selama satu minggu terakhir.</textarea>
+          </div>
+
+          <label class="consent-row">
+            <input type="checkbox" checked required />
+            <span>Saya menyetujui pemrosesan data untuk konsultasi sesuai kebijakan privasi dan memahami batas layanan online.</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- KOLOM KANAN: RINGKASAN BIAYA -->
+      <aside>
+        <div class="summary-card">
+          <h2 style="font-size:1.45rem; margin-bottom:14px;">Ringkasan biaya</h2>
+
+          <div class="summary-row">
+            <span style="color:var(--text-secondary);">Chat dr. Maya Putri</span>
+            <strong>Rp75.000</strong>
+          </div>
+          <div class="summary-row" style="padding-bottom:14px;">
+            <span style="color:var(--text-secondary);">Biaya layanan</span>
+            <strong>Rp0</strong>
+          </div>
+
+          <div class="summary-total">
+            <span style="color:var(--text-secondary);">Total</span>
+            <strong style="font-size:1.05rem;">Rp75.000</strong>
+          </div>
+
+          <div class="field-box" style="background:var(--bg-card); margin-bottom:14px;">
+            <label for="pay-method">Metode pembayaran</label>
+            <select id="pay-method">
+              <option>Transfer bank virtual</option>
+              <option>Dompet digital (QRIS)</option>
+              <option>Kartu debit / kredit</option>
+            </select>
+          </div>
+
+          <p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:16px; line-height:1.45;">
+            Pembayaran contoh: terkonfirmasi. Tidak ada transaksi nyata dalam desain ini.
+          </p>
+
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-bottom:14px;">Konfirmasi janji konsultasi</button>
+
+          <p style="font-size:0.73rem; color:var(--text-muted); margin:0; line-height:1.45;">
+            Dengan melanjutkan, kamu menyetujui syarat konsultasi. Jadwal dapat diubah hingga 2 jam sebelum mulai pada contoh kebijakan ini.
+          </p>
+        </div>
+
+        <div class="emergency-box">
+          <span class="emergency-icon">i</span>
+          <div>
+            <strong style="color:var(--text-main); display:block; margin-bottom:2px;">Bukan untuk kondisi darurat</strong>
+            Untuk sesak berat, nyeri dada, atau kondisi yang mengancam keselamatan, hubungi 119 / IGD.
+          </div>
+        </div>
+      </aside>
+    </form>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <strong style="font-size:1.1rem; color:#FFF; display:block; margin-bottom:6px;">Med-all &middot; Sehat, bersama.</strong>
+          <span style="font-size:0.8rem;">Ruang informasi, alat kesehatan, dan dukungan sehari-hari.</span>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Tentang kami</a>
+          <a href="artikel.html">Bantuan</a>
+          <a href="profil.html">Privasi</a>
+          <a href="profil.html">Syarat penggunaan</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Med-all &middot; Informasi edukasi, bukan pengganti diagnosis. Darurat: 119 / IGD. Profil, fasilitas, jadwal, dan transaksi adalah contoh demonstrasi.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMobileMenu() {
+      document.getElementById('mobile-drawer').classList.toggle('open');
+    }
+    if (localStorage.getItem('medall_user')) {
+      const btn = document.getElementById('nav-auth-btn');
+      btn.textContent = 'Nadia · Akun';
+      btn.href = 'dashboard.html';
+    }
+
+    const savedDate = localStorage.getItem('medall_booking_date');
+    const savedTime = localStorage.getItem('medall_booking_time');
+    if (savedDate) document.getElementById('book-date').value = savedDate;
+    if (savedTime && document.querySelector(`#book-time option[value="${savedTime}"]`)) {
+      document.getElementById('book-time').value = savedTime;
+    }
+
+    let selectedMethod = 'Chat online · 30 menit';
+    function selectMethod(el, method) {
+      document.querySelectorAll('#method-pills .method-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      selectedMethod = method;
+      document.getElementById('method-desc').textContent = method.includes('Chat')
+        ? 'Konsultasi dilakukan melalui ruang chat pribadi di Med-all.'
+        : 'Kunjungan langsung dilakukan di Klinik Tunas Sehat, Bandung.';
+    }
+
+    function confirmBooking(e) {
+      e.preventDefault();
+      localStorage.setItem('medall_booking_date', document.getElementById('book-date').value);
+      localStorage.setItem('medall_booking_time', document.getElementById('book-time').value);
+      localStorage.setItem('medall_booking_method', selectedMethod);
+      localStorage.setItem('medall_booking_patient', document.getElementById('patient-name').value);
+      localStorage.setItem('medall_booking_note', document.getElementById('book-note').value);
+      window.location.href = 'konsultasi-saya.html';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking Konsultasi — Med-all</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link" aria-label="Med-all Beranda">
+        <img src="logo-medall.png" alt="Logo Med-all" class="brand-logo-img" />
+      </a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="artikel.html">Artikel</a>
+        <a href="alat-kesehatan.html">Alat Kesehatan</a>
+        <a href="konsultasi.html" class="active">Konsultasi</a>
+        <a href="faskes.html">Faskes</a>
+        <a href="komunitas.html">Komunitas</a>
+      </nav>
+      <div class="header-actions">
+        <div class="a11y-controls" aria-label="Pengaturan tampilan">
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('sm')" title="Perkecil huruf">A-</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('normal')" title="Huruf normal">A</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('lg')" title="Perbesar huruf">A+</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.toggleDarkMode()" title="Ubah mode gelap/terang">Tema</button>
+        </div>
+        <a href="masuk.html" class="btn-account-header" data-header-account>Masuk</a>
+      </div>
+    </div>
+  </header>
+  <main class="page-main">
+    <div class="container">
+      <!-- STEP 2: KONFIRMASI DATA -->
+      <div id="bookingFormView">
+        <div class="breadcrumb"><a href="index.html">Beranda</a> / <a href="konsultasi.html">Konsultasi</a> / <span>Booking</span></div>
+        <span class="eyebrow">KONSULTASI / BOOKING</span>
+        <h1 class="serif-title page-title">Siapkan waktu untuk kesehatanmu.</h1>
+        <p class="page-lead">Periksa jadwal dan data pasien sebelum mengonfirmasi konsultasi. Semua isian di bawah adalah contoh.</p>
+
+        <div class="pill-group">
+          <span class="pill">1 · Pilih dokter</span>
+          <span class="pill active">2 · Data &amp; konfirmasi</span>
+          <span class="pill">3 · Janji tersimpan</span>
+        </div>
+
+        <div class="layout-2col">
+          <div style="display:flex;flex-direction:column;gap:1.5rem;">
+            <div class="card">
+              <h2 class="card-title-serif" style="font-size:1.45rem;margin-bottom:1rem;">Jadwal &amp; metode</h2>
+              <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.1rem;">
+                <img id="bkDocImg" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=300&q=80" alt="Dokter" style="width:68px;height:68px;border-radius:14px;object-fit:cover;object-position:top;" />
+                <div>
+                  <strong id="bkDocName" style="font-size:1.05rem;display:block;">dr. Maya Putri</strong>
+                  <span id="bkDocMeta" class="article-meta" style="display:block;">Dokter umum · 8 tahun pengalaman</span>
+                  <span id="bkDocClinic" class="article-meta">Klinik Tunas Sehat · Profil demo</span>
+                </div>
+              </div>
+              <div class="form-grid-2">
+                <div class="field-box">
+                  <label>Tanggal</label>
+                  <input type="text" id="bkDate" value="Kamis, 29 Oktober 2026" />
+                </div>
+                <div class="field-box">
+                  <label>Waktu (WIB)</label>
+                  <input type="text" id="bkTime" value="10.00–10.30" />
+                </div>
+              </div>
+              <div class="pill-group" id="bkMethodPills" style="margin-bottom:0.65rem;">
+                <button type="button" class="pill active" data-method="Chat online · 30 menit">Chat online · 30 menit</button>
+                <button type="button" class="pill" data-method="Kunjungan klinik">Kunjungan klinik</button>
+              </div>
+              <p class="article-meta">Konsultasi dilakukan melalui ruang chat pribadi di Med-all.</p>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title-serif" style="font-size:1.45rem;margin-bottom:1rem;">Data pasien</h2>
+              <div class="field-box" style="margin-bottom:0.9rem;">
+                <label>Konsultasi untuk</label>
+                <select id="bkUntuk">
+                  <option>Diri sendiri</option>
+                  <option>Anggota keluarga</option>
+                </select>
+              </div>
+              <div class="form-grid-2">
+                <div class="field-box">
+                  <label>Nama lengkap</label>
+                  <input type="text" id="bkPatientName" data-bind-user="fullName" value="Nadia Rahma" />
+                </div>
+                <div class="field-box">
+                  <label>Tanggal lahir</label>
+                  <input type="text" id="bkPatientDob" data-bind-user="dob" value="14 Mei 1998" />
+                </div>
+              </div>
+              <div class="form-grid-2">
+                <div class="field-box">
+                  <label>Email</label>
+                  <input type="email" id="bkPatientEmail" data-bind-user="email" value="nadia.rahma@example.com" />
+                </div>
+                <div class="field-box">
+                  <label>Nomor ponsel</label>
+                  <input type="text" id="bkPatientPhone" data-bind-user="phone" value="0812 •••• 4567" />
+                </div>
+              </div>
+              <div class="field-box" style="margin-bottom:0.9rem;">
+                <label>Keluhan / tujuan konsultasi</label>
+                <textarea id="bkKeluhan">Ingin membahas pola tidur yang tidak teratur selama satu minggu terakhir.</textarea>
+              </div>
+              <label style="display:flex;align-items:flex-start;gap:0.55rem;font-size:0.84rem;color:var(--text-secondary);cursor:pointer;">
+                <input type="checkbox" checked style="margin-top:0.25rem;" />
+                <span>Saya menyetujui pemrosesan data untuk konsultasi sesuai kebijakan privasi dan memahami batas layanan online.</span>
+              </label>
+            </div>
+          </div>
+
+          <aside style="display:flex;flex-direction:column;gap:1.25rem;">
+            <div class="card">
+              <h3 class="card-title-serif" style="font-size:1.45rem;margin-bottom:1rem;">Ringkasan biaya</h3>
+              <div style="display:flex;justify-content:space-between;font-size:0.9rem;margin-bottom:0.45rem;">
+                <span style="color:var(--text-secondary);" id="bkFeeLabel">Chat dr. Maya Putri</span>
+                <strong id="bkFeeVal">Rp75.000</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.9rem;padding-bottom:0.85rem;border-bottom:1px solid var(--border-light);margin-bottom:0.85rem;">
+                <span style="color:var(--text-secondary);">Biaya layanan</span>
+                <strong>Rp0</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:1rem;margin-bottom:1rem;">
+                <strong>Total</strong>
+                <strong id="bkTotalVal">Rp75.000</strong>
+              </div>
+              <div class="field-box" style="margin-bottom:0.9rem;">
+                <label>Metode pembayaran</label>
+                <select>
+                  <option>Transfer bank virtual</option>
+                  <option>Dompet digital (QRIS)</option>
+                </select>
+              </div>
+              <p class="article-meta" style="margin-bottom:1rem;">Pembayaran contoh: terkonfirmasi. Tidak ada transaksi nyata dalam desain ini.</p>
+              <button type="button" class="btn btn-primary btn-block" id="btnConfirmBooking" style="margin-bottom:0.85rem;">Konfirmasi janji konsultasi</button>
+              <p class="article-meta">Dengan melanjutkan, kamu menyetujui syarat konsultasi. Jadwal dapat diubah hingga 2 jam sebelum mulai pada contoh kebijakan ini.</p>
+            </div>
+
+            <div class="card-soft">
+              <strong style="font-size:0.9rem;display:block;margin-bottom:0.3rem;">ⓘ Bukan untuk kondisi darurat</strong>
+              <p style="font-size:0.84rem;color:var(--text-secondary);">Untuk sesak berat, nyeri dada, atau kondisi yang mengancam keselamatan, hubungi 119 / IGD.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- STEP 3: DETAIL JANJI TERKONFIRMASI (Persis Gambar Mockup) -->
+      <div id="bookingConfirmedView" style="display:none;">
+        <div class="breadcrumb"><a href="index.html">Beranda</a> / <a href="konsultasi.html">Konsultasi</a> / <span>Detail janji</span></div>
+        <span class="eyebrow">KONSULTASI / DETAIL JANJI</span>
+        <h1 class="serif-title page-title">Janjimu sudah tersimpan.</h1>
+        <p class="page-lead">Kami bantu mengingatkan agar kamu bisa mempersiapkan konsultasi dengan tenang.</p>
+
+        <div class="card-sand" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.75rem;">
+          <div style="display:flex;align-items:center;gap:1rem;">
+            <span style="width:36px;height:36px;border-radius:50%;border:1.5px solid var(--forest);display:inline-flex;align-items:center;justify-content:center;font-weight:700;">✓</span>
+            <div>
+              <h2 class="serif-title" style="font-size:1.5rem;">Terkonfirmasi · MED-291026-014</h2>
+              <span class="article-meta" id="confSummaryLine">Kamis, 29 Oktober 2026 · 10.00–10.30 WIB · Chat online</span>
+            </div>
+          </div>
+          <span class="eyebrow" style="margin-bottom:0;">PEMBAYARAN LUNAS</span>
+        </div>
+
+        <div class="layout-2col" style="margin-bottom:1.5rem;">
+          <div style="display:flex;flex-direction:column;gap:1.5rem;">
+            <div class="card">
+              <div style="display:flex;align-items:center;gap:1rem;padding-bottom:1.1rem;border-bottom:1px solid var(--border-light);margin-bottom:1.1rem;">
+                <img id="confDocImg" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=300&q=80" alt="Dokter" style="width:68px;height:68px;border-radius:14px;object-fit:cover;object-position:top;" />
+                <div>
+                  <strong id="confDocName" style="font-size:1.05rem;display:block;">dr. Maya Putri</strong>
+                  <span id="confDocMeta" class="article-meta" style="display:block;">Dokter umum · 8 tahun pengalaman</span>
+                  <span id="confDocClinic" class="article-meta">Klinik Tunas Sehat · Profil demo</span>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.9rem;margin-bottom:0.55rem;">
+                <span style="color:var(--text-secondary);">Pasien</span>
+                <strong id="confPatient">Nadia Rahma · 28 tahun</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.9rem;margin-bottom:0.55rem;">
+                <span style="color:var(--text-secondary);">Metode</span>
+                <strong id="confMethod">Chat online · 30 menit</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.9rem;margin-bottom:0.55rem;">
+                <span style="color:var(--text-secondary);">Tanggal</span>
+                <strong id="confDate">Kamis, 29 Oktober 2026</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.9rem;margin-bottom:0.55rem;">
+                <span style="color:var(--text-secondary);">Waktu</span>
+                <strong id="confTime">10.00–10.30 WIB</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.9rem;padding-bottom:0.95rem;border-bottom:1px solid var(--border-light);margin-bottom:0.85rem;">
+                <span style="color:var(--text-secondary);">Total dibayar</span>
+                <strong id="confTotal">Rp75.000</strong>
+              </div>
+              <p class="article-meta" id="confKeluhan">Keluhan awal: pola tidur tidak teratur selama satu minggu terakhir.</p>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title-serif" style="font-size:1.45rem;margin-bottom:0.65rem;">Persiapkan sebelum mulai</h3>
+              <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.7;margin-bottom:1.1rem;">1. Catat gejala, durasi, dan pertanyaan yang ingin dibahas. 2. Siapkan daftar obat atau suplemen yang sedang digunakan. 3. Pilih ruang pribadi dan koneksi internet yang stabil. 4. Masuk ke ruang konsultasi 5 menit sebelum jadwal.</p>
+              <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('bookingConfirmedView').style.display='none';document.getElementById('bookingFormView').style.display='block';">Ubah jadwal</button>
+                <a href="konsultasi-saya.html" class="btn btn-outline btn-sm">Lihat konsultasi saya</a>
+              </div>
+            </div>
+          </div>
+
+          <aside style="display:flex;flex-direction:column;gap:1.25rem;">
+            <div class="card">
+              <span class="eyebrow">MENJELANG KONSULTASI</span>
+              <h3 class="serif-title" style="font-size:1.6rem;margin-bottom:0.5rem;">Ruang chat pribadimu.</h3>
+              <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:1.15rem;">Pintu ruang konsultasi tersedia mulai pukul 09.55 WIB pada hari janji.</p>
+              <a href="med-ask.html" class="btn btn-primary btn-block" style="margin-bottom:0.75rem;">Lihat ruang chat 💬</a>
+              <p class="article-meta">Contoh tampilan sebelum konsultasi dimulai; tombol ini mengarah ke simulasi chat.</p>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title-serif" style="margin-bottom:0.75rem;">Pengingat aktif</h3>
+              <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:1rem;">☑️ Email · 24 jam sebelum jadwal &nbsp; ☑️ Notifikasi · 30 menit sebelumnya</p>
+              <a href="jadwal.html" class="btn btn-outline btn-sm btn-block" style="margin-bottom:0.6rem;">Atur pengingat</a>
+              <button type="button" class="btn btn-outline btn-sm btn-block" onclick="alert('Jadwal ditambahkan ke pengingat kalender!')">Tambahkan ke kalender</button>
+            </div>
+          </aside>
+        </div>
+
+        <div class="info-banner">
+          <span>ⓘ</span>
+          <div>
+            <strong style="display:block;color:var(--text-primary);">Perlu bantuan?</strong>
+            Hubungi pusat bantuan untuk kendala jadwal. Jika muncul kondisi darurat, jangan menunggu konsultasi: hubungi 119 atau IGD terdekat. Dokter, janji, dan transaksi ini adalah contoh.
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-compact">
+        <strong style="font-family:var(--font-serif);font-size:1.1rem;font-weight:500;">Med-all · Sehat, bersama.</strong>
+        <div class="footer-links-inline">
+          <a href="index.html#aman">Tentang kami</a>
+          <a href="komunitas.html">Bantuan</a>
+          <a href="profil.html">Privasi</a>
+          <a href="profil.html">Syarat penggunaan</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Med-all · Informasi edukasi, bukan pengganti diagnosis. Darurat: 119 / IGD. Profil, fasilitas, jadwal, dan transaksi adalah contoh demonstrasi.
+      </div>
+    </div>
+  </footer>
+  <script src="js/core/user-account.js"></script>
+  <script src="js/core/user-display.js"></script>
+  <script src="js/core/accessibility.js"></script>
+  <script src="js/core/init.js"></script>
+  <script src="js/pages/booking-konsultasi.js"></script>
+</body>
+</html>

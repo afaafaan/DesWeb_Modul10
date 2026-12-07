@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Konsultasi & Dokter — Med-all</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .breadcrumb {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .breadcrumb a:hover {
+      color: var(--green-dark);
+      text-decoration: underline;
+    }
+    .page-header {
+      padding: clamp(32px, 4vw, 48px) 0 24px;
+    }
+    .page-header h1 {
+      font-size: clamp(2rem, 3.8vw, 2.75rem);
+      margin-bottom: 10px;
+    }
+    .ai-banner {
+      background: var(--bg-sand);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 22px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .filter-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .chip {
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-card);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--green-dark);
+      color: #FFFFFF;
+      border-color: var(--green-dark);
+    }
+    .doc-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .doc-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      object-fit: cover;
+    }
+    .doc-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="logo-medall.png" alt="Logo Med-all" class="brand-logo-img" />
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="artikel.html">Artikel</a>
+        <a href="alat-kesehatan.html">Alat Kesehatan</a>
+        <a href="konsultasi.html" class="active">Konsultasi</a>
+        <a href="faskes.html">Faskes</a>
+        <a href="komunitas.html">Komunitas</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="masuk.html" class="btn btn-outline btn-sm" id="nav-auth-btn">Masuk</a>
+        <button class="mobile-menu-btn" aria-label="Buka menu" onclick="toggleMobileMenu()">&#9776;</button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="index.html">Beranda</a>
+      <a href="artikel.html">Artikel Kesehatan</a>
+      <a href="alat-kesehatan.html">Alat Kesehatan (BMI, Kalori, Cek Gejala)</a>
+      <a href="konsultasi.html" class="active">Konsultasi &amp; Med-ask AI</a>
+      <a href="faskes.html">Faskes Terdekat</a>
+      <a href="komunitas.html">Komunitas</a>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 68px;">
+    <div class="page-header">
+      <div class="breadcrumb">
+        <a href="index.html">Beranda</a> &rsaquo; Konsultasi
+      </div>
+      <span class="eyebrow">KONSULTASI &amp; DUKUNGAN</span>
+      <h1>Temukan tenaga kesehatan yang ramah.</h1>
+      <p style="color:var(--text-secondary); font-size:0.95rem;">Mulai dari pertanyaan umum lewat Med-ask AI atau pilih jadwal konsultasi online bersama dokter dan ahli.</p>
+    </div>
+
+    <!-- BANNER MED-ASK AI -->
+    <div class="ai-banner">
+      <div>
+        <span class="eyebrow" style="margin-bottom:4px;">ASISTEN AI EDUKASI</span>
+        <strong style="font-size:1.15rem; color:var(--green-dark); display:block;">Belum yakin mulai dari mana? Tanya Med-ask AI dulu.</strong>
+        <span style="font-size:0.84rem; color:var(--text-secondary);">Bantu merangkum pertanyaanmu sebelum berbicara dengan dokter.</span>
+      </div>
+      <a href="med-ask.html" class="btn btn-primary btn-sm">Buka Med-ask AI &rarr;</a>
+    </div>
+
+    <!-- FILTER SPESIALISASI -->
+    <div class="filter-chips" id="doc-chips">
+      <button class="chip active" onclick="filterDoctors(this, 'all')">Semua</button>
+      <button class="chip" onclick="filterDoctors(this, 'umum')">Dokter umum</button>
+      <button class="chip" onclick="filterDoctors(this, 'gizi')">Ahli gizi</button>
+      <button class="chip" onclick="filterDoctors(this, 'psikolog')">Psikolog</button>
+    </div>
+
+    <!-- GRID DOKTER -->
+    <div class="grid-3" id="doctors-grid">
+      <div class="card" data-role="umum">
+        <div class="doc-top">
+          <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=200&q=80" alt="dr. Maya Putri" class="doc-avatar" />
+          <div>
+            <strong style="font-size:1.05rem; display:block;">dr. Maya Putri</strong>
+            <span style="font-size:0.82rem; color:var(--green-olive);">Dokter umum</span>
+          </div>
+        </div>
+        <p style="font-size:0.86rem;">Fokus pada kesehatan preventif, keluhan harian ringan, dan penataan pola istirahat.</p>
+        <div class="doc-meta">Klinik Tunas Sehat &middot; Rp75.000 / 30 mnt</div>
+        <div style="display:flex; gap:8px;">
+          <a href="profil-dokter.html" class="btn btn-outline btn-sm">Profil</a>
+          <a href="booking-konsultasi.html" class="btn btn-primary btn-sm">Atur jadwal</a>
+        </div>
+      </div>
+
+      <div class="card" data-role="gizi">
+        <div class="doc-top">
+          <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=200&q=80" alt="Nisa Aulia, S.Gz." class="doc-avatar" />
+          <div>
+            <strong style="font-size:1.05rem; display:block;">Nisa Aulia, S.Gz.</strong>
+            <span style="font-size:0.82rem; color:var(--green-olive);">Ahli gizi</span>
+          </div>
+        </div>
+        <p style="font-size:0.86rem;">Pendampingan pola makan seimbang yang realistis untuk rutinitas kerja dan keluarga.</p>
+        <div class="doc-meta">Praktik Online &middot; Rp85.000 / 30 mnt</div>
+        <div style="display:flex; gap:8px;">
+          <a href="profil-dokter.html" class="btn btn-outline btn-sm">Profil</a>
+          <a href="booking-konsultasi.html" class="btn btn-primary btn-sm">Atur jadwal</a>
+        </div>
+      </div>
+
+      <div class="card" data-role="psikolog">
+        <div class="doc-top">
+          <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=200&q=80" alt="Raka Pratama, M.Psi." class="doc-avatar" />
+          <div>
+            <strong style="font-size:1.05rem; display:block;">Raka Pratama, M.Psi.</strong>
+            <span style="font-size:0.82rem; color:var(--green-olive);">Psikolog klinis</span>
+          </div>
+        </div>
+        <p style="font-size:0.86rem;">Mendampingi pengelolaan stres harian, kelelahan emosional, dan kebiasaan jeda sehat.</p>
+        <div class="doc-meta">Ruang Tenang &middot; Rp120.000 / 45 mnt</div>
+        <div style="display:flex; gap:8px;">
+          <a href="profil-dokter.html" class="btn btn-outline btn-sm">Profil</a>
+          <a href="booking-konsultasi.html" class="btn btn-primary btn-sm">Atur jadwal</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <strong style="font-size:1.1rem; color:#FFF; display:block; margin-bottom:6px;">Med-all &middot; Sehat, bersama.</strong>
+          <span style="font-size:0.8rem;">Ruang informasi, alat kesehatan, dan dukungan sehari-hari.</span>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Tentang kami</a>
+          <a href="artikel.html">Bantuan</a>
+          <a href="profil.html">Privasi</a>
+          <a href="profil.html">Syarat penggunaan</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Med-all &middot; Informasi edukasi, bukan pengganti diagnosis. Darurat: 119 / IGD. Profil, fasilitas, jadwal, dan transaksi adalah contoh demonstrasi.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMobileMenu() {
+      document.getElementById('mobile-drawer').classList.toggle('open');
+    }
+    if (localStorage.getItem('medall_user')) {
+      const btn = document.getElementById('nav-auth-btn');
+      btn.textContent = 'Nadia · Akun';
+      btn.href = 'dashboard.html';
+    }
+
+    function filterDoctors(el, role) {
+      document.querySelectorAll('#doc-chips .chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      document.querySelectorAll('#doctors-grid .card').forEach(card => {
+        card.style.display = (role === 'all' || card.getAttribute('data-role') === role) ? 'block' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

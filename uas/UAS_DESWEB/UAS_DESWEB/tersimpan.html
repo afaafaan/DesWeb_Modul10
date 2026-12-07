@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tersimpan — Bacaan & Diskusi Pilihan — Med-all</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .dash-subnav {
+      background: var(--bg-sand-soft);
+      border-bottom: 1px solid var(--border-light);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .dash-subnav::-webkit-scrollbar {
+      display: none;
+    }
+    .dash-subnav-inner {
+      display: flex;
+      gap: 8px;
+      padding: 12px 0;
+    }
+    .dash-tab {
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .dash-tab:hover {
+      color: var(--green-dark);
+      background: var(--bg-card);
+    }
+    .dash-tab.active {
+      background: var(--green-dark);
+      color: #FFFFFF;
+    }
+    .page-header {
+      padding: clamp(32px, 4vw, 48px) 0 24px;
+    }
+    .page-header h1 {
+      font-size: clamp(2rem, 3.8vw, 2.75rem);
+      margin-bottom: 8px;
+    }
+    .filter-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .chip {
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-card);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--green-dark);
+      color: #FFFFFF;
+      border-color: var(--green-dark);
+    }
+    .saved-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="logo-medall.png" alt="Logo Med-all" class="brand-logo-img" />
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="artikel.html">Artikel</a>
+        <a href="alat-kesehatan.html">Alat Kesehatan</a>
+        <a href="konsultasi.html">Konsultasi</a>
+        <a href="faskes.html">Faskes</a>
+        <a href="komunitas.html">Komunitas</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="dashboard.html" class="btn btn-primary btn-sm">Nadia &middot; Akun</a>
+        <button class="mobile-menu-btn" aria-label="Buka menu" onclick="toggleMobileMenu()">&#9776;</button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="index.html">Beranda</a>
+      <a href="artikel.html">Artikel Kesehatan</a>
+      <a href="alat-kesehatan.html">Alat Kesehatan (BMI, Kalori, Cek Gejala)</a>
+      <a href="konsultasi.html">Konsultasi &amp; Med-ask AI</a>
+      <a href="faskes.html">Faskes Terdekat</a>
+      <a href="komunitas.html">Komunitas</a>
+    </div>
+  </header>
+
+  <!-- SUBNAV DASHBOARD -->
+  <div class="dash-subnav">
+    <div class="container dash-subnav-inner">
+      <a href="dashboard.html" class="dash-tab">Ringkasan</a>
+      <a href="pelacak.html" class="dash-tab">Pelacak</a>
+      <a href="jadwal.html" class="dash-tab">Jadwal</a>
+      <a href="konsultasi-saya.html" class="dash-tab">Konsultasi</a>
+      <a href="tersimpan.html" class="dash-tab active">Tersimpan</a>
+      <a href="profil.html" class="dash-tab">Profil</a>
+    </div>
+  </div>
+
+  <main class="container" style="padding-bottom: 68px;">
+    <div class="page-header">
+      <span class="eyebrow">DASHBOARD SAYA &middot; TERSIMPAN</span>
+      <h1>Bacaan &amp; diskusi yang kamu simpan.</h1>
+      <p style="color:var(--text-secondary); font-size:0.95rem;">Kumpulan artikel edukasi dan cerita komunitas untuk dibaca kembali kapan saja.</p>
+    </div>
+
+    <div class="filter-chips" id="saved-chips">
+      <button class="chip active" onclick="filterSaved(this, 'all')">Semua tersimpan</button>
+      <button class="chip" onclick="filterSaved(this, 'artikel')">Artikel kesehatan</button>
+      <button class="chip" onclick="filterSaved(this, 'diskusi')">Diskusi komunitas</button>
+    </div>
+
+    <div id="saved-list">
+      <div class="saved-card" data-kind="artikel">
+        <div style="max-width: 620px;">
+          <span class="eyebrow">ARTIKEL &middot; TIDUR &amp; PEMULIHAN</span>
+          <h3 style="font-size:1.25rem; margin-bottom:4px;">Menata jam tidur tanpa tekanan</h3>
+          <p style="font-size:0.84rem; margin-bottom:0;">Kebiasaan malam sederhana yang membantu tubuh mengenali waktunya istirahat &middot; 4 menit baca.</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <a href="detail-artikel.html" class="btn btn-primary btn-sm">Baca artikel</a>
+          <button type="button" class="btn btn-outline btn-sm" onclick="this.closest('.saved-card').remove()">Hapus</button>
+        </div>
+      </div>
+
+      <div class="saved-card" data-kind="artikel">
+        <div style="max-width: 620px;">
+          <span class="eyebrow">ARTIKEL &middot; NUTRISI HARIAN</span>
+          <h3 style="font-size:1.25rem; margin-bottom:4px;">Makan seimbang tanpa rumus rumit</h3>
+          <p style="font-size:0.84rem; margin-bottom:0;">Pendekatan bertahap agar piring harian tetap bergizi dan realistis &middot; 6 menit baca.</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <a href="detail-artikel.html" class="btn btn-primary btn-sm">Baca artikel</a>
+          <button type="button" class="btn btn-outline btn-sm" onclick="this.closest('.saved-card').remove()">Hapus</button>
+        </div>
+      </div>
+
+      <div class="saved-card" data-kind="diskusi">
+        <div style="max-width: 620px;">
+          <span class="eyebrow">DISKUSI KOMUNITAS &middot; KEBIASAAN SEHAT</span>
+          <h3 style="font-size:1.25rem; margin-bottom:4px;">Mulai jalan pagi 15 menit, siapa mau ikut?</h3>
+          <p style="font-size:0.84rem; margin-bottom:0;">Dimulai oleh Rani &middot; 12 balasan &middot; 24 dukungan.</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <a href="detail-thread.html" class="btn btn-primary btn-sm">Buka diskusi</a>
+          <button type="button" class="btn btn-outline btn-sm" onclick="this.closest('.saved-card').remove()">Hapus</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <strong style="font-size:1.1rem; color:#FFF; display:block; margin-bottom:6px;">Med-all &middot; Sehat, bersama.</strong>
+          <span style="font-size:0.8rem;">Ruang informasi, alat kesehatan, dan dukungan sehari-hari.</span>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Tentang kami</a>
+          <a href="artikel.html">Bantuan</a>
+          <a href="profil.html">Privasi</a>
+          <a href="profil.html">Syarat penggunaan</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Med-all &middot; Informasi edukasi, bukan pengganti diagnosis. Darurat: 119 / IGD. Profil, fasilitas, jadwal, dan transaksi adalah contoh demonstrasi.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMobileMenu() {
+      document.getElementById('mobile-drawer').classList.toggle('open');
+    }
+
+    function filterSaved(el, kind) {
+      document.querySelectorAll('#saved-chips .chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      document.querySelectorAll('#saved-list .saved-card').forEach(card => {
+        card.style.display = (kind === 'all' || card.getAttribute('data-kind') === kind) ? 'flex' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

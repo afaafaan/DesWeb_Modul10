@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil & Privasi — Med-all</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link" aria-label="Med-all Beranda">
+        <img src="logo-medall.png" alt="Logo Med-all" class="brand-logo-img" />
+      </a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="artikel.html">Artikel</a>
+        <a href="alat-kesehatan.html">Alat Kesehatan</a>
+        <a href="konsultasi.html">Konsultasi</a>
+        <a href="faskes.html">Faskes</a>
+        <a href="komunitas.html">Komunitas</a>
+      </nav>
+      <div class="header-actions">
+        <div class="a11y-controls" aria-label="Pengaturan tampilan">
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('sm')" title="Perkecil huruf">A-</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('normal')" title="Huruf normal">A</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('lg')" title="Perbesar huruf">A+</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.toggleDarkMode()" title="Ubah mode gelap/terang">Tema</button>
+        </div>
+        <a href="masuk.html" class="btn-account-header" data-header-account>Masuk</a>
+      </div>
+    </div>
+  </header>
+  <div class="dashboard-shell">
+    <aside class="dashboard-sidebar">
+      <div>
+        <span class="eyebrow" style="margin-bottom:0.35rem;">DASHBOARD SAYA</span>
+        <h2 class="serif-title" style="font-size:1.75rem;margin-bottom:0.2rem;">Halo, <span data-user-first>Nadia</span>.</h2>
+        <p class="article-meta">Ruang sehat pribadimu</p>
+        <nav class="sidebar-nav" aria-label="Menu Dashboard Saya">
+          <a href="dashboard.html" class="sidebar-link">Ringkasan kesehatan</a>
+        <a href="pelacak.html" class="sidebar-link">Pelacak kesehatan</a>
+        <a href="jadwal.html" class="sidebar-link">Jadwal & pengingat</a>
+        <a href="konsultasi-saya.html" class="sidebar-link">Konsultasi saya</a>
+        <a href="tersimpan.html" class="sidebar-link">Tersimpan</a>
+        <a href="profil.html" class="sidebar-link active">Profil & privasi</a>
+        </nav>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.75rem;">
+        <p class="article-meta" style="line-height:1.5;">Data kesehatanmu bersifat pribadi. Kamu memegang kendalinya.</p>
+        <button type="button" class="btn btn-outline btn-sm" onclick="MedAllApp.logout()">Keluar dari akun</button>
+      </div>
+    </aside>
+    <main class="dashboard-content">
+      <div class="breadcrumb"><a href="dashboard.html">Dashboard saya</a> / <span>Profil &amp; privasi</span></div>
+      <h1 class="serif-title page-title">Akunmu, pilihanmu.</h1>
+      <p class="page-lead">Kelola identitas, data pribadi, dan cara Med-all menghubungimu.</p>
+
+      <!-- KARTU 1: PROFIL PRIBADI / INFORMASI DASAR -->
+      <section class="card" style="margin-bottom:1.5rem;">
+        <span class="eyebrow">PROFIL PRIBADI</span>
+        <h2 class="serif-title" style="font-size:1.65rem;margin-bottom:1.1rem;">Informasi dasar</h2>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.25rem;">
+          <div style="display:flex;align-items:center;gap:0.9rem;">
+            <span style="width:48px;height:48px;border-radius:50%;background:var(--bg-header);display:inline-flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--forest);">👤</span>
+            <span class="article-meta"><strong data-user-full style="color:var(--text-primary);">Nadia Rahma</strong> · Anggota sejak September 2026</span>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="alert('Fitur unggah foto profil pada mode demo.')">Ubah foto</button>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field-box">
+            <label for="profNama">Nama lengkap</label>
+            <input type="text" id="profNama" data-bind-user="fullName" value="Nadia Rahma" />
+          </div>
+          <div class="field-box">
+            <label for="profEmail">Email</label>
+            <input type="email" id="profEmail" data-bind-user="email" value="nadia.rahma@example.com" />
+          </div>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="field-box">
+            <label for="profDob">Tanggal lahir</label>
+            <input type="text" id="profDob" data-bind-user="dob" value="14 Mei 1998" />
+          </div>
+          <div class="field-box">
+            <label for="profHeight">Tinggi badan</label>
+            <input type="text" id="profHeight" data-bind-user="height" value="165 cm" />
+          </div>
+          <div class="field-box">
+            <label for="profTz">Zona waktu</label>
+            <select id="profTz">
+              <option>WIB · Asia/Jakarta</option>
+              <option>WITA · Asia/Makassar</option>
+              <option>WIT · Asia/Jayapura</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2" style="margin-bottom:1.25rem;">
+          <div class="field-box">
+            <label for="profKomNama">Nama di komunitas</label>
+            <input type="text" id="profKomNama" data-bind-user="fullName" value="Nadia Rahma" />
+          </div>
+          <div class="field-box">
+            <label for="profBahasa">Bahasa</label>
+            <select id="profBahasa">
+              <option>Bahasa Indonesia</option>
+              <option>English</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-sm" id="btnSimpanProfil">Simpan perubahan profil</button>
+      </section>
+
+      <!-- KARTU 2: PRIVASI & KEAMANAN -->
+      <section class="card" style="margin-bottom:1.5rem;">
+        <span class="eyebrow">PRIVASI &amp; KEAMANAN</span>
+        <h2 class="serif-title" style="font-size:1.65rem;margin-bottom:1.1rem;">Kendalikan data kesehatanmu.</h2>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:0.95rem 0;border-bottom:1px solid var(--border-light);">
+          <div>
+            <strong style="display:block;font-size:0.95rem;">Bagikan ringkasan kepada dokter saat konsultasi</strong>
+            <span class="article-meta">Izinkan akses hanya untuk tenaga kesehatan pada janji yang kamu pilih. Persetujuan diminta kembali sebelum dibagikan.</span>
+          </div>
+          <label class="switch"><input type="checkbox" /><span class="slider"></span></label>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:0.95rem 0;border-bottom:1px solid var(--border-light);">
+          <div>
+            <strong style="display:block;font-size:0.95rem;">Analitik penggunaan opsional</strong>
+            <span class="article-meta">Bantu meningkatkan layanan melalui data penggunaan yang diminimalkan. Tidak termasuk isi konsultasi atau catatan kesehatan.</span>
+          </div>
+          <label class="switch"><input type="checkbox" /><span class="slider"></span></label>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:0.95rem 0;margin-bottom:1.1rem;">
+          <div>
+            <strong style="display:block;font-size:0.95rem;">Profil komunitas terlihat oleh anggota</strong>
+            <span class="article-meta">Hanya nama tampilan dan unggahan publik. Catatan kesehatan tetap pribadi.</span>
+          </div>
+          <label class="switch"><input type="checkbox" checked /><span class="slider"></span></label>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-bottom:1.25rem;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="alert('Arsip data pribadi sedang disiapkan dalam format JSON/CSV.')">Unduh data saya</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="alert('Tautan ubah kata sandi dikirim ke email terdaftar.')">Ubah kata sandi</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="alert('Sesi aktif saat ini: Perangkat Browser Anda (Aktif).')">Kelola sesi perangkat</button>
+        </div>
+
+        <div class="info-banner" style="margin-bottom:0;">
+          <span>ⓘ</span>
+          <div>
+            <strong style="display:block;color:var(--text-primary);">Hak atas data</strong>
+            Kamu dapat menarik persetujuan, mengoreksi data, atau meminta penghapusan akun. Beberapa catatan dapat disimpan sesuai kewajiban hukum yang berlaku pada layanan nyata.
+          </div>
+        </div>
+      </section>
+
+      <!-- KARTU 3: PREFERENSI NOTIFIKASI -->
+      <section class="card" style="margin-bottom:1.5rem;">
+        <span class="eyebrow">PREFERENSI NOTIFIKASI</span>
+        <h2 class="serif-title" style="font-size:1.65rem;margin-bottom:1.1rem;">Pilih kabar yang ingin kamu terima.</h2>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:0.9rem 0;border-bottom:1px solid var(--border-light);">
+          <div>
+            <strong style="display:block;font-size:0.95rem;">Pengingat konsultasi</strong>
+            <span class="article-meta">Email H-1 dan notifikasi 30 menit sebelum jadwal.</span>
+          </div>
+          <label class="switch"><input type="checkbox" checked /><span class="slider"></span></label>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:0.9rem 0;border-bottom:1px solid var(--border-light);">
+          <div>
+            <strong style="display:block;font-size:0.95rem;">Pengingat kebiasaan sehat</strong>
+            <span class="article-meta">Air minum, aktivitas, dan rutinitas tidur sesuai jadwalmu.</span>
+          </div>
+          <label class="switch"><input type="checkbox" checked /><span class="slider"></span></label>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:0.9rem 0;border-bottom:1px solid var(--border-light);">
+          <div>
+            <strong style="display:block;font-size:0.95rem;">Balasan diskusi komunitas</strong>
+            <span class="article-meta">Notifikasi saat ada balasan pada diskusi yang kamu ikuti.</span>
+          </div>
+          <label class="switch"><input type="checkbox" checked /><span class="slider"></span></label>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:0.9rem 0;margin-bottom:1.1rem;">
+          <div>
+            <strong style="display:block;font-size:0.95rem;">Artikel dan kabar Med-all</strong>
+            <span class="article-meta">Rekomendasi bacaan serta informasi produk melalui email.</span>
+          </div>
+          <label class="switch"><input type="checkbox" /><span class="slider"></span></label>
+        </div>
+
+        <div class="form-grid-2" style="margin-bottom:1.25rem;">
+          <div class="field-box">
+            <label>Mulai jangan ganggu</label>
+            <input type="text" value="22.30 WIB" />
+          </div>
+          <div class="field-box">
+            <label>Selesai jangan ganggu</label>
+            <input type="text" value="06.30 WIB" />
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-sm" onclick="alert('Preferensi notifikasi berhasil disimpan!')">Simpan preferensi notifikasi</button>
+      </section>
+
+      <!-- KARTU 4: HAPUS AKUN -->
+      <section class="card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+        <div>
+          <h3 class="card-title-serif" style="margin-bottom:0.2rem;">Ingin berhenti menggunakan Med-all?</h3>
+          <p class="article-meta">Baca konsekuensi penghapusan dan unduh catatan penting terlebih dahulu.</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="if(confirm('Keluar dan reset data sesi akun ini?')) MedAllApp.logout()">Minta hapus akun</button>
+      </section>
+    </main>
+  </div>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-compact">
+        <strong style="font-family:var(--font-serif);font-size:1.1rem;font-weight:500;">Med-all · Sehat, bersama.</strong>
+        <div class="footer-links-inline">
+          <a href="index.html#aman">Tentang kami</a>
+          <a href="komunitas.html">Bantuan</a>
+          <a href="profil.html">Privasi</a>
+          <a href="profil.html">Syarat penggunaan</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Med-all · Informasi edukasi, bukan pengganti diagnosis. Darurat: 119 / IGD. Profil, fasilitas, jadwal, dan transaksi adalah contoh demonstrasi.
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+  <script>
+    document.getElementById('btnSimpanProfil').addEventListener('click', () => {
+      const newName = document.getElementById('profNama').value.trim() || 'Nadia Rahma';
+      const newEmail = document.getElementById('profEmail').value.trim();
+      const newDob = document.getElementById('profDob').value.trim();
+      const newHeight = document.getElementById('profHeight').value.trim();
+
+      MedAllApp.login(newName, newEmail);
+      localStorage.setItem('medall_user_dob', newDob);
+      localStorage.setItem('medall_user_height', newHeight);
+      MedAllApp.applyUserToDOM();
+      alert(`Profil diperbarui! Nama sapaan di seluruh website kini menjadi "${MedAllApp.getUser().firstName}".`);
+    });
+  </script>
+</body>
+</html>

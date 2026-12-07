@@ -1,0 +1,104 @@
+/* =========================================================
+   RESPONSIVE: TABLET (<= 992px) & HP / MOBILE (<= 680px)
+   ========================================================= */
+@media (max-width: 992px) {
+  .hero-grid,
+  .layout-2col,
+  .layout-2col-equal {
+    grid-template-columns: 1fr;
+  }
+
+  .doctor-grid,
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dashboard-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--border-light);
+    padding: 1.25rem 1.5rem;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 0.35rem;
+  }
+
+  .sidebar-link {
+    white-space: nowrap;
+  }
+
+  .dashboard-content {
+    padding: 1.75rem 1.5rem 3rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .header-inner {
+    flex-wrap: wrap;
+    padding: 0.75rem 1rem;
+  }
+
+  .brand-logo-img {
+    height: 31px;
+  }
+
+  /* Navigasi bawah header model pil horizontal persis mockup HP */
+  .main-nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    gap: 0.45rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid rgba(50, 77, 52, 0.12);
+    justify-content: space-between;
+  }
+
+  .main-nav a {
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.84rem;
+  }
+
+  .main-nav a.active {
+    background-color: var(--forest);
+    color: #FFFFFF;
+  }
+
+  .doctor-grid,
+  .grid-3,
+  .grid-2,
+  .form-grid-2,
+  .form-grid-3,
+  .hero-pillars,
+  .footer-grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .doctor-profile-hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .doctor-arch-avatar {
+    width: 165px;
+    height: 190px;
+  }
+
+  .arch-photo {
+    max-width: 310px;
+  }
+
+  .a11y-controls {
+    display: none;
+  }
+}

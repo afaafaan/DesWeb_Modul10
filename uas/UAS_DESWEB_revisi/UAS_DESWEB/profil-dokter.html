@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>dr. Maya Putri — Profil Dokter — Med-all</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .breadcrumb {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .breadcrumb a:hover {
+      color: var(--green-dark);
+      text-decoration: underline;
+    }
+    .page-header {
+      padding: clamp(28px, 4vw, 44px) 0 28px;
+    }
+    .page-header h1 {
+      font-size: clamp(2.1rem, 4vw, 2.85rem);
+      margin-bottom: 8px;
+    }
+    .profile-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 36px;
+      padding-bottom: 48px;
+      align-items: start;
+    }
+
+    /* Hero Foto Besar + Detail Dokter */
+    .doc-hero {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+    .doc-hero-img {
+      width: 215px;
+      height: 255px;
+      border-radius: var(--radius-lg);
+      object-fit: cover;
+      object-position: center 15%;
+      flex-shrink: 0;
+    }
+    .tag-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .tag-pill {
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-card);
+      background: var(--bg-card);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    /* Konten Kiri */
+    .profile-section {
+      margin-bottom: 28px;
+    }
+    .profile-section h2 {
+      font-size: 1.38rem;
+      margin-bottom: 10px;
+    }
+    .profile-section p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .notice-box {
+      background: var(--bg-muted);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 28px;
+      display: flex;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+    .notice-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Kartu Jadwal Kanan */
+    .schedule-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+    .date-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 16px 0 18px;
+    }
+    .date-btn {
+      padding: 8px 6px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-card);
+      background: var(--bg-card);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .date-btn.active {
+      background: var(--green-dark);
+      color: #FFFFFF;
+      border-color: var(--green-dark);
+    }
+    .slot-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 22px;
+    }
+    .slot-btn {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-card);
+      background: var(--bg-card);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+    .slot-btn.active {
+      background: var(--green-dark);
+      color: #FFFFFF;
+      border-color: var(--green-dark);
+    }
+    .fee-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      padding: 8px 0;
+      border-top: 1px solid var(--border-light);
+    }
+
+    @media (max-width: 860px) {
+      .profile-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 540px) {
+      .doc-hero {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .doc-hero-img {
+        width: 100%;
+        height: 260px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="logo-medall.png" alt="Logo Med-all" class="brand-logo-img" />
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="artikel.html">Artikel</a>
+        <a href="alat-kesehatan.html">Alat Kesehatan</a>
+        <a href="konsultasi.html" class="active">Konsultasi</a>
+        <a href="faskes.html">Faskes</a>
+        <a href="komunitas.html">Komunitas</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="masuk.html" class="btn btn-outline btn-sm" id="nav-auth-btn">Masuk</a>
+        <button class="mobile-menu-btn" aria-label="Buka menu" onclick="toggleMobileMenu()">&#9776;</button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="index.html">Beranda</a>
+      <a href="artikel.html">Artikel Kesehatan</a>
+      <a href="alat-kesehatan.html">Alat Kesehatan (BMI, Kalori, Cek Gejala)</a>
+      <a href="konsultasi.html" class="active">Konsultasi &amp; Med-ask AI</a>
+      <a href="faskes.html">Faskes Terdekat</a>
+      <a href="komunitas.html">Komunitas</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div class="breadcrumb">
+        <a href="index.html">Beranda</a> &nbsp;/&nbsp; <a href="konsultasi.html">Konsultasi</a> &nbsp;/&nbsp; <a href="konsultasi.html">Dokter umum</a> &nbsp;/&nbsp; dr. Maya Putri
+      </div>
+      <span class="eyebrow">KONSULTASI / DOKTER UMUM / DR. MAYA PUTRI</span>
+      <h1>Kenali dokter pilihanmu.</h1>
+      <p style="color:var(--text-secondary); font-size:0.95rem;">Pendekatan yang hangat, penjelasan yang jelas, dan ruang untuk pertanyaanmu.</p>
+    </div>
+
+    <div class="profile-layout">
+      <!-- KOLOM KIRI -->
+      <div>
+        <div class="doc-hero">
+          <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80" alt="dr. Maya Putri" class="doc-hero-img" />
+          <div>
+            <span class="eyebrow" style="margin-bottom:6px;">DOKTER UMUM &middot; PROFIL DEMO</span>
+            <h2 style="font-size:2.1rem; margin-bottom:8px;">dr. Maya Putri</h2>
+            <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:6px;">8 tahun pengalaman &middot; Bahasa Indonesia</p>
+            <p style="font-size:0.86rem; color:var(--text-secondary);">Klinik Tunas Sehat, Bandung</p>
+            <div class="tag-row">
+              <span class="tag-pill">Dewasa</span>
+              <span class="tag-pill">Kesehatan umum</span>
+              <span class="tag-pill">Pencegahan</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-section">
+          <h2>Tentang dokter</h2>
+          <p>
+            dr. Maya membantu pasien memahami keluhan sehari-hari dan membangun kebiasaan pencegahan yang realistis. Setiap konsultasi dimulai dengan mendengarkan cerita pasien dan menjelaskan pilihan langkah berikutnya dengan bahasa yang mudah dipahami.
+          </p>
+        </div>
+
+        <div class="profile-section">
+          <h2>Pendidikan &amp; pengalaman</h2>
+          <p>
+            &bull; Pendidikan profesi dokter, Universitas Nusantara — 2018 &bull; Dokter umum, Klinik Tunas Sehat — 2020–sekarang &bull; Minat layanan: keluhan umum, edukasi hidup sehat, dan pemantauan kondisi dewasa.
+          </p>
+        </div>
+
+        <div class="notice-box">
+          <span class="notice-icon">i</span>
+          <div>
+            <strong style="color:var(--text-main); display:block; margin-bottom:2px;">Batas konsultasi online</strong>
+            Pemeriksaan fisik atau tes penunjang mungkin diperlukan. Dokter dapat menyarankan kunjungan langsung. Nomor izin praktik harus diperiksa pada layanan nyata; profil ini fiktif.
+          </div>
+        </div>
+
+        <div class="profile-section" style="margin-bottom:0;">
+          <h2>Lokasi praktik</h2>
+          <p>Klinik Tunas Sehat &middot; Jl. Tunas No. 12, Bandung Senin–Sabtu, 08.00–20.00 WIB &middot; Alamat demonstrasi</p>
+        </div>
+      </div>
+
+      <!-- WIDGET PILIH JADWAL KANAN -->
+      <aside class="schedule-card">
+        <span class="eyebrow" style="margin-bottom:6px;">PILIH JADWAL KONSULTASI</span>
+        <h3 style="font-size:1.45rem; margin-bottom:4px;">Ada waktu untukmu.</h3>
+        <p style="font-size:0.82rem; color:var(--text-muted);">Chat online &middot; 30 menit &middot; WIB</p>
+
+        <div class="date-tabs" id="date-tabs">
+          <button type="button" class="date-btn active" onclick="selectDate(this, 'Kamis, 29 Oktober 2026')">Kam, 29 Okt</button>
+          <button type="button" class="date-btn" onclick="selectDate(this, 'Jumat, 30 Oktober 2026')">Jum, 30 Okt</button>
+          <button type="button" class="date-btn" onclick="selectDate(this, 'Sabtu, 31 Oktober 2026')">Sab, 31 Okt</button>
+        </div>
+
+        <strong style="font-size:0.86rem; color:var(--green-dark); display:block;" id="selected-date-label">Kamis, 29 Oktober 2026</strong>
+
+        <div class="slot-grid" id="slot-grid">
+          <button type="button" class="slot-btn" onclick="selectSlot(this, '09.00')">09.00</button>
+          <button type="button" class="slot-btn active" onclick="selectSlot(this, '10.00')">10.00</button>
+          <button type="button" class="slot-btn" onclick="selectSlot(this, '11.00')">11.00</button>
+          <button type="button" class="slot-btn" onclick="selectSlot(this, '14.00')">14.00</button>
+          <button type="button" class="slot-btn" onclick="selectSlot(this, '15.00')">15.00</button>
+        </div>
+
+        <div class="fee-row">
+          <span style="color:var(--text-secondary);">Biaya konsultasi</span>
+          <strong>Rp75.000</strong>
+        </div>
+        <div class="fee-row" style="margin-bottom:18px;">
+          <span style="color:var(--text-secondary);">Biaya layanan</span>
+          <strong>Rp0</strong>
+        </div>
+
+        <a href="booking-konsultasi.html" class="btn btn-primary" style="width:100%; margin-bottom:12px;">Pilih jadwal &amp; lanjutkan &rarr;</a>
+        <p style="font-size:0.74rem; color:var(--text-muted); line-height:1.45; margin:0;">
+          Jadwal dan tarif merupakan contoh. Konfirmasi akhir tersedia pada halaman booking.
+        </p>
+      </aside>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <strong style="font-size:1.1rem; color:#FFF; display:block; margin-bottom:6px;">Med-all &middot; Sehat, bersama.</strong>
+          <span style="font-size:0.8rem;">Ruang informasi, alat kesehatan, dan dukungan sehari-hari.</span>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Tentang kami</a>
+          <a href="artikel.html">Bantuan</a>
+          <a href="profil.html">Privasi</a>
+          <a href="profil.html">Syarat penggunaan</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Med-all &middot; Informasi edukasi, bukan pengganti diagnosis. Darurat: 119 / IGD. Profil, fasilitas, jadwal, dan transaksi adalah contoh demonstrasi.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMobileMenu() {
+      document.getElementById('mobile-drawer').classList.toggle('open');
+    }
+    if (localStorage.getItem('medall_user')) {
+      const btn = document.getElementById('nav-auth-btn');
+      btn.textContent = 'Nadia · Akun';
+      btn.href = 'dashboard.html';
+    }
+
+    function selectDate(el, fullDate) {
+      document.querySelectorAll('#date-tabs .date-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('selected-date-label').textContent = fullDate;
+      localStorage.setItem('medall_booking_date', fullDate);
+    }
+
+    function selectSlot(el, time) {
+      document.querySelectorAll('#slot-grid .slot-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      localStorage.setItem('medall_booking_time', time);
+    }
+  </script>
+</body>
+</html>

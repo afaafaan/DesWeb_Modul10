@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Latihan 1 - Kalkulator Sederhana</title>
+</head>
+<body>
+    <h2>Kalkulator Sederhana</h2>
+    <input type="number" id="angka1" placeholder="Masukkan angka pertama">
+    <input type="number" id="angka2" placeholder="Masukkan angka kedua"><br><br>
+    
+    <button onclick="hitung('+')">Jumlah (+)</button>
+    <button onclick="hitung('-')">Kurang (-)</button>
+    <button onclick="hitung('*')">Kali (*)</button>
+    <button onclick="hitung('/')">Bagi (/)</button>
+    
+    <h3 id="hasil">Hasil: </h3>
+
+    <script>
+        function hitung(operator) {
+            var a = parseFloat(document.getElementById('angka1').value);
+            var b = parseFloat(document.getElementById('angka2').value);
+            var hasil = 0;
+            
+            if (operator === '+') hasil = a + b;
+            else if (operator === '-') hasil = a - b;
+            else if (operator === '*') hasil = a * b;
+            else if (operator === '/') hasil = a / b;
+            
+            document.getElementById('hasil').innerHTML = 'Hasil: ' + hasil;
+        }
+    </script>
+</body>
+</html>

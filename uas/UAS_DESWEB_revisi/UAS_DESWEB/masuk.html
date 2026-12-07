@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk ke Akun — Med-all</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .auth-wrap {
+      max-width: 460px;
+      margin: clamp(36px, 6vw, 68px) auto;
+    }
+    .field-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .field-box label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .field-box input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="logo-medall.png" alt="Logo Med-all" class="brand-logo-img" />
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="artikel.html">Artikel</a>
+        <a href="alat-kesehatan.html">Alat Kesehatan</a>
+        <a href="konsultasi.html">Konsultasi</a>
+        <a href="faskes.html">Faskes</a>
+        <a href="komunitas.html">Komunitas</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="masuk.html" class="btn btn-primary btn-sm">Masuk</a>
+        <button class="mobile-menu-btn" aria-label="Buka menu" onclick="toggleMobileMenu()">&#9776;</button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="index.html">Beranda</a>
+      <a href="artikel.html">Artikel Kesehatan</a>
+      <a href="alat-kesehatan.html">Alat Kesehatan (BMI, Kalori, Cek Gejala)</a>
+      <a href="konsultasi.html">Konsultasi &amp; Med-ask AI</a>
+      <a href="faskes.html">Faskes Terdekat</a>
+      <a href="komunitas.html">Komunitas</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="auth-wrap">
+      <div class="card">
+        <span class="eyebrow">AKUN PENGGUNA</span>
+        <h1 style="font-size:2rem; margin-bottom:8px;">Selamat datang kembali.</h1>
+        <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:20px;">
+          Masuk untuk mengakses pelacak harian, jadwal pengingat, dan riwayat konsultasimu.
+        </p>
+
+        <form onsubmit="loginDemo(event)">
+          <div class="field-box">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" value="nadia.rahma@example.com" required />
+          </div>
+
+          <div class="field-box">
+            <label for="login-pass">Kata sandi</label>
+            <input type="password" id="login-pass" value="••••••••" required />
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-bottom:12px;">Masuk ke dashboard</button>
+        </form>
+
+        <div style="background:var(--bg-muted); border-radius:var(--radius-md); padding:12px 14px; font-size:0.78rem; color:var(--text-secondary);">
+          Akun <strong>Nadia Rahma</strong> diisi otomatis sebagai contoh demonstrasi fitur dashboard Med-all.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3 class="serif">Sehat, bersama.</h3>
+          <p>Ruang informasi, alat kesehatan, dan dukungan sehari-hari.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Jelajahi</h4>
+          <a href="artikel.html">Artikel kesehatan</a>
+          <a href="alat-kesehatan.html">Alat kesehatan</a>
+          <a href="konsultasi.html">Konsultasi</a>
+        </div>
+        <div class="footer-col">
+          <h4>Bersama Med-all</h4>
+          <a href="faskes.html">Faskes terdekat</a>
+          <a href="komunitas.html">Komunitas</a>
+          <a href="dashboard.html">Dashboard Saya</a>
+        </div>
+        <div class="footer-col">
+          <h4>Kebijakan</h4>
+          <a href="profil.html">Privasi</a>
+          <a href="profil.html">Syarat penggunaan</a>
+          <a href="artikel.html">Bantuan</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Med-all &middot; Informasi edukasi, bukan pengganti diagnosis. Darurat: 119 / IGD. Profil, fasilitas, jadwal, dan transaksi adalah contoh demonstrasi.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMobileMenu() {
+      document.getElementById('mobile-drawer').classList.toggle('open');
+    }
+
+    function loginDemo(e) {
+      e.preventDefault();
+      localStorage.setItem('medall_user', 'Nadia Rahma');
+      window.location.href = 'dashboard.html';
+    }
+  </script>
+</body>
+</html>

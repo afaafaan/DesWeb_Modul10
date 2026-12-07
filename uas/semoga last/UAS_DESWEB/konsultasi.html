@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Dokter & Ahli — Med-all</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link" aria-label="Med-all Beranda">
+        <img src="logo-medall.png" alt="Logo Med-all" class="brand-logo-img" />
+      </a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="artikel.html">Artikel</a>
+        <a href="alat-kesehatan.html">Alat Kesehatan</a>
+        <a href="konsultasi.html" class="active">Konsultasi</a>
+        <a href="faskes.html">Faskes</a>
+        <a href="komunitas.html">Komunitas</a>
+      </nav>
+      <div class="header-actions">
+        <div class="a11y-controls" aria-label="Pengaturan tampilan">
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('sm')" title="Perkecil huruf">A-</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('normal')" title="Huruf normal">A</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('lg')" title="Perbesar huruf">A+</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.toggleDarkMode()" title="Ubah mode gelap/terang">Tema</button>
+        </div>
+        <a href="masuk.html" class="btn-account-header" data-header-account>Masuk</a>
+      </div>
+    </div>
+  </header>
+  <main class="page-main">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Beranda</a> / <a href="konsultasi.html">Konsultasi</a> / <span>Dokter &amp; ahli</span></div>
+      <span class="eyebrow">KONSULTASI / DOKTER &amp; AHLI</span>
+      <h1 class="serif-title page-title">Temukan teman bicara yang tepat.</h1>
+      <p class="page-lead">Pilih tenaga profesional, lihat pengalaman dan jadwalnya, lalu atur konsultasi sesuai kebutuhanmu.</p>
+
+      <div class="form-grid-3" style="margin-bottom:1.1rem;">
+        <div class="field-box">
+          <label for="cariDokter">Cari nama atau keahlian</label>
+          <input type="text" id="cariDokter" placeholder="Cari dokter atau ahli..." />
+        </div>
+        <div class="field-box">
+          <label for="filterJadwal">Ketersediaan</label>
+          <select id="filterJadwal">
+            <option value="semua">Semua jadwal</option>
+            <option value="kamis">Kamis, 29 Okt</option>
+            <option value="jumat">Jumat, 30 Okt</option>
+          </select>
+        </div>
+        <div class="field-box">
+          <label for="filterMetode">Metode</label>
+          <select id="filterMetode">
+            <option value="Chat online">Chat online</option>
+            <option value="Kunjungan klinik">Kunjungan klinik</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="pill-group" id="dokterPills">
+        <button type="button" class="pill active" data-spec="semua">Semua</button>
+        <button type="button" class="pill" data-spec="Dokter umum">Dokter umum</button>
+        <button type="button" class="pill" data-spec="Ahli gizi">Ahli gizi</button>
+        <button type="button" class="pill" data-spec="Psikolog">Psikolog</button>
+        <button type="button" class="pill" data-spec="Dokter anak">Dokter anak</button>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;">
+        <h2 class="serif-title" style="font-size:1.55rem;">Dokter &amp; ahli pilihan</h2>
+        <span class="article-meta" id="dokterCount">6 profil contoh · Urutkan: Jadwal terdekat</span>
+      </div>
+
+      <div class="doctor-grid" id="dokterGrid" style="margin-bottom:2rem;">
+        <article class="doctor-card" data-spec="Dokter umum" data-name="dr. Maya Putri" data-day="kamis">
+          <div>
+            <img class="doctor-card-photo" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=80" alt="dr. Maya Putri" />
+            <span class="eyebrow" style="margin-top:0.85rem;margin-bottom:0.2rem;">DOKTER UMUM</span>
+            <h3 class="doctor-card-name">dr. Maya Putri</h3>
+            <p class="doctor-card-info" style="margin-top:0.25rem;">8 tahun pengalaman · Bahasa Indonesia</p>
+            <p class="article-meta" style="margin-top:0.2rem;">Jadwal: Kamis, 29 Okt · 10.00 WIB</p>
+          </div>
+          <div class="doctor-card-footer">
+            <span class="doctor-price">Rp75.000</span>
+            <a href="profil-dokter.html?doc=maya" class="btn btn-outline btn-sm">Lihat profil</a>
+          </div>
+        </article>
+
+        <article class="doctor-card" data-spec="Dokter umum" data-name="dr. Bima Saputra" data-day="kamis">
+          <div>
+            <img class="doctor-card-photo" src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=800&q=80" alt="dr. Bima Saputra" />
+            <span class="eyebrow" style="margin-top:0.85rem;margin-bottom:0.2rem;">DOKTER UMUM</span>
+            <h3 class="doctor-card-name">dr. Bima Saputra</h3>
+            <p class="doctor-card-info" style="margin-top:0.25rem;">10 tahun pengalaman · Bahasa Indonesia</p>
+            <p class="article-meta" style="margin-top:0.2rem;">Jadwal: Kamis, 29 Okt · 13.00 WIB</p>
+          </div>
+          <div class="doctor-card-footer">
+            <span class="doctor-price">Rp85.000</span>
+            <a href="profil-dokter.html?doc=bima" class="btn btn-outline btn-sm">Lihat profil</a>
+          </div>
+        </article>
+
+        <article class="doctor-card" data-spec="Ahli gizi" data-name="Nisa Aulia, S.Gz." data-day="kamis">
+          <div>
+            <img class="doctor-card-photo" src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=800&q=80" alt="Nisa Aulia, S.Gz." />
+            <span class="eyebrow" style="margin-top:0.85rem;margin-bottom:0.2rem;">AHLI GIZI</span>
+            <h3 class="doctor-card-name">Nisa Aulia, S.Gz.</h3>
+            <p class="doctor-card-info" style="margin-top:0.25rem;">6 tahun pengalaman · Bahasa Indonesia</p>
+            <p class="article-meta" style="margin-top:0.2rem;">Jadwal: Kamis, 29 Okt · 14.00 WIB</p>
+          </div>
+          <div class="doctor-card-footer">
+            <span class="doctor-price">Rp100.000</span>
+            <a href="profil-dokter.html?doc=nisa" class="btn btn-outline btn-sm">Lihat profil</a>
+          </div>
+        </article>
+
+        <article class="doctor-card" data-spec="Psikolog" data-name="Ratih Sari, M.Psi." data-day="jumat">
+          <div>
+            <img class="doctor-card-photo" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" alt="Ratih Sari, M.Psi." />
+            <span class="eyebrow" style="margin-top:0.85rem;margin-bottom:0.2rem;">PSIKOLOG KLINIS</span>
+            <h3 class="doctor-card-name">Ratih Sari, M.Psi.</h3>
+            <p class="doctor-card-info" style="margin-top:0.25rem;">7 tahun pengalaman · Bahasa Indonesia</p>
+            <p class="article-meta" style="margin-top:0.2rem;">Jadwal: Jumat, 30 Okt · 09.00 WIB</p>
+          </div>
+          <div class="doctor-card-footer">
+            <span class="doctor-price">Rp180.000</span>
+            <a href="profil-dokter.html?doc=ratih" class="btn btn-outline btn-sm">Lihat profil</a>
+          </div>
+        </article>
+
+        <article class="doctor-card" data-spec="Dokter anak" data-name="dr. Aditya, Sp.A" data-day="jumat">
+          <div>
+            <img class="doctor-card-photo" src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=800&q=80" alt="dr. Aditya, Sp.A" />
+            <span class="eyebrow" style="margin-top:0.85rem;margin-bottom:0.2rem;">DOKTER ANAK</span>
+            <h3 class="doctor-card-name">dr. Aditya, Sp.A</h3>
+            <p class="doctor-card-info" style="margin-top:0.25rem;">12 tahun pengalaman · Bahasa Indonesia</p>
+            <p class="article-meta" style="margin-top:0.2rem;">Jadwal: Jumat, 30 Okt · 11.00 WIB</p>
+          </div>
+          <div class="doctor-card-footer">
+            <span class="doctor-price">Rp150.000</span>
+            <a href="profil-dokter.html?doc=aditya" class="btn btn-outline btn-sm">Lihat profil</a>
+          </div>
+        </article>
+
+        <article class="doctor-card" data-spec="Dokter umum" data-name="dr. Sinta Dewi" data-day="jumat">
+          <div>
+            <img class="doctor-card-photo" src="https://images.unsplash.com/photo-1651008376811-b90baee60c1f?auto=format&fit=crop&w=800&q=80" alt="dr. Sinta Dewi" />
+            <span class="eyebrow" style="margin-top:0.85rem;margin-bottom:0.2rem;">DOKTER UMUM</span>
+            <h3 class="doctor-card-name">dr. Sinta Dewi</h3>
+            <p class="doctor-card-info" style="margin-top:0.25rem;">5 tahun pengalaman · Bahasa Indonesia</p>
+            <p class="article-meta" style="margin-top:0.2rem;">Jadwal: Jumat, 30 Okt · 16.00 WIB</p>
+          </div>
+          <div class="doctor-card-footer">
+            <span class="doctor-price">Rp75.000</span>
+            <a href="profil-dokter.html?doc=sinta" class="btn btn-outline btn-sm">Lihat profil</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="info-banner">
+        <span>ⓘ</span>
+        <div>
+          <strong style="display:block;color:var(--text-primary);">Profil demonstrasi</strong>
+          Nama, jadwal, pengalaman, dan tarif ditampilkan untuk contoh desain. Tidak menunjukkan tenaga profesional terverifikasi atau ketersediaan langsung.
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-compact">
+        <strong style="font-family:var(--font-serif);font-size:1.1rem;font-weight:500;">Med-all · Sehat, bersama.</strong>
+        <div class="footer-links-inline">
+          <a href="index.html#aman">Tentang kami</a>
+          <a href="komunitas.html">Bantuan</a>
+          <a href="profil.html">Privasi</a>
+          <a href="profil.html">Syarat penggunaan</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Med-all · Informasi edukasi, bukan pengganti diagnosis. Darurat: 119 / IGD. Profil, fasilitas, jadwal, dan transaksi adalah contoh demonstrasi.
+      </div>
+    </div>
+  </footer>
+  <script src="js/core/user-account.js"></script>
+  <script src="js/core/user-display.js"></script>
+  <script src="js/core/accessibility.js"></script>
+  <script src="js/core/init.js"></script>
+  <script src="js/pages/konsultasi.js"></script>
+</body>
+</html>

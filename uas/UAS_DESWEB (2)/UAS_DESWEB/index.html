@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Med-all — Langkah kecil, hidup lebih sehat</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link" aria-label="Med-all Beranda">
+        <img src="assets/img/logo-medall.png" alt="Logo Med-all" class="brand-logo-img" />
+      </a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="index.html" class="active">Beranda</a>
+        <a href="pages/artikel/artikel.html">Artikel</a>
+        <a href="pages/alat-kesehatan/alat-kesehatan.html">Alat Kesehatan</a>
+        <a href="pages/konsultasi/konsultasi.html">Konsultasi</a>
+        <a href="pages/faskes/faskes.html">Faskes</a>
+        <a href="pages/komunitas/komunitas.html">Komunitas</a>
+      </nav>
+      <div class="header-actions">
+        <div class="a11y-controls" aria-label="Pengaturan tampilan">
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('sm')" title="Perkecil huruf">A-</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('normal')" title="Huruf normal">A</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('lg')" title="Perbesar huruf">A+</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.toggleDarkMode()" title="Ubah mode gelap/terang">Tema</button>
+        </div>
+        <a href="pages/auth/masuk.html" class="btn-account-header" data-header-account>Masuk</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow">UNTUK HIDUP YANG LEBIH SEIMBANG</span>
+            <h1 class="hero-title">Langkah kecil, hidup lebih sehat.</h1>
+            <p class="hero-desc">Kenali tubuhmu, temukan informasi tepercaya, dan terhubung dengan bantuan yang tepat. Bersama Med-all, sehat terasa lebih dekat.</p>
+            <div class="hero-cta-row">
+              <a href="pages/konsultasi/konsultasi.html" class="btn btn-primary">Mulai perjalanan sehat ↗</a>
+              <a href="pages/artikel/artikel.html" class="btn btn-outline">Jelajahi artikel</a>
+            </div>
+            <p class="hero-trust-note">🛡️ Ditinjau tenaga medis. Berpihak pada kamu.</p>
+          </div>
+          <div class="hero-visual">
+            <img class="arch-photo" src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=900&q=80" alt="Perempuan berjalan santai di taman hijau" />
+            <div class="hero-habit-card">
+              <span style="font-size:1.35rem;color:var(--olive);">🌱</span>
+              <div>
+                <span style="font-size:0.7rem;font-weight:700;letter-spacing:0.06em;color:var(--olive);display:block;">SEDIKIT DEMI SEDIKIT</span>
+                <strong style="font-size:0.92rem;font-weight:600;color:var(--text-primary);">Kebiasaan baik tumbuh setiap hari.</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-pillars">
+          <div><span>✓</span> Informasi yang bisa dipahami</div>
+          <div><span>✓</span> Dukungan tanpa menghakimi</div>
+          <div><span>✓</span> Privasi dalam kendalimu</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section">
+      <div class="container">
+        <span class="eyebrow">KENALI TUBUHMU</span>
+        <h2 class="serif-title section-title" style="margin-bottom:1.5rem;">Mulai dari yang kamu butuhkan.</h2>
+        <div class="grid-3">
+          <a href="pages/alat-kesehatan/cek-gejala.html" class="tool-card-home">
+            <div>
+              <div style="font-size:1.45rem;margin-bottom:0.85rem;">🩺</div>
+              <h3 class="card-title-serif" style="margin-bottom:0.45rem;">Cek gejala</h3>
+              <p style="font-size:0.9rem;color:var(--text-secondary);">Pahami keluhan awal dan langkah aman berikutnya.</p>
+            </div>
+            <span style="font-size:0.88rem;font-weight:700;color:var(--forest);">Kenali gejalamu ↗</span>
+          </a>
+          <a href="pages/alat-kesehatan/bmi.html" class="tool-card-home">
+            <div>
+              <div style="font-size:1.45rem;margin-bottom:0.85rem;">⚖️</div>
+              <h3 class="card-title-serif" style="margin-bottom:0.45rem;">Kalkulator BMI</h3>
+              <p style="font-size:0.9rem;color:var(--text-secondary);">Lihat gambaran berat dan tinggi badan dalam konteks.</p>
+            </div>
+            <span style="font-size:0.88rem;font-weight:700;color:var(--forest);">Hitung BMI ↗</span>
+          </a>
+          <a href="pages/alat-kesehatan/kalori.html" class="tool-card-home">
+            <div>
+              <div style="font-size:1.45rem;margin-bottom:0.85rem;">🍴</div>
+              <h3 class="card-title-serif" style="margin-bottom:0.45rem;">Kebutuhan kalori</h3>
+              <p style="font-size:0.9rem;color:var(--text-secondary);">Perkirakan energi harian sesuai aktivitas dan tujuan.</p>
+            </div>
+            <span style="font-size:0.88rem;font-weight:700;color:var(--forest);">Hitung kebutuhan ↗</span>
+          </a>
+        </div>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-top:1.1rem;">Hasil alat bersifat edukatif, bukan diagnosis atau rekomendasi terapi personal.</p>
+      </div>
+    </section>
+
+    <section class="home-section-olive">
+      <div class="container">
+        <span class="eyebrow">BACA, PAHAMI, TERAPKAN</span>
+        <h2 class="serif-title section-title" style="margin-bottom:1.6rem;">Bekal sehat untuk keseharian.</h2>
+        <div class="grid-3">
+          <a href="pages/artikel/detail-artikel.html?id=piring" class="article-card">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80" alt="Isi piring seimbang" />
+            <span class="eyebrow" style="margin-bottom:0;">NUTRISI</span>
+            <h3>Isi piring seimbang, tanpa harus sempurna</h3>
+            <span class="article-meta">6 menit baca · Ditinjau dokter</span>
+          </a>
+          <a href="pages/artikel/detail-artikel.html?id=jalan" class="article-card">
+            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80" alt="Jalan kaki 30 menit" />
+            <span class="eyebrow" style="margin-bottom:0;">KEBUGARAN</span>
+            <h3>Jalan kaki 30 menit: mulai dari ritmemu</h3>
+            <span class="article-meta">5 menit baca · 22 Oktober 2026</span>
+          </a>
+          <a href="pages/artikel/detail-artikel.html?id=jeda" class="article-card">
+            <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=80" alt="Memberi jeda untuk pikiran" />
+            <span class="eyebrow" style="margin-bottom:0;">KESEHATAN MENTAL</span>
+            <h3>Memberi jeda untuk pikiran yang penuh</h3>
+            <span class="article-meta">7 menit baca · 20 Oktober 2026</span>
+          </a>
+        </div>
+        <div style="margin-top:1.85rem;">
+          <a href="pages/artikel/artikel.html" class="btn btn-outline">Jelajahi semua artikel ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section">
+      <div class="container">
+        <span class="eyebrow">TAK PERLU MENCARI JAWABAN SENDIRI</span>
+        <h2 class="serif-title section-title" style="margin-bottom:1.6rem;">Ada dukungan di setiap langkah.</h2>
+        <div class="grid-2">
+          <div class="support-card-dark">
+            <div>
+              <span class="eyebrow">MED-ASK · ASISTEN AI</span>
+              <h3 style="margin-bottom:0.85rem;">Mulai dengan pertanyaan sederhana.</h3>
+              <p style="font-size:0.93rem;color:#DCE7DD;margin-bottom:1.35rem;">Cari penjelasan awal tentang kebiasaan sehat. Med-ask bukan dokter dan tidak memberikan diagnosis.</p>
+              <div class="support-sample-box">
+                <strong style="display:block;margin-bottom:0.35rem;font-size:0.88rem;">"Bagaimana mulai tidur lebih teratur?"</strong>
+                <span style="color:#5A665B;font-size:0.85rem;">Coba pilih waktu bangun yang konsisten dan kurangi layar menjelang tidur. Kita mulai dari kebiasaan kecil.</span>
+              </div>
+            </div>
+            <div>
+              <a href="pages/konsultasi/med-ask.html" class="btn btn-accent">Tanya Med-ask ↗</a>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:1.25rem;padding:2.2rem;">
+            <div>
+              <span class="eyebrow">KONSULTASI PROFESIONAL</span>
+              <h3 class="serif-title" style="font-size:1.85rem;margin-bottom:0.75rem;">Ruang bicara dengan ahlinya.</h3>
+              <p style="font-size:0.93rem;color:var(--text-secondary);margin-bottom:1.4rem;">Temukan dokter dan ahli sesuai kebutuhan, pilih jadwal, lalu konsultasikan keluhanmu secara pribadi.</p>
+              <div style="display:flex;align-items:center;gap:1rem;padding:1rem;background:var(--bg-soft-olive);border-radius:var(--radius-md);">
+                <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=300&q=80" alt="dr. Maya Putri" style="width:68px;height:68px;border-radius:14px;object-fit:cover;object-position:top;" />
+                <div>
+                  <strong style="display:block;font-size:1rem;color:var(--forest);">dr. Maya Putri</strong>
+                  <span style="font-size:0.83rem;color:var(--text-secondary);display:block;">Dokter umum · 8 tahun pengalaman</span>
+                  <span style="font-size:0.8rem;color:var(--text-muted);">Klinik Tunas Sehat · Profil demo</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;font-size:0.88rem;color:var(--text-secondary);">
+                <span>Chat 30 menit · Jadwal tersedia</span>
+                <strong style="font-size:1.05rem;color:var(--forest);">Rp75.000</strong>
+              </div>
+              <a href="pages/konsultasi/konsultasi.html" class="btn btn-outline">Temukan dokter &amp; ahli ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section-sand">
+      <div class="container">
+        <div class="grid-2" style="align-items:center;gap:2.5rem;">
+          <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=900&q=80" alt="Fasilitas kesehatan dekat rumah" style="width:100%;height:300px;object-fit:cover;border-radius:var(--radius-lg);" />
+          <div>
+            <span class="eyebrow">DEKAT SAAT DIBUTUHKAN</span>
+            <h2 class="serif-title section-title">Bantuan yang tepat, tak jauh dari rumah.</h2>
+            <p style="color:var(--text-secondary);margin-bottom:1.5rem;">Jelajahi rumah sakit, klinik, dan apotek di area pilihanmu. Lihat layanan serta jam buka sebelum berkunjung.</p>
+            <a href="pages/faskes/faskes.html" class="btn btn-primary">Cari fasilitas kesehatan 📍</a>
+            <p style="font-size:0.78rem;color:var(--text-muted);margin-top:0.9rem;">Peta dan fasilitas menggunakan data ilustrasi, bukan informasi lokasi langsung.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section">
+      <div class="container">
+        <div class="grid-2" style="align-items:center;gap:2.5rem;">
+          <div>
+            <span class="eyebrow">TUMBUH BERSAMA</span>
+            <h2 class="serif-title section-title">Cerita kecil, dukungan yang berarti.</h2>
+            <p style="color:var(--text-secondary);margin-bottom:1.5rem;">Berbagi pengalaman tentang makan, bergerak, beristirahat, dan merawat keluarga. Karena perjalanan sehat tidak harus sendirian.</p>
+            <a href="pages/komunitas/komunitas.html" class="btn btn-outline">Jelajahi komunitas ↗</a>
+            <p style="font-size:0.78rem;color:var(--text-muted);margin-top:0.9rem;">Pengalaman anggota bukan nasihat medis. Diskusi dimoderasi untuk menjaga ruang tetap aman.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:1.25rem;">
+            <a href="pages/komunitas/detail-thread.html?id=jalan-pagi" style="padding-bottom:1.15rem;border-bottom:1px solid var(--border-sand);">
+              <span class="eyebrow" style="margin-bottom:0.25rem;">KEBIASAAN SEHAT</span>
+              <h3 class="card-title-serif" style="margin-bottom:0.25rem;">Mulai jalan pagi 15 menit, siapa mau ikut?</h3>
+              <span class="article-meta">Rani · 12 balasan · 2 jam lalu</span>
+            </a>
+            <a href="pages/komunitas/detail-thread.html?id=bekal-sibuk" style="padding-bottom:1.15rem;border-bottom:1px solid var(--border-sand);">
+              <span class="eyebrow" style="margin-bottom:0.25rem;">NUTRISI</span>
+              <h3 class="card-title-serif" style="margin-bottom:0.25rem;">Ide bekal sederhana untuk hari yang sibuk</h3>
+              <span class="article-meta">Dimas · 8 balasan · 4 jam lalu</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section-olive">
+      <div class="container">
+        <div class="grid-2" style="align-items:center;gap:2.5rem;">
+          <div>
+            <span class="eyebrow">RUANG SEHAT MILIKMU</span>
+            <h2 class="serif-title section-title">Lihat kemajuan, bukan kesempurnaan.</h2>
+            <p style="color:var(--text-secondary);margin-bottom:1.5rem;">Catat berat badan, waktu tidur, dan air minum. Susun pengingat serta simpan bacaan favorit dalam Dashboard Saya.</p>
+            <a href="pages/akun/dashboard.html" class="btn btn-primary">Masuk ke dashboard ↗</a>
+            <p style="font-size:0.78rem;color:var(--text-muted);margin-top:0.9rem;">Perlu masuk. Catatan kesehatanmu hanya untukmu.</p>
+          </div>
+          <div class="card" style="padding:1.85rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.25rem;">
+              <h3 class="serif-title" style="font-size:1.45rem;">Hari yang baik, <span data-user-first>Nadia</span>.</h3>
+              <span>☀️</span>
+            </div>
+            <p class="article-meta" style="margin-bottom:1.25rem;">Rabu, 28 Oktober · Contoh catatan</p>
+            <div style="display:flex;flex-direction:column;gap:0.9rem;">
+              <div style="display:flex;justify-content:space-between;padding-bottom:0.75rem;border-bottom:1px solid var(--border-light);">
+                <div><strong style="font-size:0.9rem;display:block;">Air minum</strong><span class="article-meta">75% dari target harian</span></div>
+                <strong style="color:var(--forest);">1.500 / 2.000 ml</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;padding-bottom:0.75rem;border-bottom:1px solid var(--border-light);">
+                <div><strong style="font-size:0.9rem;display:block;">Tidur semalam</strong><span class="article-meta">Target pribadi 8 jam</span></div>
+                <strong style="color:var(--forest);">7 jam 30 menit</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;">
+                <div><strong style="font-size:0.9rem;display:block;">Berat badan</strong><span class="article-meta">Turun 0,4 kg dalam 4 minggu</span></div>
+                <strong style="color:var(--forest);">62,0 kg</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section" id="aman">
+      <div class="container">
+        <span class="eyebrow">DIBANGUN DENGAN KEPEDULIAN</span>
+        <h2 class="serif-title section-title" style="margin-bottom:1.75rem;">Tenang, kamu berada di ruang yang aman.</h2>
+        <div class="grid-3" style="padding-bottom:2.2rem;border-bottom:1px solid var(--border-sand);">
+          <div>
+            <div style="font-size:1.4rem;margin-bottom:0.65rem;">📖</div>
+            <h3 class="card-title-serif" style="margin-bottom:0.4rem;">Ditulis dengan teliti</h3>
+            <p style="font-size:0.9rem;color:var(--text-secondary);">Artikel ditinjau tenaga medis dan dilengkapi sumber yang bisa ditelusuri.</p>
+          </div>
+          <div>
+            <div style="font-size:1.4rem;margin-bottom:0.65rem;">🛡️</div>
+            <h3 class="card-title-serif" style="margin-bottom:0.4rem;">Privasi jadi prioritas</h3>
+            <p style="font-size:0.9rem;color:var(--text-secondary);">Atur data, izin, dan notifikasi sesuai kenyamananmu.</p>
+          </div>
+          <div>
+            <div style="font-size:1.4rem;margin-bottom:0.65rem;">🤝</div>
+            <h3 class="card-title-serif" style="margin-bottom:0.4rem;">Bantuan yang manusiawi</h3>
+            <p style="font-size:0.9rem;color:var(--text-secondary);">Teknologi mendukung, bukan menggantikan hubungan dengan tenaga kesehatan.</p>
+          </div>
+        </div>
+
+        <div style="padding:2rem 0;">
+          <h3 class="card-title-serif" style="font-size:1.45rem;margin-bottom:0.5rem;">Apakah Med-all menggantikan kunjungan ke dokter?</h3>
+          <p style="font-size:0.93rem;color:var(--text-secondary);max-width:850px;">Tidak. Artikel, alat, dan Med-ask membantu kamu memahami informasi awal. Keluhan yang menetap atau memburuk perlu diperiksa tenaga kesehatan. Untuk keadaan darurat, hubungi 119 atau IGD terdekat.</p>
+        </div>
+
+        <div class="card-sand" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.25rem;">
+          <div>
+            <h3 class="serif-title" style="font-size:1.65rem;margin-bottom:0.25rem;">Satu langkah baik bisa dimulai hari ini.</h3>
+            <p style="font-size:0.92rem;color:var(--text-secondary);">Pilih bacaan, kenali kebiasaanmu, atau temukan dukungan.</p>
+          </div>
+          <a href="pages/auth/masuk.html" class="btn btn-primary">Mulai bersama Med-all ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid-4">
+        <div>
+          <h3 class="serif-title" style="color:#FFFFFF;font-size:1.65rem;margin-bottom:0.65rem;">Sehat, bersama.</h3>
+          <p style="font-size:0.88rem;color:#D3DFD4;max-width:290px;">Ruang tepercaya untuk memahami kesehatan dan merawat diri, satu langkah setiap hari.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Jelajahi</h4>
+          <ul>
+            <li><a href="pages/artikel/artikel.html">Artikel kesehatan</a></li>
+            <li><a href="pages/alat-kesehatan/alat-kesehatan.html">Alat kesehatan</a></li>
+            <li><a href="pages/konsultasi/konsultasi.html">Dokter &amp; ahli</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Bersama Med-all</h4>
+          <ul>
+            <li><a href="index.html#aman">Tentang kami</a></li>
+            <li><a href="pages/artikel/artikel.html">Pedoman editorial</a></li>
+            <li><a href="pages/komunitas/komunitas.html">Bantuan &amp; kontak</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Ruang aman</h4>
+          <ul>
+            <li><a href="pages/akun/profil.html">Kebijakan privasi</a></li>
+            <li><a href="pages/akun/profil.html">Syarat penggunaan</a></li>
+            <li><a href="pages/komunitas/komunitas.html">Pedoman komunitas</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Med-all. Informasi edukasi, bukan pengganti diagnosis dokter. Dalam keadaan darurat, hubungi 119 atau IGD terdekat. Seluruh profil, fasilitas, dan jadwal pada desain ini adalah data demonstrasi.
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/app.js"></script>
+
+</body>
+</html>

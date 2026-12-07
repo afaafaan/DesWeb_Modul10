@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alat Kesehatan — Med-all</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .breadcrumb {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .breadcrumb a:hover {
+      color: var(--green-dark);
+      text-decoration: underline;
+    }
+    .page-header {
+      padding: clamp(32px, 4vw, 48px) 0 28px;
+    }
+    .page-header h1 {
+      font-size: clamp(2rem, 3.8vw, 2.75rem);
+      margin-bottom: 10px;
+    }
+    .page-header p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      max-width: 620px;
+    }
+    .tool-card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--bg-muted);
+      color: var(--green-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .info-banner {
+      background: var(--bg-muted);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-top: 28px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="logo-medall.png" alt="Logo Med-all" class="brand-logo-img" />
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="artikel.html">Artikel</a>
+        <a href="alat-kesehatan.html" class="active">Alat Kesehatan</a>
+        <a href="konsultasi.html">Konsultasi</a>
+        <a href="faskes.html">Faskes</a>
+        <a href="komunitas.html">Komunitas</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="masuk.html" class="btn btn-outline btn-sm" id="nav-auth-btn">Masuk</a>
+        <button class="mobile-menu-btn" aria-label="Buka menu" onclick="toggleMobileMenu()">&#9776;</button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="index.html">Beranda</a>
+      <a href="artikel.html">Artikel Kesehatan</a>
+      <a href="alat-kesehatan.html" class="active">Alat Kesehatan (BMI, Kalori, Cek Gejala)</a>
+      <a href="konsultasi.html">Konsultasi &amp; Med-ask AI</a>
+      <a href="faskes.html">Faskes Terdekat</a>
+      <a href="komunitas.html">Komunitas</a>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 68px;">
+    <div class="page-header">
+      <div class="breadcrumb">
+        <a href="index.html">Beranda</a> &rsaquo; Alat kesehatan
+      </div>
+      <span class="eyebrow">ALAT KESEHATAN SEDERHANA</span>
+      <h1>Alat bantu untuk memahami tubuhmu.</h1>
+      <p>Gunakan kalkulator dan panduan interaktif di bawah ini sebagai gambaran awal yang tenang sebelum berdiskusi dengan tenaga kesehatan.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="tool-card-icon">&#9878;</div>
+        <span class="eyebrow">INDEKS MASSA TUBUH</span>
+        <h3>Kalkulator BMI</h3>
+        <p>Hitung rasio berat dan tinggi badanmu secara cepat untuk melihat gambaran kategori berat badan dewasa.</p>
+        <a href="bmi.html" class="btn btn-primary btn-sm">Buka kalkulator BMI &rarr;</a>
+      </div>
+
+      <div class="card">
+        <div class="tool-card-icon">&#9788;</div>
+        <span class="eyebrow">ENERGI HARIAN</span>
+        <h3>Kebutuhan Kalori</h3>
+        <p>Perkirakan kebutuhan energi harianmu berdasarkan usia, tinggi, berat badan, dan tingkat aktivitas.</p>
+        <a href="kalori.html" class="btn btn-primary btn-sm">Hitung kebutuhan kalori &rarr;</a>
+      </div>
+
+      <div class="card">
+        <div class="tool-card-icon">&#9825;</div>
+        <span class="eyebrow">PANDUAN AWAL</span>
+        <h3>Cek Gejala Ringan</h3>
+        <p>Pilih keluhan yang sedang kamu rasakan untuk mendapatkan panduan perawatan mandiri dan kapan harus ke dokter.</p>
+        <a href="cek-gejala.html" class="btn btn-primary btn-sm">Mulai cek gejala &rarr;</a>
+      </div>
+    </div>
+
+    <div class="info-banner">
+      <strong style="color:var(--green-dark); display:block; margin-bottom:2px;">&#9432; Informasi edukasi, bukan diagnosis medis</strong>
+      <span>Hasil perhitungan dan panduan di halaman ini bersifat umum dan tidak menggantikan pemeriksaan dokter secara langsung. Untuk kondisi darurat, segera hubungi <strong>119 / IGD</strong>.</span>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <strong style="font-size:1.1rem; color:#FFF; display:block; margin-bottom:6px;">Med-all &middot; Sehat, bersama.</strong>
+          <span style="font-size:0.8rem;">Ruang informasi, alat kesehatan, dan dukungan sehari-hari.</span>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Tentang kami</a>
+          <a href="artikel.html">Bantuan</a>
+          <a href="profil.html">Privasi</a>
+          <a href="profil.html">Syarat penggunaan</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Med-all &middot; Informasi edukasi, bukan pengganti diagnosis. Darurat: 119 / IGD. Profil, fasilitas, jadwal, dan transaksi adalah contoh demonstrasi.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMobileMenu() {
+      document.getElementById('mobile-drawer').classList.toggle('open');
+    }
+    if (localStorage.getItem('medall_user')) {
+      const btn = document.getElementById('nav-auth-btn');
+      btn.textContent = 'Nadia · Akun';
+      btn.href = 'dashboard.html';
+    }
+  </script>
+</body>
+</html>

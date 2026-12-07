@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klinik Tunas Sehat — Med-all</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link" aria-label="Med-all Beranda">
+        <img src="logo-medall.png" alt="Logo Med-all" class="brand-logo-img" />
+      </a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="artikel.html">Artikel</a>
+        <a href="alat-kesehatan.html">Alat Kesehatan</a>
+        <a href="konsultasi.html">Konsultasi</a>
+        <a href="faskes.html" class="active">Faskes</a>
+        <a href="komunitas.html">Komunitas</a>
+      </nav>
+      <div class="header-actions">
+        <div class="a11y-controls" aria-label="Pengaturan tampilan">
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('sm')" title="Perkecil huruf">A-</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('normal')" title="Huruf normal">A</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('lg')" title="Perbesar huruf">A+</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.toggleDarkMode()" title="Ubah mode gelap/terang">Tema</button>
+        </div>
+        <a href="masuk.html" class="btn-account-header" data-header-account>Masuk</a>
+      </div>
+    </div>
+  </header>
+  <main class="page-main">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Beranda</a> / <a href="faskes.html">Faskes</a> / <span>Klinik</span></div>
+      <span class="eyebrow">FASKES / KLINIK</span>
+      <h1 class="serif-title page-title">Klinik Tunas Sehat</h1>
+      <p class="page-lead">Klinik pratama · Jl. Tunas No. 12, Bandung · Fasilitas fiktif untuk demonstrasi.</p>
+
+      <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=80" alt="Klinik Tunas Sehat" style="width:100%;max-height:360px;object-fit:cover;border-radius:var(--radius-lg);margin-bottom:1.35rem;" />
+      <div class="pill-group"><span class="pill active">Klinik pratama</span><span class="pill">Dokter umum</span><span class="pill">Konsultasi terjadwal</span><span class="pill">Bukan layanan IGD</span></div>
+
+      <div class="layout-2col" style="margin-bottom:2.2rem;">
+        <div style="display:flex;flex-direction:column;gap:1.5rem;">
+          <div>
+            <h2 class="serif-title" style="font-size:1.75rem;margin-bottom:0.55rem;">Perawatan sehari-hari, dekat denganmu.</h2>
+            <p style="color:var(--text-secondary);">Contoh klinik layanan primer untuk keluhan umum, pemeriksaan dasar, dan edukasi kesehatan keluarga. Kasus yang membutuhkan penanganan lanjutan akan diarahkan ke fasilitas yang sesuai.</p>
+          </div>
+          <div class="card">
+  <h3 class="card-title-serif" style="margin-bottom:0.45rem;">Layanan yang tersedia</h3>
+  <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:0.5rem;">• Konsultasi dokter umum untuk dewasa dan anak • Pemeriksaan tekanan darah dan gula darah dasar • Perawatan luka ringan • Konseling kebiasaan sehat dan rujukan medis</p>
+  <span class="article-meta">Pelayanan tergantung evaluasi tenaga kesehatan; tidak mencakup kegawatdaruratan.</span>
+</div>
+<div>
+  <h3 class="card-title-serif" style="font-size:1.4rem;margin-bottom:0.75rem;">Dokter &amp; jadwal praktik</h3>
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.9rem;">
+      <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=300&q=80" alt="dr. Maya Putri" style="width:62px;height:62px;border-radius:14px;object-fit:cover;object-position:top;" />
+      <div>
+        <strong style="display:block;">dr. Maya Putri</strong>
+        <span class="article-meta" style="display:block;">Dokter umum · 8 tahun pengalaman</span>
+        <span class="article-meta">Klinik Tunas Sehat · Profil demo</span>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:0.86rem;margin-bottom:0.85rem;">
+      <span class="article-meta">Konsultasi contoh</span>
+      <strong>Kamis, 29 Okt · 10.00 WIB</strong>
+    </div>
+    <a href="profil-dokter.html?doc=maya" class="btn btn-outline btn-sm">Lihat profil &amp; pilih jadwal</a>
+  </div>
+</div>
+          <div class="info-banner" style="margin-bottom:0;">
+            <span>ⓘ</span>
+            <div>
+              <strong style="display:block;color:var(--text-primary);">Sebelum datang</strong>
+              Konfirmasi jadwal dokter dan persyaratan pendaftaran. Bawa identitas serta daftar obat yang digunakan. Untuk keadaan darurat, hubungi 119 / IGD.
+            </div>
+          </div>
+        </div>
+
+        <aside class="card">
+          <span class="eyebrow">JAM OPERASIONAL · CONTOH</span>
+          <div style="padding-bottom:0.85rem;border-bottom:1px solid var(--border-light);margin-bottom:0.95rem;">
+            <div style="display:flex;justify-content:space-between;font-size:0.88rem;margin-bottom:0.45rem;"><span style="color:var(--text-secondary);">Senin–Sabtu</span><strong>08.00–20.00</strong></div><div style="display:flex;justify-content:space-between;font-size:0.88rem;margin-bottom:0.45rem;"><span style="color:var(--text-secondary);">Minggu</span><strong>Tutup</strong></div>
+          </div>
+          <strong style="font-size:0.95rem;display:block;margin-bottom:0.25rem;">Jl. Tunas No. 12, Bandung</strong>
+          <p class="article-meta" style="margin-bottom:1.15rem;">(022) 0000 0102 · Nomor demo<br/>halo@tunas.example.com</p>
+          <button type="button" class="btn btn-primary btn-block" style="margin-bottom:0.6rem;" onclick="alert('Menghubungi nomor layanan demonstrasi: (022) 0000 0102 · Nomor demo')">Hubungi klinik 📞</button>
+          <a href="profil-dokter.html?doc=maya" class="btn btn-outline btn-block">Lihat jadwal dokter</a>
+        </aside>
+      </div>
+
+      <h2 class="serif-title" style="font-size:1.65rem;margin-bottom:1rem;">Lokasi klinik</h2>
+      <div class="map-illustration" style="height:320px;">
+        <div style="position:absolute;top:14px;left:14px;background:#fff;padding:0.4rem 0.85rem;border-radius:999px;font-size:0.76rem;font-weight:600;z-index:4;">📍 Bandung · Peta ilustrasi, bukan navigasi</div>
+        <div class="map-park" style="top:14%;left:6%;width:30%;height:30%;"></div>
+        <div class="map-park" style="bottom:8%;right:8%;width:36%;height:34%;"></div>
+        <div class="map-road-h" style="top:26%;"></div>
+        <div class="map-road-h" style="top:72%;"></div>
+        <div class="map-road-v" style="left:18%;"></div>
+        <div class="map-road-v" style="left:60%;"></div>
+        <a href="detail-rs.html" class="map-pin" style="top:38%;left:56%;"><span class="map-pin-icon">🏥</span><span class="map-pin-label">RS Rimbun Medika</span></a>
+        <a href="detail-klinik.html" class="map-pin" style="top:66%;left:26%;"><span class="map-pin-icon">✚</span><span class="map-pin-label">Klinik Tunas Sehat</span></a>
+        <a href="detail-apotek.html" class="map-pin" style="top:64%;left:75%;"><span class="map-pin-icon">💊</span><span class="map-pin-label">Apotek Daun Sehat</span></a>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-compact">
+        <strong style="font-family:var(--font-serif);font-size:1.1rem;font-weight:500;">Med-all · Sehat, bersama.</strong>
+        <div class="footer-links-inline">
+          <a href="index.html#aman">Tentang kami</a>
+          <a href="komunitas.html">Bantuan</a>
+          <a href="profil.html">Privasi</a>
+          <a href="profil.html">Syarat penggunaan</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Med-all · Informasi edukasi, bukan pengganti diagnosis. Darurat: 119 / IGD. Profil, fasilitas, jadwal, dan transaksi adalah contoh demonstrasi.
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Komunitas — Med-all</title>
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../index.html" class="brand-link" aria-label="Med-all Beranda">
+        <img src="../../assets/img/logo-medall.png" alt="Logo Med-all" class="brand-logo-img" />
+      </a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="../../index.html">Beranda</a>
+        <a href="../artikel/artikel.html">Artikel</a>
+        <a href="../alat-kesehatan/alat-kesehatan.html">Alat Kesehatan</a>
+        <a href="../konsultasi/konsultasi.html">Konsultasi</a>
+        <a href="../faskes/faskes.html">Faskes</a>
+        <a href="komunitas.html" class="active">Komunitas</a>
+      </nav>
+      <div class="header-actions">
+        <div class="a11y-controls" aria-label="Pengaturan tampilan">
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('sm')" title="Perkecil huruf">A-</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('normal')" title="Huruf normal">A</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('lg')" title="Perbesar huruf">A+</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.toggleDarkMode()" title="Ubah mode gelap/terang">Tema</button>
+        </div>
+        <a href="../auth/masuk.html" class="btn-account-header" data-header-account>Masuk</a>
+      </div>
+    </div>
+  </header>
+  <main class="page-main">
+    <div class="container">
+      <div class="breadcrumb"><a href="../../index.html">Beranda</a> / <span>Komunitas</span></div>
+      <span class="eyebrow">KOMUNITAS</span>
+      <h1 class="serif-title page-title">Perjalanan sehat lebih hangat bersama.</h1>
+      <p class="page-lead">Berbagi pengalaman, saling menyemangati, dan tumbuh dalam ruang yang aman. Kamu tidak sendirian.</p>
+
+      <div class="card-sand" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.35rem;">
+        <div>
+          <span class="eyebrow">RUANG UNTUK CERITA KECILMU</span>
+          <h2 class="serif-title" style="font-size:1.65rem;margin-bottom:0.2rem;">Apa langkah baikmu hari ini?</h2>
+          <p style="font-size:0.9rem;color:var(--text-secondary);">Tidak perlu pencapaian besar. Awali dengan pengalaman yang ingin kamu bagikan.</p>
+        </div>
+        <a href="buat-diskusi.html" class="btn btn-primary">Buat diskusi +</a>
+      </div>
+
+      <div class="field-box" style="margin-bottom:1.1rem;">
+        <label for="cariThread">Cari dalam komunitas</label>
+        <input type="text" id="cariThread" placeholder="Cari cerita, pertanyaan, atau topik..." />
+      </div>
+
+      <div class="pill-group" id="komunitasPills">
+        <button type="button" class="pill active" data-cat="semua">Semua diskusi</button>
+        <button type="button" class="pill" data-cat="Kebiasaan sehat">Kebiasaan sehat</button>
+        <button type="button" class="pill" data-cat="Nutrisi">Nutrisi</button>
+        <button type="button" class="pill" data-cat="Kesehatan mental">Kesehatan mental</button>
+        <button type="button" class="pill" data-cat="Keluarga">Keluarga</button>
+      </div>
+
+      <div class="layout-2col">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+            <h2 class="serif-title" style="font-size:1.55rem;">Percakapan terbaru</h2>
+            <span class="article-meta">Terbaru ▾</span>
+          </div>
+
+          <div id="threadList" style="display:flex;flex-direction:column;gap:1.25rem;">
+            <a href="detail-thread.html?id=jalan-pagi" class="thread-row" data-cat="Kebiasaan sehat" data-title="Mulai jalan pagi 15 menit, siapa mau ikut?" style="padding-bottom:1.25rem;border-bottom:1px solid var(--border-sand);">
+              <span class="eyebrow" style="margin-bottom:0.25rem;">KEBIASAAN SEHAT</span>
+              <h3 class="card-title-serif" style="margin-bottom:0.35rem;">Mulai jalan pagi 15 menit, siapa mau ikut?</h3>
+              <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:0.45rem;">Aku sedang mencoba rutin jalan sebelum kerja. Ada tips supaya tetap konsisten saat pagi terasa sibuk?</p>
+              <span class="article-meta">Rani · 2 jam lalu · 12 balasan · 24 dukungan</span>
+            </a>
+
+            <a href="detail-thread.html?id=bekal-sibuk" class="thread-row" data-cat="Nutrisi" data-title="Ide bekal sederhana untuk hari yang sibuk" style="padding-bottom:1.25rem;border-bottom:1px solid var(--border-sand);">
+              <span class="eyebrow" style="margin-bottom:0.25rem;">NUTRISI</span>
+              <h3 class="card-title-serif" style="margin-bottom:0.35rem;">Ide bekal sederhana untuk hari yang sibuk</h3>
+              <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:0.45rem;">Lagi cari ide bekal yang mudah disiapkan malam sebelumnya. Apa menu andalan kalian?</p>
+              <span class="article-meta">Dimas · 4 jam lalu · 8 balasan · 16 dukungan</span>
+            </a>
+
+            <a href="detail-thread.html?id=jeda-notifikasi" class="thread-row" data-cat="Kesehatan mental" data-title="Belajar memberi jeda tanpa merasa bersalah" style="padding-bottom:1.25rem;border-bottom:1px solid var(--border-sand);">
+              <span class="eyebrow" style="margin-bottom:0.25rem;">KESEHATAN MENTAL</span>
+              <h3 class="card-title-serif" style="margin-bottom:0.35rem;">Belajar memberi jeda tanpa merasa bersalah</h3>
+              <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:0.45rem;">Akhirnya mencoba mematikan notifikasi kerja setelah makan malam. Pelan-pelan terasa lebih ringan.</p>
+              <span class="article-meta">Laras · 5 jam lalu · 6 balasan · 31 dukungan</span>
+            </a>
+
+            <a href="detail-thread.html?id=tidur-anak" class="thread-row" data-cat="Keluarga" data-title="Rutinitas tidur anak yang lebih tenang" style="padding-bottom:1.25rem;border-bottom:1px solid var(--border-sand);">
+              <span class="eyebrow" style="margin-bottom:0.25rem;">KELUARGA</span>
+              <h3 class="card-title-serif" style="margin-bottom:0.35rem;">Rutinitas tidur anak yang lebih tenang</h3>
+              <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:0.45rem;">Berbagi pengalaman membangun waktu membaca sebelum tidur. Kegiatan kecil apa yang membantu keluarga kalian?</p>
+              <span class="article-meta">Fajar · Kemarin · 10 balasan · 19 dukungan</span>
+            </a>
+          </div>
+        </div>
+
+        <aside style="display:flex;flex-direction:column;gap:1.25rem;">
+          <div class="card">
+            <span class="eyebrow">PEDOMAN KOMUNITAS</span>
+            <h3 class="serif-title" style="font-size:1.55rem;margin-bottom:0.75rem;">Saling jaga, saling hormati.</h3>
+            <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;margin-bottom:1.15rem;">• Berbagi pengalaman, bukan diagnosis. • Hindari data pribadi dan foto sensitif. • Tidak ada promosi obat atau terapi. • Hormati perbedaan perjalanan. • Laporkan konten yang merugikan.</p>
+            <button type="button" class="btn btn-outline btn-block btn-sm" onclick="alert('Pedoman komunitas: Jaga privasi, gunakan bahasa empatik, dan hindari memberi resep atau diagnosis medis.')">Baca pedoman lengkap</button>
+          </div>
+          <div class="card-soft">
+            <strong style="font-size:0.9rem;display:block;margin-bottom:0.3rem;">ⓘ Bukan pengganti tenaga ahli</strong>
+            <p style="font-size:0.84rem;color:var(--text-secondary);">Diskusi tidak ditinjau sebagai nasihat medis. Untuk keluhan personal, temui tenaga kesehatan. Kondisi darurat: 119 / IGD.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-compact">
+        <strong style="font-family:var(--font-serif);font-size:1.1rem;font-weight:500;">Med-all · Sehat, bersama.</strong>
+        <div class="footer-links-inline">
+          <a href="../../index.html#aman">Tentang kami</a>
+          <a href="komunitas.html">Bantuan</a>
+          <a href="../akun/profil.html">Privasi</a>
+          <a href="../akun/profil.html">Syarat penggunaan</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Med-all · Informasi edukasi, bukan pengganti diagnosis. Darurat: 119 / IGD. Profil, fasilitas, jadwal, dan transaksi adalah contoh demonstrasi.
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/js/app.js"></script>
+  <script>
+    const qThread = document.getElementById('cariThread');
+    const pThreads = document.querySelectorAll('#komunitasPills .pill');
+    const rows = document.querySelectorAll('.thread-row');
+    let catThread = 'semua';
+
+    // Tambahkan diskusi baru dari localStorage jika pengguna baru saja membuatnya
+    const customThreads = JSON.parse(localStorage.getItem('medall_custom_threads') || '[]');
+    const listContainer = document.getElementById('threadList');
+    customThreads.forEach(t => {
+      const a = document.createElement('a');
+      a.href = 'detail-thread.html';
+      a.className = 'thread-row';
+      a.dataset.cat = t.cat;
+      a.dataset.title = t.title;
+      a.style.paddingBottom = '1.25rem';
+      a.style.borderBottom = '1px solid var(--border-sand)';
+      a.innerHTML = `<span class="eyebrow" style="margin-bottom:0.25rem;">${t.cat.toUpperCase()}</span><h3 class="card-title-serif" style="margin-bottom:0.35rem;">${t.title}</h3><p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:0.45rem;">${t.body}</p><span class="article-meta">${t.author} · Baru saja · 0 balasan · 1 dukungan</span>`;
+      listContainer.prepend(a);
+    });
+
+    function filterThreads() {
+      const q = qThread.value.toLowerCase().trim();
+      document.querySelectorAll('.thread-row').forEach(r => {
+        const okCat = catThread === 'semua' || r.dataset.cat === catThread;
+        const okTxt = r.dataset.title.toLowerCase().includes(q);
+        r.style.display = (okCat && okTxt) ? 'block' : 'none';
+      });
+    }
+    qThread.addEventListener('input', filterThreads);
+    pThreads.forEach(p => p.addEventListener('click', () => {
+      pThreads.forEach(x => x.classList.remove('active'));
+      p.classList.add('active');
+      catThread = p.dataset.cat;
+      filterThreads();
+    }));
+  </script>
+</body>
+</html>

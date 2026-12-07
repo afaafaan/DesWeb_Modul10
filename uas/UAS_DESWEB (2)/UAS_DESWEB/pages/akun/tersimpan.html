@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tersimpan — Med-all</title>
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../index.html" class="brand-link" aria-label="Med-all Beranda">
+        <img src="../../assets/img/logo-medall.png" alt="Logo Med-all" class="brand-logo-img" />
+      </a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="../../index.html">Beranda</a>
+        <a href="../artikel/artikel.html">Artikel</a>
+        <a href="../alat-kesehatan/alat-kesehatan.html">Alat Kesehatan</a>
+        <a href="../konsultasi/konsultasi.html">Konsultasi</a>
+        <a href="../faskes/faskes.html">Faskes</a>
+        <a href="../komunitas/komunitas.html">Komunitas</a>
+      </nav>
+      <div class="header-actions">
+        <div class="a11y-controls" aria-label="Pengaturan tampilan">
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('sm')" title="Perkecil huruf">A-</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('normal')" title="Huruf normal">A</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('lg')" title="Perbesar huruf">A+</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.toggleDarkMode()" title="Ubah mode gelap/terang">Tema</button>
+        </div>
+        <a href="../auth/masuk.html" class="btn-account-header" data-header-account>Masuk</a>
+      </div>
+    </div>
+  </header>
+  <div class="dashboard-shell">
+    <aside class="dashboard-sidebar">
+      <div>
+        <span class="eyebrow" style="margin-bottom:0.35rem;">DASHBOARD SAYA</span>
+        <h2 class="serif-title" style="font-size:1.75rem;margin-bottom:0.2rem;">Halo, <span data-user-first>Nadia</span>.</h2>
+        <p class="article-meta">Ruang sehat pribadimu</p>
+        <nav class="sidebar-nav" aria-label="Menu Dashboard Saya">
+          <a href="dashboard.html" class="sidebar-link">Ringkasan kesehatan</a>
+        <a href="pelacak.html" class="sidebar-link">Pelacak kesehatan</a>
+        <a href="jadwal.html" class="sidebar-link">Jadwal & pengingat</a>
+        <a href="../konsultasi/konsultasi-saya.html" class="sidebar-link">Konsultasi saya</a>
+        <a href="tersimpan.html" class="sidebar-link active">Tersimpan</a>
+        <a href="profil.html" class="sidebar-link">Profil & privasi</a>
+        </nav>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.75rem;">
+        <p class="article-meta" style="line-height:1.5;">Data kesehatanmu bersifat pribadi. Kamu memegang kendalinya.</p>
+        <button type="button" class="btn btn-outline btn-sm" onclick="MedAllApp.logout()">Keluar dari akun</button>
+      </div>
+    </aside>
+    <main class="dashboard-content">
+      <div class="breadcrumb"><a href="dashboard.html">Dashboard saya</a> / <span>Tersimpan</span></div>
+      <h1 class="serif-title page-title">Simpan yang berarti. Baca saat siap.</h1>
+      <p class="page-lead">Koleksi pribadi <span data-user-first>Nadia</span> · Bacaan dan percakapan yang ingin kamu kunjungi kembali.</p>
+
+      <div class="field-box" style="margin-bottom:1.1rem;">
+        <label for="cariTersimpan">Cari di koleksi tersimpan</label>
+        <input type="text" id="cariTersimpan" placeholder="Cari judul atau topik..." />
+      </div>
+
+      <div class="pill-group" id="savedPills">
+        <button type="button" class="pill active" data-type="semua">Semua · 5</button>
+        <button type="button" class="pill" data-type="artikel">Artikel · 3</button>
+        <button type="button" class="pill" data-type="diskusi">Diskusi · 2</button>
+      </div>
+
+      <section id="savedArticlesSec" style="margin-bottom:2.25rem;">
+        <h2 class="serif-title" style="font-size:1.65rem;margin-bottom:1rem;">Artikel tersimpan</h2>
+        <div style="display:flex;flex-direction:column;gap:0.95rem;">
+          <div class="card saved-item" data-title="Isi piring seimbang, tanpa harus sempurna" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+            <div style="display:flex;align-items:center;gap:1rem;">
+              <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=300&q=80" alt="Isi piring seimbang" style="width:74px;height:74px;border-radius:14px;object-fit:cover;" />
+              <div>
+                <span class="eyebrow" style="margin-bottom:0.2rem;">NUTRISI · 6 MENIT BACA</span>
+                <h3 class="card-title-serif" style="font-size:1.3rem;margin-bottom:0.2rem;">Isi piring seimbang, tanpa harus sempurna</h3>
+                <span class="article-meta">Disimpan 27 Oktober 2026</span>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.35rem;">
+              <a href="../artikel/detail-artikel.html?id=piring" class="btn btn-outline btn-sm">Baca artikel</a>
+              <button type="button" class="article-meta" style="background:none;border:none;cursor:pointer;" onclick="this.closest('.saved-item').remove()">Hapus dari simpan</button>
+            </div>
+          </div>
+
+          <div class="card saved-item" data-title="Jalan kaki 30 menit: mulai dari ritmemu" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+            <div style="display:flex;align-items:center;gap:1rem;">
+              <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=300&q=80" alt="Jalan kaki 30 menit" style="width:74px;height:74px;border-radius:14px;object-fit:cover;" />
+              <div>
+                <span class="eyebrow" style="margin-bottom:0.2rem;">KEBUGARAN · 5 MENIT BACA</span>
+                <h3 class="card-title-serif" style="font-size:1.3rem;margin-bottom:0.2rem;">Jalan kaki 30 menit: mulai dari ritmemu</h3>
+                <span class="article-meta">Disimpan 25 Oktober 2026</span>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.35rem;">
+              <a href="../artikel/detail-artikel.html?id=jalan" class="btn btn-outline btn-sm">Baca artikel</a>
+              <button type="button" class="article-meta" style="background:none;border:none;cursor:pointer;" onclick="this.closest('.saved-item').remove()">Hapus dari simpan</button>
+            </div>
+          </div>
+
+          <div class="card saved-item" data-title="Minum cukup tanpa menunggu haus" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+            <div style="display:flex;align-items:center;gap:1rem;">
+              <img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=300&q=80" alt="Minum cukup air" style="width:74px;height:74px;border-radius:14px;object-fit:cover;" />
+              <div>
+                <span class="eyebrow" style="margin-bottom:0.2rem;">NUTRISI · 4 MENIT BACA</span>
+                <h3 class="card-title-serif" style="font-size:1.3rem;margin-bottom:0.2rem;">Minum cukup tanpa menunggu haus</h3>
+                <span class="article-meta">Disimpan 24 Oktober 2026</span>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.35rem;">
+              <a href="../artikel/detail-artikel.html?id=air" class="btn btn-outline btn-sm">Baca artikel</a>
+              <button type="button" class="article-meta" style="background:none;border:none;cursor:pointer;" onclick="this.closest('.saved-item').remove()">Hapus dari simpan</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="savedThreadsSec" style="margin-bottom:1.5rem;">
+        <h2 class="serif-title" style="font-size:1.65rem;margin-bottom:1rem;">Diskusi tersimpan</h2>
+        <div style="display:flex;flex-direction:column;gap:0.95rem;">
+          <div class="card saved-item" data-title="Mulai jalan pagi 15 menit, siapa mau ikut?" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+            <div>
+              <h3 class="card-title-serif" style="font-size:1.3rem;margin-bottom:0.25rem;">Mulai jalan pagi 15 menit, siapa mau ikut?</h3>
+              <p class="article-meta" style="margin-bottom:0.25rem;">Rani · Kebiasaan sehat · 12 balasan</p>
+              <p class="article-meta" style="margin-bottom:0.35rem;">Disimpan 28 Oktober 2026</p>
+              <button type="button" class="article-meta" style="background:none;border:none;cursor:pointer;" onclick="this.closest('.saved-item').remove()">Hapus dari simpan</button>
+            </div>
+            <a href="../komunitas/detail-thread.html?id=jalan-pagi" class="btn btn-outline btn-sm">Buka diskusi</a>
+          </div>
+
+          <div class="card saved-item" data-title="Ide bekal sederhana untuk hari yang sibuk" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+            <div>
+              <h3 class="card-title-serif" style="font-size:1.3rem;margin-bottom:0.25rem;">Ide bekal sederhana untuk hari yang sibuk</h3>
+              <p class="article-meta" style="margin-bottom:0.25rem;">Dimas · Nutrisi · 8 balasan</p>
+              <p class="article-meta" style="margin-bottom:0.35rem;">Disimpan 28 Oktober 2026</p>
+              <button type="button" class="article-meta" style="background:none;border:none;cursor:pointer;" onclick="this.closest('.saved-item').remove()">Hapus dari simpan</button>
+            </div>
+            <a href="../komunitas/detail-thread.html?id=bekal-sibuk" class="btn btn-outline btn-sm">Buka diskusi</a>
+          </div>
+        </div>
+      </section>
+
+      <p class="article-meta">Koleksi tersimpan hanya terlihat olehmu. Menyimpan diskusi tidak membuat penulis mengetahui identitasmu.</p>
+    </main>
+  </div>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-compact">
+        <strong style="font-family:var(--font-serif);font-size:1.1rem;font-weight:500;">Med-all · Sehat, bersama.</strong>
+        <div class="footer-links-inline">
+          <a href="../../index.html#aman">Tentang kami</a>
+          <a href="../komunitas/komunitas.html">Bantuan</a>
+          <a href="profil.html">Privasi</a>
+          <a href="profil.html">Syarat penggunaan</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Med-all · Informasi edukasi, bukan pengganti diagnosis. Darurat: 119 / IGD. Profil, fasilitas, jadwal, dan transaksi adalah contoh demonstrasi.
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/js/app.js"></script>
+  <script>
+    document.getElementById('cariTersimpan').addEventListener('input', function() {
+      const q = this.value.toLowerCase().trim();
+      document.querySelectorAll('.saved-item').forEach(el => {
+        el.style.display = el.dataset.title.toLowerCase().includes(q) ? 'flex' : 'none';
+      });
+    });
+
+    document.querySelectorAll('#savedPills .pill').forEach(p => {
+      p.addEventListener('click', () => {
+        document.querySelectorAll('#savedPills .pill').forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+        const t = p.dataset.type;
+        document.getElementById('savedArticlesSec').style.display = (t === 'semua' || t === 'artikel') ? 'block' : 'none';
+        document.getElementById('savedThreadsSec').style.display = (t === 'semua' || t === 'diskusi') ? 'block' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>

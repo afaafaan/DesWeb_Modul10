@@ -1,0 +1,32 @@
+/* =========================================================
+   BERANDA (index.html) — KARTU DUKUNGAN
+   ========================================================= */
+.support-card-dark {
+  background-color: #324D34;
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 2.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.4rem;
+}
+
+.support-card-dark .eyebrow {
+  color: #C7D8B6;
+}
+
+.support-card-dark h3 {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 400;
+  line-height: 1.22;
+}
+
+.support-sample-box {
+  background: #F9F7F2;
+  color: #2B3A2C;
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.25rem;
+  font-size: 0.9rem;
+}

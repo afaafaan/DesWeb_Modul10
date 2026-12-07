@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator BMI — Med-all</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link" aria-label="Med-all Beranda">
+        <img src="logo-medall.png" alt="Logo Med-all" class="brand-logo-img" />
+      </a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="artikel.html">Artikel</a>
+        <a href="alat-kesehatan.html" class="active">Alat Kesehatan</a>
+        <a href="konsultasi.html">Konsultasi</a>
+        <a href="faskes.html">Faskes</a>
+        <a href="komunitas.html">Komunitas</a>
+      </nav>
+      <div class="header-actions">
+        <div class="a11y-controls" aria-label="Pengaturan tampilan">
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('sm')" title="Perkecil huruf">A-</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('normal')" title="Huruf normal">A</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('lg')" title="Perbesar huruf">A+</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.toggleDarkMode()" title="Ubah mode gelap/terang">Tema</button>
+        </div>
+        <a href="masuk.html" class="btn-account-header" data-header-account>Masuk</a>
+      </div>
+    </div>
+  </header>
+  <main class="page-main">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Beranda</a> / <a href="alat-kesehatan.html">Alat kesehatan</a> / <span>BMI</span></div>
+      <span class="eyebrow">ALAT KESEHATAN / BMI</span>
+      <h1 class="serif-title page-title">Angka awal untuk mengenali tubuhmu.</h1>
+      <p class="page-lead">Indeks Massa Tubuh (BMI) memperkirakan hubungan berat dan tinggi badan pada orang dewasa.</p>
+
+      <div class="layout-2col-equal" style="margin-bottom:1.5rem;">
+        <div class="card">
+          <span class="eyebrow">DATA CONTOH <span data-user-first style="text-transform:uppercase;">NADIA</span></span>
+          <h2 class="card-title-serif" style="font-size:1.5rem;margin-bottom:1.1rem;">Hitung BMI</h2>
+          <div class="form-grid-2">
+            <div class="field-box">
+              <label for="bmiBerat">Berat badan (kg)</label>
+              <input type="number" step="0.1" id="bmiBerat" value="62.0" />
+            </div>
+            <div class="field-box">
+              <label for="bmiTinggi">Tinggi badan (cm)</label>
+              <input type="number" id="bmiTinggi" value="165" />
+            </div>
+          </div>
+          <div class="field-box" style="margin-bottom:1.15rem;">
+            <label for="bmiUsia">Usia</label>
+            <input type="text" id="bmiUsia" value="28 tahun" />
+          </div>
+          <button type="button" class="btn btn-primary btn-block" id="btnHitungBmi" style="margin-bottom:0.85rem;">Hitung BMI</button>
+          <p class="article-meta">Untuk dewasa ≥18 tahun. Tidak digunakan untuk anak-anak atau menilai kehamilan.</p>
+        </div>
+
+        <div class="card-sand">
+          <span class="eyebrow">HASIL PERHITUNGAN</span>
+          <div style="display:flex;align-items:baseline;gap:0.65rem;margin-bottom:1rem;">
+            <span class="serif-title" id="bmiAngka" style="font-size:3.4rem;line-height:1;">22,8</span>
+            <strong id="bmiKategori" style="font-size:0.95rem;">kg/m² · Rentang normal</strong>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.35rem;margin-bottom:0.5rem;">
+            <div style="height:8px;border-radius:4px;background:#729979;"></div>
+            <div style="height:8px;border-radius:4px;background:#719442;"></div>
+            <div style="height:8px;border-radius:4px;background:#D3D464;"></div>
+            <div style="height:8px;border-radius:4px;background:#C5C7B2;"></div>
+          </div>
+          <p class="article-meta" style="padding-bottom:1.1rem;border-bottom:1px solid var(--border-sand);margin-bottom:1rem;">Kurang &lt;18,5 · Normal 18,5–24,9 · Berlebih 25–29,9 · Obesitas ≥30</p>
+          <div style="display:flex;justify-content:space-between;font-size:0.88rem;margin-bottom:0.45rem;">
+            <span style="color:var(--text-secondary);">Rumus</span>
+            <strong id="bmiRumus">62 ÷ (1,65 × 1,65)</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.88rem;margin-bottom:1rem;">
+            <span style="color:var(--text-secondary);">Hasil dibulatkan</span>
+            <strong id="bmiBulat">22,8 kg/m²</strong>
+          </div>
+          <p class="article-meta">Kategori mengikuti klasifikasi dewasa WHO. Ambang risiko pada populasi Asia dapat berbeda; bicarakan konteks pribadimu dengan tenaga kesehatan.</p>
+        </div>
+      </div>
+
+      <div class="info-banner">
+        <span>ⓘ</span>
+        <div>
+          <strong style="display:block;color:var(--text-primary);">BMI bukan gambaran kesehatan yang utuh</strong>
+          BMI tidak mengukur komposisi tubuh, massa otot, distribusi lemak, atau kebugaran. Hasil ini bukan diagnosis dan tidak menentukan nilai dirimu.
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title-serif" style="margin-bottom:0.4rem;">Lihat pola, bukan satu angka.</h3>
+          <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:1.1rem;">Perhatikan energi, tidur, pola makan, dan aktivitasmu. Gunakan catatan berkala jika bermanfaat dan tidak membuatmu cemas.</p>
+          <a href="pelacak.html" class="btn btn-outline btn-sm">Buka pelacak kesehatan</a>
+        </div>
+        <div class="card">
+          <h3 class="card-title-serif" style="margin-bottom:0.4rem;">Butuh sudut pandang personal?</h3>
+          <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:1.1rem;">Konsultasikan perubahan berat yang tidak direncanakan atau pertanyaan gizi dengan dokter atau ahli gizi.</p>
+          <a href="konsultasi.html" class="btn btn-outline btn-sm">Temukan dokter &amp; ahli</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-compact">
+        <strong style="font-family:var(--font-serif);font-size:1.1rem;font-weight:500;">Med-all · Sehat, bersama.</strong>
+        <div class="footer-links-inline">
+          <a href="index.html#aman">Tentang kami</a>
+          <a href="komunitas.html">Bantuan</a>
+          <a href="profil.html">Privasi</a>
+          <a href="profil.html">Syarat penggunaan</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Med-all · Informasi edukasi, bukan pengganti diagnosis. Darurat: 119 / IGD. Profil, fasilitas, jadwal, dan transaksi adalah contoh demonstrasi.
+      </div>
+    </div>
+  </footer>
+  <script src="js/core/user-account.js"></script>
+  <script src="js/core/user-display.js"></script>
+  <script src="js/core/accessibility.js"></script>
+  <script src="js/core/init.js"></script>
+  <script src="js/pages/bmi.js"></script>
+</body>
+</html>

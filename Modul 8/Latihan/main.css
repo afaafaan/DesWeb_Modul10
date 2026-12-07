@@ -1,0 +1,28 @@
+body {
+  background: #5e6061;
+}
+
+.app-header {
+  background: #23ded7;
+  color: black;
+}
+
+.box {
+  background: #fff;
+  border: 1px solid black;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.box-title {
+  color: #23ded7;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.app-footer {
+  background: black;
+  color: #ccc;
+  font-size: 0.9rem;
+}

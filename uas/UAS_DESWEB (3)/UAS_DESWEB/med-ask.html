@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Med Ask AI — Med-all</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link" aria-label="Med-all Beranda">
+        <img src="logo-medall.png" alt="Logo Med-all" class="brand-logo-img" />
+      </a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="index.html" class="active">Beranda</a>
+        <a href="artikel.html">Artikel</a>
+        <a href="konsultasi.html">Konsultasi</a>
+        <a href="komunitas.html">Komunitas</a>
+      </nav>
+      <div class="header-actions">
+        <a href="masuk.html" class="btn-account-header" data-header-account>Akun</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container" style="max-width:640px;">
+      <div class="breadcrumb">
+        <a href="index.html" data-guest-only>&lsaquo; Beranda</a>
+        <a href="dashboard.html" data-auth-only style="display:none;">&lsaquo; Dashboard</a>
+        <span>/</span> <span>Med Ask AI</span>
+      </div>
+
+      <span class="eyebrow" data-guest-only>MED ASK AI · MODE TAMU</span>
+      <span class="eyebrow" data-auth-only style="display:none;">MED ASK AI · AKUN CONTOH</span>
+      <h1 class="serif-title page-title">Teman tanya soal sehat.</h1>
+      <p class="page-lead">Informasi umum berbantuan AI, bukan dokter dan bukan layanan darurat.</p>
+
+      <!-- TAMPILAN 1: MULAI PERCAKAPAN ("Mulai dari hal sederhana.") -->
+      <div id="medAskStartView">
+        <div class="card-soft" style="margin-bottom:1.25rem;">
+          <h2 class="serif-title" style="font-size:1.5rem;margin-bottom:0.45rem;">Mulai dari hal sederhana.</h2>
+          <p style="font-size:0.95rem;color:var(--text-primary);margin-bottom:0.85rem;">Bagaimana cara mulai tidur lebih teratur?</p>
+          <button type="button" style="background:none;border:none;color:var(--forest);font-weight:700;cursor:pointer;font-size:0.9rem;" id="btnTrySample">Coba pertanyaan ini &rarr;</button>
+        </div>
+
+        <div class="chat-input-pill">
+          <input type="text" id="startChatInput" placeholder="Bagaimana cara mulai tidur lebih teratur?" />
+          <button type="button" id="btnStartSend">Kirim &uarr;</button>
+        </div>
+      </div>
+
+      <!-- TAMPILAN 2: PERCAKAPAN KESEHATAN AKTIF -->
+      <div id="medAskChatView" style="display:none;">
+        <div id="chatMessages" style="display:flex;flex-direction:column;gap:1rem;margin-bottom:1rem;">
+          <div class="chat-bubble-user">
+            <span style="font-size:0.75rem;opacity:0.85;display:block;margin-bottom:0.25rem;">Kamu · 20.14</span>
+            <p id="userQuestionText" style="font-size:0.98rem;">Bagaimana cara mulai tidur lebih teratur?</p>
+          </div>
+
+          <div class="card" style="padding:1.4rem;">
+            <span style="font-size:0.75rem;font-weight:700;color:var(--forest);display:block;margin-bottom:0.5rem;">MED ASK AI · 20.15</span>
+            <h2 class="serif-title" style="font-size:1.45rem;margin-bottom:0.55rem;" id="aiReplyHeading">Mulai dari ritme kecil yang konsisten.</h2>
+            <p style="font-size:0.92rem;color:var(--text-primary);margin-bottom:0.75rem;">Coba tiga langkah ini malam ini:</p>
+            <ol style="padding-left:1.25rem;font-size:0.92rem;line-height:1.7;margin-bottom:0.85rem;" id="aiReplyList">
+              <li>Tentukan jam bangun yang sama setiap hari.</li>
+              <li>Kurangi layar menjelang waktu tidur.</li>
+              <li>Buat rutinitas tenang, seperti membaca.</li>
+            </ol>
+            <p class="article-meta">Jika sulit tidur terus berlanjut atau mengganggu aktivitas, konsultasikan dengan dokter.</p>
+          </div>
+        </div>
+
+        <p class="article-meta" style="margin-bottom:1.35rem;">Jawaban AI bisa keliru. Periksa informasi penting dengan tenaga kesehatan.</p>
+
+        <h3 class="serif-title" style="font-size:1.35rem;margin-bottom:0.75rem;">Ingin melanjutkan nanti?</h3>
+        <a href="masuk.html" class="btn btn-primary btn-block" style="margin-bottom:0.85rem;" data-guest-only>Masuk &amp; simpan percakapan</a>
+        <a href="dashboard.html" class="btn btn-primary btn-block" style="margin-bottom:0.85rem;display:none;" data-auth-only>Simpan &amp; buka dashboard</a>
+
+        <div class="chat-input-pill">
+          <input type="text" id="followUpInput" placeholder="Ingin membahas topik lain?" />
+          <button type="button" id="btnNewTopic">Baru &rsaquo;</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-compact">
+        <strong style="font-family:var(--font-serif);font-size:1.1rem;font-weight:500;">Med-all · Sehat, bersama.</strong>
+        <div class="footer-links-inline">
+          <a href="index.html">Beranda</a>
+          <a href="artikel.html">Artikel</a>
+          <a href="konsultasi.html">Konsultasi</a>
+          <a href="komunitas.html">Komunitas</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Med-all · Informasi edukasi, bukan pengganti diagnosis. Darurat: 119 / IGD.
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    function openConversation(questionText) {
+      const q = (questionText || '').trim() || 'Bagaimana cara mulai tidur lebih teratur?';
+      document.getElementById('userQuestionText').textContent = q;
+      if (q !== 'Bagaimana cara mulai tidur lebih teratur?') {
+        document.getElementById('aiReplyHeading').textContent = 'Mulai dari langkah kecil yang aman.';
+        document.getElementById('aiReplyList').innerHTML = `
+          <li>Catat kapan keluhan atau kebiasaan ini mulai dirasakan.</li>
+          <li>Jaga hidrasi, pola makan seimbang, dan waktu istirahat yang cukup.</li>
+          <li>Diskusikan dengan dokter jika keluhan menetap atau mengganggu aktivitas.</li>
+        `;
+      }
+      document.getElementById('medAskStartView').style.display = 'none';
+      document.getElementById('medAskChatView').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('btnTrySample').addEventListener('click', () => {
+      openConversation('Bagaimana cara mulai tidur lebih teratur?');
+    });
+    document.getElementById('btnStartSend').addEventListener('click', () => {
+      openConversation(document.getElementById('startChatInput').value);
+    });
+    document.getElementById('btnNewTopic').addEventListener('click', () => {
+      const nextQ = document.getElementById('followUpInput').value.trim();
+      if (nextQ) {
+        openConversation(nextQ);
+        document.getElementById('followUpInput').value = '';
+      } else {
+        document.getElementById('medAskChatView').style.display = 'none';
+        document.getElementById('medAskStartView').style.display = 'block';
+      }
+    });
+
+    if (new URLSearchParams(window.location.search).get('view') === 'chat') {
+      openConversation('Bagaimana cara mulai tidur lebih teratur?');
+    }
+  </script>
+</body>
+</html>

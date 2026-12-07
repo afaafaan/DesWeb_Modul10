@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator BMI — Med-all</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .breadcrumb {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .breadcrumb a:hover {
+      color: var(--green-dark);
+      text-decoration: underline;
+    }
+    .page-header {
+      padding: clamp(32px, 4vw, 48px) 0 24px;
+    }
+    .page-header h1 {
+      font-size: clamp(2rem, 3.8vw, 2.75rem);
+      margin-bottom: 8px;
+    }
+    .calc-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .field-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .field-box label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .field-box input,
+    .field-box select {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+    .bmi-score {
+      font-family: var(--font-serif);
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      line-height: 1.1;
+      margin: 10px 0 6px;
+    }
+    .bmi-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-muted);
+      color: var(--green-dark);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .scale-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 16px 0;
+    }
+    .scale-step {
+      padding: 8px 6px;
+      border-radius: 8px;
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+    .scale-step.active {
+      background: var(--green-dark);
+      color: #FFFFFF;
+      border-color: var(--green-dark);
+      font-weight: 600;
+    }
+    @media (max-width: 820px) {
+      .calc-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="logo-medall.png" alt="Logo Med-all" class="brand-logo-img" />
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="artikel.html">Artikel</a>
+        <a href="alat-kesehatan.html" class="active">Alat Kesehatan</a>
+        <a href="konsultasi.html">Konsultasi</a>
+        <a href="faskes.html">Faskes</a>
+        <a href="komunitas.html">Komunitas</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="masuk.html" class="btn btn-outline btn-sm" id="nav-auth-btn">Masuk</a>
+        <button class="mobile-menu-btn" aria-label="Buka menu" onclick="toggleMobileMenu()">&#9776;</button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="index.html">Beranda</a>
+      <a href="artikel.html">Artikel Kesehatan</a>
+      <a href="alat-kesehatan.html" class="active">Alat Kesehatan (BMI, Kalori, Cek Gejala)</a>
+      <a href="konsultasi.html">Konsultasi &amp; Med-ask AI</a>
+      <a href="faskes.html">Faskes Terdekat</a>
+      <a href="komunitas.html">Komunitas</a>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 68px;">
+    <div class="page-header">
+      <div class="breadcrumb">
+        <a href="index.html">Beranda</a> &rsaquo; <a href="alat-kesehatan.html">Alat kesehatan</a> &rsaquo; Kalkulator BMI
+      </div>
+      <span class="eyebrow">ALAT KESEHATAN &middot; KALKULATOR BMI</span>
+      <h1>Kenali kategori indeks massa tubuhmu.</h1>
+      <p style="color:var(--text-secondary); font-size:0.95rem;">BMI memberikan gambaran awal mengenai proporsi berat badan terhadap tinggi badan untuk orang dewasa.</p>
+    </div>
+
+    <div class="calc-layout">
+      <!-- FORM INPUT KIRI -->
+      <form class="card" onsubmit="calculateBMI(event)">
+        <h3 style="margin-bottom:14px;">Masukkan data tubuh</h3>
+
+        <div class="field-box">
+          <label for="bmi-gender">Jenis kelamin</label>
+          <select id="bmi-gender">
+            <option>Perempuan</option>
+            <option>Laki-laki</option>
+          </select>
+        </div>
+
+        <div class="field-box">
+          <label for="bmi-height">Tinggi badan (cm)</label>
+          <input type="number" id="bmi-height" value="162" min="100" max="240" required />
+        </div>
+
+        <div class="field-box">
+          <label for="bmi-weight">Berat badan (kg)</label>
+          <input type="number" id="bmi-weight" value="56" min="25" max="250" step="0.1" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;">Hitung BMI sekarang</button>
+      </form>
+
+      <!-- HASIL KANAN -->
+      <div class="card">
+        <span class="eyebrow">HASIL PERHITUNGAN</span>
+        <div class="bmi-score" id="bmi-value">21.3</div>
+        <span class="bmi-badge" id="bmi-category">Berat badan normal</span>
+
+        <div class="scale-bar">
+          <div class="scale-step" id="step-kurang">Kurus<br />&lt; 18.5</div>
+          <div class="scale-step active" id="step-normal">Normal<br />18.5–24.9</div>
+          <div class="scale-step" id="step-berlebih">Berlebih<br />25.0–29.9</div>
+          <div class="scale-step" id="step-obesitas">Obesitas<br />&ge; 30.0</div>
+        </div>
+
+        <p id="bmi-desc" style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:16px;">
+          Berat badanmu berada dalam rentang proporsional untuk tinggi badanmu. Pertahankan pola makan bergizi seimbang dan aktivitas fisik rutin.
+        </p>
+
+        <div style="background:var(--bg-muted); border-radius:var(--radius-md); padding:14px; font-size:0.8rem; color:var(--text-secondary);">
+          <strong>Catatan:</strong> BMI tidak membedakan massa otot dan lemak tubuh. Untuk evaluasi kesehatan menyeluruh, diskusikan dengan dokter atau ahli gizi.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <strong style="font-size:1.1rem; color:#FFF; display:block; margin-bottom:6px;">Med-all &middot; Sehat, bersama.</strong>
+          <span style="font-size:0.8rem;">Ruang informasi, alat kesehatan, dan dukungan sehari-hari.</span>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Tentang kami</a>
+          <a href="artikel.html">Bantuan</a>
+          <a href="profil.html">Privasi</a>
+          <a href="profil.html">Syarat penggunaan</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Med-all &middot; Informasi edukasi, bukan pengganti diagnosis. Darurat: 119 / IGD. Profil, fasilitas, jadwal, dan transaksi adalah contoh demonstrasi.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMobileMenu() {
+      document.getElementById('mobile-drawer').classList.toggle('open');
+    }
+    if (localStorage.getItem('medall_user')) {
+      const btn = document.getElementById('nav-auth-btn');
+      btn.textContent = 'Nadia · Akun';
+      btn.href = 'dashboard.html';
+    }
+
+    function calculateBMI(e) {
+      e.preventDefault();
+      const h = parseFloat(document.getElementById('bmi-height').value) / 100;
+      const w = parseFloat(document.getElementById('bmi-weight').value);
+      const bmi = (w / (h * h)).toFixed(1);
+
+      document.getElementById('bmi-value').textContent = bmi;
+      document.querySelectorAll('.scale-step').forEach(s => s.classList.remove('active'));
+
+      const catEl = document.getElementById('bmi-category');
+      const descEl = document.getElementById('bmi-desc');
+
+      if (bmi < 18.5) {
+        catEl.textContent = 'Berat badan kurang';
+        document.getElementById('step-kurang').classList.add('active');
+        descEl.textContent = 'Berat badanmu berada di bawah rentang normal. Pertimbangkan menambah asupan nutrisi padat gizi dan berkonsultasi dengan ahli gizi.';
+      } else if (bmi < 25) {
+        catEl.textContent = 'Berat badan normal';
+        document.getElementById('step-normal').classList.add('active');
+        descEl.textContent = 'Berat badanmu berada dalam rentang proporsional untuk tinggi badanmu. Pertahankan pola makan bergizi seimbang dan aktivitas fisik rutin.';
+      } else if (bmi < 30) {
+        catEl.textContent = 'Berat badan berlebih';
+        document.getElementById('step-berlebih').classList.add('active');
+        descEl.textContent = 'Berat badanmu sedikit di atas rentang normal. Mengatur porsi makan seimbang dan menambah gerak ringan harian dapat membantu.';
+      } else {
+        catEl.textContent = 'Obesitas';
+        document.getElementById('step-obesitas').classList.add('active');
+        descEl.textContent = 'Sebaiknya diskusikan rencana pengaturan pola makan dan aktivitas fisik yang aman bersama dokter atau ahli gizi.';
+      }
+    }
+  </script>
+</body>
+</html>

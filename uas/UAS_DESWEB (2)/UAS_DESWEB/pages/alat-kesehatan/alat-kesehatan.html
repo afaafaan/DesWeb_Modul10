@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alat Kesehatan — Med-all</title>
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../index.html" class="brand-link" aria-label="Med-all Beranda">
+        <img src="../../assets/img/logo-medall.png" alt="Logo Med-all" class="brand-logo-img" />
+      </a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="../../index.html">Beranda</a>
+        <a href="../artikel/artikel.html">Artikel</a>
+        <a href="alat-kesehatan.html" class="active">Alat Kesehatan</a>
+        <a href="../konsultasi/konsultasi.html">Konsultasi</a>
+        <a href="../faskes/faskes.html">Faskes</a>
+        <a href="../komunitas/komunitas.html">Komunitas</a>
+      </nav>
+      <div class="header-actions">
+        <div class="a11y-controls" aria-label="Pengaturan tampilan">
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('sm')" title="Perkecil huruf">A-</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('normal')" title="Huruf normal">A</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('lg')" title="Perbesar huruf">A+</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.toggleDarkMode()" title="Ubah mode gelap/terang">Tema</button>
+        </div>
+        <a href="../auth/masuk.html" class="btn-account-header" data-header-account>Masuk</a>
+      </div>
+    </div>
+  </header>
+  <main class="page-main">
+    <div class="container">
+      <div class="breadcrumb"><a href="../../index.html">Beranda</a> / <span>Alat kesehatan</span></div>
+      <span class="eyebrow">ALAT KESEHATAN</span>
+      <h1 class="serif-title page-title">Kenali tubuhmu dengan langkah sederhana.</h1>
+      <p class="page-lead">Gunakan alat bantu edukatif untuk memahami keluhan awal, indeks massa tubuh, serta perkiraan energi harianmu.</p>
+
+      <div class="grid-3" style="margin-bottom:2rem;">
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:1.25rem;">
+          <div>
+            <span class="eyebrow">PANDUAN AWAL</span>
+            <h2 class="card-title-serif" style="font-size:1.5rem;margin-bottom:0.5rem;">Cek gejala</h2>
+            <p style="font-size:0.92rem;color:var(--text-secondary);">Jawab beberapa pertanyaan singkat untuk memahami tingkat keluhan awal dan langkah aman berikutnya.</p>
+          </div>
+          <a href="cek-gejala.html" class="btn btn-primary btn-block">Mulai cek gejala ↗</a>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:1.25rem;">
+          <div>
+            <span class="eyebrow">KOMPOSISI TUBUH</span>
+            <h2 class="card-title-serif" style="font-size:1.5rem;margin-bottom:0.5rem;">Kalkulator BMI</h2>
+            <p style="font-size:0.92rem;color:var(--text-secondary);">Hitung Indeks Massa Tubuh berdasarkan berat dan tinggi badan dewasa sesuai klasifikasi WHO.</p>
+          </div>
+          <a href="bmi.html" class="btn btn-primary btn-block">Hitung BMI ↗</a>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:1.25rem;">
+          <div>
+            <span class="eyebrow">ENERGI HARIAN</span>
+            <h2 class="card-title-serif" style="font-size:1.5rem;margin-bottom:0.5rem;">Kebutuhan kalori</h2>
+            <p style="font-size:0.92rem;color:var(--text-secondary);">Perkirakan BMR dan kebutuhan kalori harian (TDEE) sesuai usia, tingkat aktivitas, dan tujuanmu.</p>
+          </div>
+          <a href="kalori.html" class="btn btn-primary btn-block">Hitung kalori ↗</a>
+        </div>
+      </div>
+
+      <div class="info-banner">
+        <span>ⓘ</span>
+        <div>Seluruh alat di halaman ini bersifat edukatif dan tidak menggantikan diagnosis atau saran medis langsung dari dokter. Dalam keadaan darurat, hubungi 119 atau IGD terdekat.</div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-compact">
+        <strong style="font-family:var(--font-serif);font-size:1.1rem;font-weight:500;">Med-all · Sehat, bersama.</strong>
+        <div class="footer-links-inline">
+          <a href="../../index.html#aman">Tentang kami</a>
+          <a href="../komunitas/komunitas.html">Bantuan</a>
+          <a href="../akun/profil.html">Privasi</a>
+          <a href="../akun/profil.html">Syarat penggunaan</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Med-all · Informasi edukasi, bukan pengganti diagnosis. Darurat: 119 / IGD. Profil, fasilitas, jadwal, dan transaksi adalah contoh demonstrasi.
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/js/app.js"></script>
+
+</body>
+</html>

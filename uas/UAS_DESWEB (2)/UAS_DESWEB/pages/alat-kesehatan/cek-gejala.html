@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cek Gejala — Med-all</title>
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../index.html" class="brand-link" aria-label="Med-all Beranda">
+        <img src="../../assets/img/logo-medall.png" alt="Logo Med-all" class="brand-logo-img" />
+      </a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="../../index.html">Beranda</a>
+        <a href="../artikel/artikel.html">Artikel</a>
+        <a href="alat-kesehatan.html" class="active">Alat Kesehatan</a>
+        <a href="../konsultasi/konsultasi.html">Konsultasi</a>
+        <a href="../faskes/faskes.html">Faskes</a>
+        <a href="../komunitas/komunitas.html">Komunitas</a>
+      </nav>
+      <div class="header-actions">
+        <div class="a11y-controls" aria-label="Pengaturan tampilan">
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('sm')" title="Perkecil huruf">A-</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('normal')" title="Huruf normal">A</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('lg')" title="Perbesar huruf">A+</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.toggleDarkMode()" title="Ubah mode gelap/terang">Tema</button>
+        </div>
+        <a href="../auth/masuk.html" class="btn-account-header" data-header-account>Masuk</a>
+      </div>
+    </div>
+  </header>
+  <main class="page-main">
+    <div class="container">
+      <div class="breadcrumb"><a href="../../index.html">Beranda</a> / <a href="alat-kesehatan.html">Alat kesehatan</a> / <span>Cek gejala</span></div>
+      <span class="eyebrow">ALAT KESEHATAN / CEK GEJALA</span>
+      <h1 class="serif-title page-title">Pahami keluhanmu. Pilih langkah yang aman.</h1>
+      <p class="page-lead">Panduan awal non-diagnostik untuk membantu kamu menyiapkan informasi sebelum berkonsultasi.</p>
+
+      <div class="alert-banner">
+        <span>⚠️</span>
+        <div>
+          <strong style="display:block;margin-bottom:0.15rem;">Darurat? Jangan menunggu hasil alat.</strong>
+          Jika ada sesak berat, nyeri dada, pingsan, kejang, kelemahan mendadak satu sisi, atau perdarahan hebat, segera hubungi 119 atau pergi ke IGD terdekat.
+        </div>
+      </div>
+
+      <div class="pill-group">
+        <span class="pill">1 · Keluhan</span>
+        <span class="pill active">2 · Pertanyaan terkait</span>
+        <span class="pill">3 · Langkah berikutnya</span>
+      </div>
+
+      <div class="layout-2col">
+        <div style="display:flex;flex-direction:column;gap:1.5rem;">
+          <div class="card">
+            <h2 class="card-title-serif" style="font-size:1.5rem;margin-bottom:1.1rem;">Apa yang sedang kamu rasakan?</h2>
+            <div class="field-box" style="margin-bottom:0.9rem;">
+              <label for="keluhanUtama">Keluhan utama</label>
+              <input type="text" id="keluhanUtama" value="Sakit kepala ringan" />
+            </div>
+            <div class="form-grid-2">
+              <div class="field-box">
+                <label for="sejakKapan">Sejak kapan?</label>
+                <select id="sejakKapan">
+                  <option>Sejak pagi ini</option>
+                  <option>1–3 hari terakhir</option>
+                  <option>Lebih dari 3 hari</option>
+                </select>
+              </div>
+              <div class="field-box">
+                <label for="usiaGejala">Usia</label>
+                <input type="text" id="usiaGejala" value="28 tahun" />
+              </div>
+            </div>
+            <div class="field-box" style="margin-bottom:0.85rem;">
+              <label for="tingkatKeluhan">Tingkat keluhan</label>
+              <select id="tingkatKeluhan">
+                <option value="ringan">Ringan · Masih bisa beraktivitas</option>
+                <option value="sedang">Sedang · Mulai mengganggu aktivitas</option>
+                <option value="berat">Berat · Sulit beraktivitas</option>
+              </select>
+            </div>
+            <p class="article-meta">Jangan masukkan NIK, alamat lengkap, atau data pribadi sensitif.</p>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title-serif" style="font-size:1.5rem;margin-bottom:1.1rem;">Pertanyaan terkait</h2>
+            <div style="margin-bottom:1.1rem;">
+              <strong style="font-size:0.9rem;display:block;margin-bottom:0.5rem;">Apakah sakit kepala muncul sangat mendadak dan berat?</strong>
+              <div class="pill-group" style="margin-bottom:0;" data-q="q1">
+                <button type="button" class="pill active" data-val="no">Tidak</button>
+                <button type="button" class="pill" data-val="yes">Ya</button>
+                <button type="button" class="pill" data-val="unsure">Tidak yakin</button>
+              </div>
+            </div>
+            <div style="margin-bottom:1.1rem;">
+              <strong style="font-size:0.9rem;display:block;margin-bottom:0.5rem;">Apakah disertai demam tinggi, leher kaku, atau gangguan penglihatan?</strong>
+              <div class="pill-group" style="margin-bottom:0;" data-q="q2">
+                <button type="button" class="pill active" data-val="no">Tidak ada</button>
+                <button type="button" class="pill" data-val="yes">Ada</button>
+                <button type="button" class="pill" data-val="unsure">Tidak yakin</button>
+              </div>
+            </div>
+            <div style="margin-bottom:1.35rem;">
+              <strong style="font-size:0.9rem;display:block;margin-bottom:0.5rem;">Apakah ada benturan kepala atau sedang hamil?</strong>
+              <div class="pill-group" style="margin-bottom:0;" data-q="q3">
+                <button type="button" class="pill active" data-val="no">Tidak</button>
+                <button type="button" class="pill" data-val="yes">Ya</button>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary" id="btnHasilGejala">Lihat panduan langkah aman →</button>
+          </div>
+        </div>
+
+        <aside style="display:flex;flex-direction:column;gap:1.25rem;">
+          <div class="card" id="hasilGejalaBox" style="background:var(--bg-page);">
+            <span class="eyebrow">CONTOH HASIL · BUKAN DIAGNOSIS</span>
+            <h3 class="serif-title" id="hasilGejalaJudul" style="font-size:1.6rem;margin-bottom:0.65rem;">Perhatikan kondisi dan pantau perubahan.</h3>
+            <p id="hasilGejalaDesc" style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:1.1rem;padding-bottom:1.1rem;border-bottom:1px solid var(--border-sand);">Keluhan ringan bisa memiliki banyak penyebab. Dari jawaban contoh ini, alat tidak dapat memastikan penyebab atau menyingkirkan kondisi serius.</p>
+            <strong style="font-size:0.88rem;display:block;margin-bottom:0.45rem;">Yang bisa kamu lakukan</strong>
+            <p id="hasilGejalaSaran" style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:1.35rem;">• Istirahat di tempat nyaman. • Minum air dan makan teratur. • Catat durasi serta gejala penyerta. • Hindari aktivitas yang memperberat keluhan.</p>
+            <a href="../konsultasi/konsultasi.html" class="btn btn-primary btn-block">Konsultasi dengan dokter</a>
+          </div>
+
+          <div class="card-soft">
+            <strong style="font-size:0.9rem;display:block;margin-bottom:0.35rem;">ⓘ Kapan mencari bantuan?</strong>
+            <p style="font-size:0.85rem;color:var(--text-secondary);">Jika keluhan memburuk, berulang, mengganggu aktivitas, atau kamu merasa khawatir, hubungi tenaga kesehatan. Bila muncul tanda bahaya, cari bantuan darurat segera.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-compact">
+        <strong style="font-family:var(--font-serif);font-size:1.1rem;font-weight:500;">Med-all · Sehat, bersama.</strong>
+        <div class="footer-links-inline">
+          <a href="../../index.html#aman">Tentang kami</a>
+          <a href="../komunitas/komunitas.html">Bantuan</a>
+          <a href="../akun/profil.html">Privasi</a>
+          <a href="../akun/profil.html">Syarat penggunaan</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Med-all · Informasi edukasi, bukan pengganti diagnosis. Darurat: 119 / IGD. Profil, fasilitas, jadwal, dan transaksi adalah contoh demonstrasi.
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/js/app.js"></script>
+  <script>
+    document.querySelectorAll('[data-q]').forEach(group => {
+      group.querySelectorAll('.pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          group.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+    });
+
+    document.getElementById('btnHasilGejala').addEventListener('click', () => {
+      const hasDanger = Array.from(document.querySelectorAll('[data-q] .pill.active')).some(b => b.dataset.val === 'yes');
+      const keluhan = document.getElementById('keluhanUtama').value || 'Keluhanmu';
+      if (hasDanger) {
+        document.getElementById('hasilGejalaJudul').textContent = 'Segera periksakan diri ke fasilitas kesehatan.';
+        document.getElementById('hasilGejalaDesc').textContent = `Terdapat tanda penyerta pada "${keluhan}" yang perlu dievaluasi langsung oleh tenaga medis.`;
+        document.getElementById('hasilGejalaSaran').textContent = '• Kunjungi klinik atau IGD terdekat. • Hindari berkendara sendirian. • Bawa catatan gejala yang dirasakan.';
+      } else {
+        document.getElementById('hasilGejalaJudul').textContent = 'Perhatikan kondisi dan pantau perubahan.';
+        document.getElementById('hasilGejalaDesc').textContent = `"${keluhan}" tergolong ringan tanpa tanda bahaya mendadak. Tetap pantau perkembangan dalam 24 jam.`;
+        document.getElementById('hasilGejalaSaran').textContent = '• Istirahat di tempat nyaman. • Minum air dan makan teratur. • Catat durasi serta gejala penyerta.';
+      }
+    });
+  </script>
+</body>
+</html>

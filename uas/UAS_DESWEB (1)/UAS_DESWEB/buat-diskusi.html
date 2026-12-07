@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buat Diskusi — Med-all</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link" aria-label="Med-all Beranda">
+        <img src="logo-medall.png" alt="Logo Med-all" class="brand-logo-img" />
+      </a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="artikel.html">Artikel</a>
+        <a href="alat-kesehatan.html">Alat Kesehatan</a>
+        <a href="konsultasi.html">Konsultasi</a>
+        <a href="faskes.html">Faskes</a>
+        <a href="komunitas.html" class="active">Komunitas</a>
+      </nav>
+      <div class="header-actions">
+        <div class="a11y-controls" aria-label="Pengaturan tampilan">
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('sm')" title="Perkecil huruf">A-</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('normal')" title="Huruf normal">A</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.setFontSize('lg')" title="Perbesar huruf">A+</button>
+          <button type="button" class="btn-a11y" onclick="MedAllApp.toggleDarkMode()" title="Ubah mode gelap/terang">Tema</button>
+        </div>
+        <a href="masuk.html" class="btn-account-header" data-header-account>Masuk</a>
+      </div>
+    </div>
+  </header>
+  <main class="page-main">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Beranda</a> / <a href="komunitas.html">Komunitas</a> / <span>Buat diskusi</span></div>
+      <span class="eyebrow">KOMUNITAS / BUAT DISKUSI</span>
+      <h1 class="serif-title page-title">Ceritamu bisa jadi semangat bagi yang lain.</h1>
+      <p class="page-lead">Berbagi pengalaman dengan hangat. Tidak perlu sempurna, cukup jujur dan saling menghormati.</p>
+
+      <div class="layout-2col">
+        <div class="card">
+          <p class="article-meta" style="margin-bottom:1rem;">Menulis sebagai <strong data-user-full>Nadia Rahma</strong> · Anggota komunitas</p>
+          <div class="field-box" style="margin-bottom:0.9rem;">
+            <label for="diskusiJudul">Judul diskusi</label>
+            <input type="text" id="diskusiJudul" value="Belajar minum air lebih teratur di sela kerja" />
+            <span class="article-meta">54 / 120 karakter · Pilih judul yang menggambarkan pengalamanmu.</span>
+          </div>
+          <div class="field-box" style="margin-bottom:0.9rem;">
+            <label for="diskusiKategori">Kategori</label>
+            <select id="diskusiKategori">
+              <option>Kebiasaan sehat</option>
+              <option>Nutrisi</option>
+              <option>Kesehatan mental</option>
+              <option>Keluarga</option>
+            </select>
+          </div>
+          <div class="pill-group" style="margin-bottom:0.9rem;">
+            <button type="button" class="pill">Paragraf</button>
+            <button type="button" class="pill">Tebal</button>
+            <button type="button" class="pill">Daftar</button>
+            <button type="button" class="pill">Kutipan</button>
+          </div>
+          <div class="field-box" style="margin-bottom:0.65rem;">
+            <label for="diskusiIsi">Isi cerita</label>
+            <textarea id="diskusiIsi" rows="5">Aku sering lupa minum saat sedang fokus bekerja. Minggu ini aku mulai menaruh botol di meja dan membuat pengingat di jam istirahat. Targetku bukan langsung sempurna, tetapi lebih sadar dengan kebutuhanku.
+
+Kebiasaan sederhana apa yang membantu kalian mengingat minum? Aku ingin mendengar pengalaman, bukan saran medis khusus.</textarea>
+          </div>
+          <p class="article-meta" style="margin-bottom:0.9rem;">Teks biasa · Jangan unggah hasil pemeriksaan atau data sensitif.</p>
+
+          <div class="field-box" style="margin-bottom:1rem;">
+            <label for="diskusiAuthor">Nama yang ditampilkan</label>
+            <input type="text" id="diskusiAuthor" data-bind-user="fullName" value="Nadia Rahma" />
+            <span class="article-meta">Nama tampilan terlihat oleh anggota. Jangan gunakan NIK atau nomor telepon.</span>
+          </div>
+
+          <label style="display:flex;align-items:center;gap:0.55rem;font-size:0.86rem;margin-bottom:1.25rem;cursor:pointer;">
+            <input type="checkbox" checked />
+            <span>Saya sudah membaca pedoman dan tidak membagikan data pribadi atau saran pengobatan.</span>
+          </label>
+
+          <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-bottom:0.85rem;">
+            <button type="button" class="btn btn-primary" id="btnTerbitkan">Terbitkan diskusi ↗</button>
+            <button type="button" class="btn btn-outline" onclick="alert('Draf diskusi tersimpan sementara!')">Simpan draf</button>
+            <a href="komunitas.html" class="btn btn-outline">Batal</a>
+          </div>
+          <p class="article-meta">Diskusi dapat ditinjau moderator. Kamu dapat mengedit atau menghapus unggahanmu melalui profil.</p>
+        </div>
+
+        <aside style="display:flex;flex-direction:column;gap:1.25rem;">
+          <div class="card">
+            <span class="eyebrow">SEBELUM MENERBITKAN</span>
+            <h3 class="serif-title" style="font-size:1.55rem;margin-bottom:0.75rem;">Jaga dirimu, jaga sesama.</h3>
+            <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;">• Ceritakan pengalaman pribadi. • Hindari diagnosis atau dosis obat. • Jangan sertakan kontak atau alamat. • Minta izin sebelum bercerita tentang orang lain. • Tidak ada promosi atau klaim kesembuhan.</p>
+          </div>
+          <div class="card-soft">
+            <strong style="font-size:0.9rem;display:block;margin-bottom:0.3rem;">ⓘ Privasi itu penting</strong>
+            <p style="font-size:0.84rem;color:var(--text-secondary);">Diskusi bersifat publik bagi komunitas. Untuk keluhan atau dokumen medis personal, gunakan konsultasi pribadi dengan tenaga kesehatan.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-compact">
+        <strong style="font-family:var(--font-serif);font-size:1.1rem;font-weight:500;">Med-all · Sehat, bersama.</strong>
+        <div class="footer-links-inline">
+          <a href="index.html#aman">Tentang kami</a>
+          <a href="komunitas.html">Bantuan</a>
+          <a href="profil.html">Privasi</a>
+          <a href="profil.html">Syarat penggunaan</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Med-all · Informasi edukasi, bukan pengganti diagnosis. Darurat: 119 / IGD. Profil, fasilitas, jadwal, dan transaksi adalah contoh demonstrasi.
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+  <script>
+    document.getElementById('btnTerbitkan').addEventListener('click', () => {
+      const list = JSON.parse(localStorage.getItem('medall_custom_threads') || '[]');
+      list.push({
+        title: document.getElementById('diskusiJudul').value,
+        cat: document.getElementById('diskusiKategori').value,
+        body: document.getElementById('diskusiIsi').value,
+        author: document.getElementById('diskusiAuthor').value || MedAllApp.getUser().fullName
+      });
+      localStorage.setItem('medall_custom_threads', JSON.stringify(list));
+      window.location.href = 'komunitas.html';
+    });
+  </script>
+</body>
+</html>

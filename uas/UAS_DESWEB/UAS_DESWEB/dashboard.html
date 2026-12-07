@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Saya — Med-all</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .dash-subnav {
+      background: var(--bg-sand-soft);
+      border-bottom: 1px solid var(--border-light);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .dash-subnav::-webkit-scrollbar {
+      display: none;
+    }
+    .dash-subnav-inner {
+      display: flex;
+      gap: 8px;
+      padding: 12px 0;
+    }
+    .dash-tab {
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .dash-tab:hover {
+      color: var(--green-dark);
+      background: var(--bg-card);
+    }
+    .dash-tab.active {
+      background: var(--green-dark);
+      color: #FFFFFF;
+    }
+    .page-header {
+      padding: clamp(32px, 4vw, 48px) 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .page-header h1 {
+      font-size: clamp(2rem, 3.8vw, 2.75rem);
+      margin-bottom: 8px;
+    }
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin: 6px 0;
+    }
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      margin-top: 24px;
+      align-items: start;
+    }
+    .schedule-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.88rem;
+    }
+    .schedule-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    @media (max-width: 860px) {
+      .dash-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="logo-medall.png" alt="Logo Med-all" class="brand-logo-img" />
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="artikel.html">Artikel</a>
+        <a href="alat-kesehatan.html">Alat Kesehatan</a>
+        <a href="konsultasi.html">Konsultasi</a>
+        <a href="faskes.html">Faskes</a>
+        <a href="komunitas.html">Komunitas</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="dashboard.html" class="btn btn-primary btn-sm">Nadia &middot; Akun</a>
+        <button class="mobile-menu-btn" aria-label="Buka menu" onclick="toggleMobileMenu()">&#9776;</button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="index.html">Beranda</a>
+      <a href="artikel.html">Artikel Kesehatan</a>
+      <a href="alat-kesehatan.html">Alat Kesehatan (BMI, Kalori, Cek Gejala)</a>
+      <a href="konsultasi.html">Konsultasi &amp; Med-ask AI</a>
+      <a href="faskes.html">Faskes Terdekat</a>
+      <a href="komunitas.html">Komunitas</a>
+    </div>
+  </header>
+
+  <!-- SUBNAV DASHBOARD -->
+  <div class="dash-subnav">
+    <div class="container dash-subnav-inner">
+      <a href="dashboard.html" class="dash-tab active">Ringkasan</a>
+      <a href="pelacak.html" class="dash-tab">Pelacak</a>
+      <a href="jadwal.html" class="dash-tab">Jadwal</a>
+      <a href="konsultasi-saya.html" class="dash-tab">Konsultasi</a>
+      <a href="tersimpan.html" class="dash-tab">Tersimpan</a>
+      <a href="profil.html" class="dash-tab">Profil</a>
+    </div>
+  </div>
+
+  <main class="container" style="padding-bottom: 68px;">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">DASHBOARD SAYA &middot; RINGKASAN</span>
+        <h1>Halo, Nadia.</h1>
+        <p style="color:var(--text-secondary); font-size:0.95rem;">Catatan ringan hari ini dan jadwal terdekat dalam satu tampilan tenang.</p>
+      </div>
+      <a href="pelacak.html" class="btn btn-primary btn-sm">Catat hari ini +</a>
+    </div>
+
+    <!-- METRIK RINGKASAN -->
+    <div class="grid-3">
+      <div class="card">
+        <span class="eyebrow">AIR PUTIH HARI INI</span>
+        <div class="stat-num" id="dash-water">6 / 8 gelas</div>
+        <p style="font-size:0.82rem; margin-bottom:10px;">Terus cukupi cairan secara bertahap.</p>
+        <a href="pelacak.html" class="card-link">Perbarui pelacak &rarr;</a>
+      </div>
+
+      <div class="card">
+        <span class="eyebrow">DURASI TIDUR SEMALAM</span>
+        <div class="stat-num" id="dash-sleep">7,5 jam</div>
+        <p style="font-size:0.82rem; margin-bottom:10px;">Kualitas tidur terasa cukup segar.</p>
+        <a href="pelacak.html" class="card-link">Lihat riwayat &rarr;</a>
+      </div>
+
+      <div class="card">
+        <span class="eyebrow">KONSULTASI MENDATANG</span>
+        <div class="stat-num" style="font-size:1.55rem; margin:10px 0;">dr. Maya Putri</div>
+        <p style="font-size:0.82rem; margin-bottom:10px;" id="dash-consult">Kamis, 29 Oktober 2026 &middot; 10.00 WIB</p>
+        <a href="konsultasi-saya.html" class="card-link">Detail janji &rarr;</a>
+      </div>
+    </div>
+
+    <!-- GRID BAWAH -->
+    <div class="dash-grid">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3 style="margin-bottom:0;">Pengingat hari ini</h3>
+          <a href="jadwal.html" class="card-link">Kelola jadwal &rarr;</a>
+        </div>
+
+        <div class="schedule-item">
+          <div>
+            <strong>Minum air putih pagi</strong>
+            <span style="display:block; font-size:0.78rem; color:var(--text-muted);">08.00 WIB &middot; Kebiasaan harian</span>
+          </div>
+          <span style="font-size:0.78rem; font-weight:600; color:var(--green-olive);">Selesai ✓</span>
+        </div>
+
+        <div class="schedule-item">
+          <div>
+            <strong>Jeda peregangan &amp; istirahat mata</strong>
+            <span style="display:block; font-size:0.78rem; color:var(--text-muted);">15.00 WIB &middot; 10 menit</span>
+          </div>
+          <span style="font-size:0.78rem; color:var(--text-muted);">Terjadwal</span>
+        </div>
+
+        <div class="schedule-item">
+          <div>
+            <strong>Redupkan layar sebelum tidur</strong>
+            <span style="display:block; font-size:0.78rem; color:var(--text-muted);">21.30 WIB &middot; Tidur &amp; pemulihan</span>
+          </div>
+          <span style="font-size:0.78rem; color:var(--text-muted);">Terjadwal</span>
+        </div>
+      </div>
+
+      <div class="card card-muted">
+        <span class="eyebrow">BACAAN TERSIMPAN</span>
+        <h3 style="font-size:1.3rem;">Lanjutkan membaca pelan-pelan</h3>
+        <p style="font-size:0.86rem;">Kamu memiliki 2 artikel kesehatan dan 1 diskusi komunitas yang disimpan.</p>
+        <a href="tersimpan.html" class="btn btn-outline btn-sm">Buka daftar tersimpan</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <strong style="font-size:1.1rem; color:#FFF; display:block; margin-bottom:6px;">Med-all &middot; Sehat, bersama.</strong>
+          <span style="font-size:0.8rem;">Ruang informasi, alat kesehatan, dan dukungan sehari-hari.</span>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Tentang kami</a>
+          <a href="artikel.html">Bantuan</a>
+          <a href="profil.html">Privasi</a>
+          <a href="profil.html">Syarat penggunaan</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Med-all &middot; Informasi edukasi, bukan pengganti diagnosis. Darurat: 119 / IGD. Profil, fasilitas, jadwal, dan transaksi adalah contoh demonstrasi.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMobileMenu() {
+      document.getElementById('mobile-drawer').classList.toggle('open');
+    }
+
+    const water = localStorage.getItem('medall_water');
+    const sleep = localStorage.getItem('medall_sleep');
+    const bDate = localStorage.getItem('medall_booking_date');
+    const bTime = localStorage.getItem('medall_booking_time');
+
+    if (water) document.getElementById('dash-water').textContent = water + ' / 8 gelas';
+    if (sleep) document.getElementById('dash-sleep').textContent = sleep + ' jam';
+    if (bDate || bTime) {
+      document.getElementById('dash-consult').textContent = (bDate || 'Kamis, 29 Oktober 2026') + ' · ' + (bTime || '10.00') + ' WIB';
+    }
+  </script>
+</body>
+</html>

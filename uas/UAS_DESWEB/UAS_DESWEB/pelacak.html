@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pelacak Harian — Med-all</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .dash-subnav {
+      background: var(--bg-sand-soft);
+      border-bottom: 1px solid var(--border-light);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .dash-subnav::-webkit-scrollbar {
+      display: none;
+    }
+    .dash-subnav-inner {
+      display: flex;
+      gap: 8px;
+      padding: 12px 0;
+    }
+    .dash-tab {
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .dash-tab:hover {
+      color: var(--green-dark);
+      background: var(--bg-card);
+    }
+    .dash-tab.active {
+      background: var(--green-dark);
+      color: #FFFFFF;
+    }
+    .page-header {
+      padding: clamp(32px, 4vw, 48px) 0 24px;
+    }
+    .page-header h1 {
+      font-size: clamp(2rem, 3.8vw, 2.75rem);
+      margin-bottom: 8px;
+    }
+    .tracker-val {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin: 8px 0 12px;
+    }
+    .counter-btns {
+      display: flex;
+      gap: 8px;
+    }
+    .mood-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .mood-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-card);
+      background: var(--bg-page);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .mood-btn.active {
+      background: var(--green-dark);
+      color: #FFFFFF;
+      border-color: var(--green-dark);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="logo-medall.png" alt="Logo Med-all" class="brand-logo-img" />
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="artikel.html">Artikel</a>
+        <a href="alat-kesehatan.html">Alat Kesehatan</a>
+        <a href="konsultasi.html">Konsultasi</a>
+        <a href="faskes.html">Faskes</a>
+        <a href="komunitas.html">Komunitas</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="dashboard.html" class="btn btn-primary btn-sm">Nadia &middot; Akun</a>
+        <button class="mobile-menu-btn" aria-label="Buka menu" onclick="toggleMobileMenu()">&#9776;</button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="index.html">Beranda</a>
+      <a href="artikel.html">Artikel Kesehatan</a>
+      <a href="alat-kesehatan.html">Alat Kesehatan (BMI, Kalori, Cek Gejala)</a>
+      <a href="konsultasi.html">Konsultasi &amp; Med-ask AI</a>
+      <a href="faskes.html">Faskes Terdekat</a>
+      <a href="komunitas.html">Komunitas</a>
+    </div>
+  </header>
+
+  <!-- SUBNAV DASHBOARD -->
+  <div class="dash-subnav">
+    <div class="container dash-subnav-inner">
+      <a href="dashboard.html" class="dash-tab">Ringkasan</a>
+      <a href="pelacak.html" class="dash-tab active">Pelacak</a>
+      <a href="jadwal.html" class="dash-tab">Jadwal</a>
+      <a href="konsultasi-saya.html" class="dash-tab">Konsultasi</a>
+      <a href="tersimpan.html" class="dash-tab">Tersimpan</a>
+      <a href="profil.html" class="dash-tab">Profil</a>
+    </div>
+  </div>
+
+  <main class="container" style="padding-bottom: 68px;">
+    <div class="page-header">
+      <span class="eyebrow">DASHBOARD SAYA &middot; PELACAK HARIAN</span>
+      <h1>Catat kebiasaan kecil tanpa tekanan.</h1>
+      <p style="color:var(--text-secondary); font-size:0.95rem;">Gunakan pelacak sederhana ini untuk mengenali ritme minum air, durasi tidur, dan suasana hatimu.</p>
+    </div>
+
+    <div class="grid-3">
+      <!-- PELACAK AIR -->
+      <div class="card">
+        <span class="eyebrow">HIDRASI HARIAN</span>
+        <h3>Asupan air putih</h3>
+        <div class="tracker-val"><span id="water-count">6</span> / 8 gelas</div>
+        <div class="counter-btns">
+          <button type="button" class="btn btn-outline btn-sm" onclick="changeWater(-1)">- 1 gelas</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="changeWater(1)">+ 1 gelas</button>
+        </div>
+      </div>
+
+      <!-- PELACAK TIDUR -->
+      <div class="card">
+        <span class="eyebrow">ISTIRAHAT</span>
+        <h3>Durasi tidur semalam</h3>
+        <div class="tracker-val"><span id="sleep-count">7.5</span> jam</div>
+        <div class="counter-btns">
+          <button type="button" class="btn btn-outline btn-sm" onclick="changeSleep(-0.5)">- 0,5 jam</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="changeSleep(0.5)">+ 0,5 jam</button>
+        </div>
+      </div>
+
+      <!-- PELACAK SUASANA HATI -->
+      <div class="card">
+        <span class="eyebrow">KONDISI DIRI</span>
+        <h3>Perasaan hari ini</h3>
+        <p style="font-size:0.84rem; margin-bottom:8px;">Pilih yang paling menggambarkan kondisimu saat ini:</p>
+        <div class="mood-pills" id="mood-pills">
+          <button type="button" class="mood-btn active" onclick="selectMood(this)">Tenang</button>
+          <button type="button" class="mood-btn" onclick="selectMood(this)">Segar</button>
+          <button type="button" class="mood-btn" onclick="selectMood(this)">Cukup lelah</button>
+          <button type="button" class="mood-btn" onclick="selectMood(this)">Butuh jeda</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <strong style="font-size:1.1rem; color:#FFF; display:block; margin-bottom:6px;">Med-all &middot; Sehat, bersama.</strong>
+          <span style="font-size:0.8rem;">Ruang informasi, alat kesehatan, dan dukungan sehari-hari.</span>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Tentang kami</a>
+          <a href="artikel.html">Bantuan</a>
+          <a href="profil.html">Privasi</a>
+          <a href="profil.html">Syarat penggunaan</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Med-all &middot; Informasi edukasi, bukan pengganti diagnosis. Darurat: 119 / IGD. Profil, fasilitas, jadwal, dan transaksi adalah contoh demonstrasi.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMobileMenu() {
+      document.getElementById('mobile-drawer').classList.toggle('open');
+    }
+
+    let waterCount = parseInt(localStorage.getItem('medall_water') || '6', 10);
+    let sleepCount = parseFloat(localStorage.getItem('medall_sleep') || '7.5');
+
+    document.getElementById('water-count').textContent = waterCount;
+    document.getElementById('sleep-count').textContent = sleepCount;
+
+    function changeWater(delta) {
+      waterCount = Math.max(0, Math.min(15, waterCount + delta));
+      document.getElementById('water-count').textContent = waterCount;
+      localStorage.setItem('medall_water', waterCount);
+    }
+
+    function changeSleep(delta) {
+      sleepCount = Math.max(0, Math.min(14, sleepCount + delta));
+      document.getElementById('sleep-count').textContent = sleepCount;
+      localStorage.setItem('medall_sleep', sleepCount);
+    }
+
+    function selectMood(el) {
+      document.querySelectorAll('#mood-pills .mood-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+    }
+  </script>
+</body>
+</html>
